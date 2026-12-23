@@ -46,8 +46,10 @@ export function HomePage() {
           <div className="hero-note"><span className="note-spark">✳</span><span>Little details.<br /><i>Lasting memories.</i></span></div>
           <span className="hero-orbit orbit-one"></span><span className="hero-orbit orbit-two"></span>
         </div>
-        <a className="hero-scroll" href="#discover"><ArrowDown size={15} /> DISCOVER THE COLLECTION</a>
+        <Link className="hero-scroll" to="/shop"><ArrowDown size={15} /> DISCOVER THE COLLECTION</Link>
       </section>
+
+      <section className="budget-banner wrap" aria-label="Browse gifts by budget"><div className="budget-banner-heading"><span className="eyebrow">A LOVELY LITTLE SOMETHING FOR EVERY BUDGET</span><h2>Find gifts by <em>budget.</em></h2></div><div className="budget-banner-links">{[100, 500, 1000, 2000, 5000].map((amount) => <Link key={amount} to={`/shop?maxBudget=${amount}`}><small>GIFTS</small><b>Under ₹{amount.toLocaleString('en-IN')}</b><ArrowRight size={15} /></Link>)}</div><p>Browse ideas within a guide range. Final products and quote prices are confirmed with RARA Moments.</p></section>
 
       <section className="discover-section" id="discover">
         <div className="wrap">
@@ -72,9 +74,9 @@ export function HomePage() {
           {activeTab === 'browse' && <div className="browse-panel" role="tabpanel">
             <div className="browse-controls"><label className="collection-search"><span className="sr-only">Search gifts</span><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search gifts, materials, occasions…" /></label><span className="result-count">{browseProducts.length} sample pieces</span></div>
             <div className="category-chips"><button className={category === 'All gifts' ? 'selected' : ''} onClick={() => setCategory('All gifts')}>All gifts</button>{categories.map((item) => <button key={item} className={category === item ? 'selected' : ''} onClick={() => setCategory(item)}>{item}</button>)}</div>
-            <div className="product-grid">{browseProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>
+            <div className="product-grid">{browseProducts.slice(0, 8).map((product) => <ProductCard key={product.id} product={product} />)}</div>
             {browseProducts.length === 0 && <p className="empty-copy">No sample pieces match just yet. Try another search or browse all gifts.</p>}
-            <div className="browse-foot"><span>These photographs are sample catalogue inspiration.</span><Link className="text-action" to="/shop">View catalogue <ArrowRight size={15} /></Link></div>
+            <div className="browse-foot"><span>{browseProducts.length > 8 ? `Showing 8 of ${browseProducts.length} matching gifts.` : 'These photographs are catalogue selections.'}</span><Link className="text-action" to="/shop">View catalogue <ArrowRight size={15} /></Link></div>
           </div>}
 
           {activeTab === 'hampers' && <div className="hamper-panel" role="tabpanel">

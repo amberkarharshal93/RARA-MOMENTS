@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router'
 import { ArrowRight, Home } from 'lucide-react'
-import { Header, Footer, QuoteDock } from './components/SiteChrome'
+import { Header, Footer, QuoteDock, WhatsAppButton } from './components/SiteChrome'
 import { HomePage } from './pages/HomePage'
 import { OccasionPage, ProductPage, QuotePage, ShopPage } from './pages/CataloguePages'
 import { StoryPage } from './pages/StoryPages'
@@ -17,6 +17,7 @@ function NotFound() {
 }
 
 export function App() {
+  const location = useLocation()
   return <>
     <ScrollToTop />
     <Header />
@@ -33,9 +34,12 @@ export function App() {
       <Route path="/contact" element={<StoryPage kind="contact" />} />
       <Route path="/privacy" element={<StoryPage kind="privacy" />} />
       <Route path="/terms" element={<StoryPage kind="terms" />} />
+      <Route path="/shipping" element={<StoryPage kind="shipping" />} />
+      <Route path="/faq" element={<StoryPage kind="faq" />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
     <Footer />
-    <QuoteDock />
+    {location.pathname !== '/quote' && <QuoteDock />}
+    <WhatsAppButton />
   </>
 }
