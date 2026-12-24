@@ -22,17 +22,20 @@ export type Product = {
   collectionTags?: string[]
   customisationStatus?: 'available' | 'not-confirmed' | 'not-available'
   sourceReference?: string
+  imageQualityStatus?: 'reviewed' | 'low-resolution-review' | 'unusable'
+  imageRightsStatus?: 'verified' | 'unverified'
+  reviewStatus?: 'ready' | 'needs-review' | 'draft'
 }
 
 export const collectionDefinitions = [
-  { id: 'return-gifts', label: 'Return Gifts', subcategories: ['Potlis and Pouches', 'Clutches and Handbags', 'Brass Gifts', 'German Silver Gifts', 'Meenakari Gifts', 'Decorative Boxes', 'Jewellery Organisers', 'Candles', 'Pooja Gifts', 'Traditional Gift Sets', 'Keepsakes', 'Wedding Return Gifts'] },
+  { id: 'return-gifts', label: 'Return Gifts', subcategories: ['Potlis and Pouches', 'Clutches and Handbags', 'Fabric Pouches', 'Gift Bags', 'Woven Baskets', 'Brass Gifts', 'German Silver Gifts', 'Meenakari Gifts', 'Decorative Boxes', 'Jewellery Organisers', 'Candles', 'Pooja Gifts', 'Traditional Gift Sets', 'Keepsakes', 'Wedding Return Gifts'] },
   { id: 'gift-hampers', label: 'Gift Hampers', subcategories: ['Traditional Hampers', 'Wedding Hampers', 'Festive Hampers', 'Corporate Hampers', 'Personalised Hampers', 'Ready-made Hampers', 'Custom Hampers', 'Luxury Gift Boxes', 'Dry Fruit Gift Sets'] },
   { id: 'wedding-gifts', label: 'Wedding Gifts', subcategories: ['Haldi Gifts', 'Mehendi Gifts', 'Bridal Gifts', 'Wedding Favours', 'Welcome Hampers', 'Pooja and Ceremony Gifts', 'Wedding Return Gifts', 'Guest Gifting', 'Wedding Gift Trays', 'Wedding Keepsakes'] },
   { id: 'corporate-gifts', label: 'Corporate Gifts', subcategories: ['Employee Joining Kits', 'Executive Gift Sets', 'Corporate Hampers', 'Custom-Branded Gifts', 'Festive Corporate Gifts', 'Corporate Drinkware and Office Essentials'] },
   { id: 'personalised-gifts', label: 'Personalised Gifts', subcategories: ['Engraved Gifts', 'Personalised Frames', 'Name-based Gifts', 'Custom Gift Boxes', 'Personalised Keepsakes', 'Customised Gift Sets'] },
   { id: 'festive-gifts', label: 'Festive Gifts', subcategories: ['Diwali', 'Ganesh Chaturthi', 'Navratri', 'Holi', 'Raksha Bandhan', 'Christmas and New Year', 'Festival Hampers', 'Celebration Gifts'] },
-  { id: 'home-lifestyle', label: 'Home & Lifestyle', subcategories: ['Home Decor', 'Decorative Trays', 'Candles', 'Drinkware', 'Organisers', 'Utility Gifts', 'Table Accessories', 'Decorative Gift Sets'] },
-  { id: 'baby-kids', label: 'Baby & Kids', subcategories: ['Baby Shower Gifts', 'Newborn Gifts', 'Kids Birthday Return Gifts', 'Toys', 'Stationery', 'Personalised Baby Gifts', 'Baby Keepsakes', 'Kids Gift Sets'] },
+  { id: 'home-lifestyle', label: 'Home & Lifestyle', subcategories: ['Home Decor', 'Decorative Trays', 'Candles', 'Bottles and Tumblers', 'Drinkware', 'Organisers', 'Utility Gifts', 'Table Accessories', 'Decorative Gift Sets'] },
+  { id: 'baby-kids', label: 'Baby & Kids', subcategories: ['Baby Shower Gifts', 'Newborn Gifts', 'Kids Birthday Return Gifts', 'Kids Drinkware', 'Lunch Boxes', 'Toys', 'Stationery and Art Sets', 'Desk Gifts', 'Personalised Baby Gifts', 'Baby Keepsakes', 'Kids Gift Sets'] },
 ] as const
 
 export const categories = collectionDefinitions.map((collection) => collection.label)
@@ -181,14 +184,155 @@ const curatedProducts: Product[] = productRecords.map((product): Product => ({
   giftingType: product.category === 'Corporate Gifts' ? 'corporate' : 'personal',
   collectionTags: [],
   customisationStatus: 'not-confirmed',
+  imageQualityStatus: 'low-resolution-review',
+  imageRightsStatus: 'unverified',
+  reviewStatus: 'needs-review',
   ...product,
   collectionIds: product.collectionIds ?? [categoryId(product.category), ...(product.collectionTags?.length ? ['corporate-gifts'] : [])].filter((id): id is string => Boolean(id)),
 }))
 
-// The 765 catalogue selections below are retained as a source-photo index only.
-// They are not public listings until their product names and details are verified.
-export const cataloguePhotoSelections = catalogueSelections
-export const products: Product[] = curatedProducts.filter((product) => product.active && product.quotationEligible)
+type PhotoProfile = {
+  name: string
+  category: string
+  subcategory: string
+  productType: string
+  description: string
+  occasions: string[]
+  collectionIds: string[]
+  collectionTags: string[]
+}
+
+type ProfileRange = { from: number; to: number; profile: PhotoProfile }
+
+const photoProfile = (name: string, category: string, subcategory: string, productType: string, description: string, occasions: string[], collectionIds: string[], collectionTags: string[] = []): PhotoProfile => ({
+  name, category, subcategory, productType, description, occasions, collectionIds, collectionTags,
+})
+
+const bagRanges: ProfileRange[] = [
+  { from: 1, to: 40, profile: photoProfile('Embroidered Festive Potli Bag', 'Return Gifts', 'Potlis and Pouches', 'Potli bag', 'An embroidered drawstring potli style shown in the supplied bags catalogue.', ['Wedding', 'Engagement', 'Haldi', 'Mehendi', 'Festival'], ['return-gifts', 'wedding-gifts', 'festive-gifts']) },
+  { from: 41, to: 43, profile: photoProfile('Celebration Gift Carry Bag', 'Return Gifts', 'Gift Bags', 'Gift bag', 'A gift carry bag style shown in the supplied bags catalogue.', ['Wedding', 'Birthday', 'Festival', 'Gratitude'], ['return-gifts', 'gift-hampers']) },
+  { from: 44, to: 44, profile: photoProfile('Decorative Round Gift Box', 'Return Gifts', 'Decorative Boxes', 'Decorative gift box', 'A colourful round gift container shown in the supplied bags catalogue.', ['Birthday', 'Wedding', 'Festival'], ['return-gifts', 'gift-hampers', 'festive-gifts']) },
+  { from: 45, to: 50, profile: photoProfile('Embroidered Fabric Clutch', 'Return Gifts', 'Clutches and Handbags', 'Fabric clutch', 'A small fabric clutch style shown in the supplied bags catalogue.', ['Wedding', 'Birthday', 'Festival', 'Gratitude'], ['return-gifts', 'wedding-gifts']) },
+  { from: 51, to: 59, profile: photoProfile('Printed Fabric Gift Pouch', 'Return Gifts', 'Fabric Pouches', 'Fabric pouch', 'A printed fabric pouch style shown in the supplied bags catalogue.', ['Wedding', 'Birthday', 'Haldi', 'Mehendi', 'Festival'], ['return-gifts', 'wedding-gifts', 'festive-gifts']) },
+  { from: 60, to: 70, profile: photoProfile('Embellished Festive Potli Bag', 'Return Gifts', 'Potlis and Pouches', 'Potli bag', 'An embellished drawstring potli style shown in the supplied bags catalogue.', ['Wedding', 'Engagement', 'Haldi', 'Mehendi', 'Festival'], ['return-gifts', 'wedding-gifts', 'festive-gifts']) },
+  { from: 71, to: 80, profile: photoProfile('Printed Gift Clutch', 'Return Gifts', 'Clutches and Handbags', 'Fabric clutch', 'A printed clutch or small handbag style shown in the supplied bags catalogue.', ['Wedding', 'Birthday', 'Festival', 'Gratitude'], ['return-gifts', 'wedding-gifts']) },
+  { from: 81, to: 88, profile: photoProfile('Fabric Gift Tote', 'Return Gifts', 'Gift Bags', 'Tote bag', 'A fabric tote or carry bag style shown in the supplied bags catalogue.', ['Birthday', 'Baby Shower', 'Wedding', 'Gratitude'], ['return-gifts', 'baby-kids', 'gift-hampers']) },
+  { from: 89, to: 97, profile: photoProfile('Baby Celebration Gift Tote', 'Baby & Kids', 'Baby Shower Gifts', 'Gift tote', 'A baby-themed gift tote style shown in the supplied bags catalogue.', ['Baby Shower', 'Naming Ceremony', 'Newborn Gifts'], ['baby-kids', 'return-gifts']) },
+  { from: 98, to: 124, profile: photoProfile('Woven Gift Basket', 'Return Gifts', 'Woven Baskets', 'Woven basket', 'A woven basket or small organiser style shown in the supplied bags catalogue.', ['Housewarming', 'Birthday', 'Wedding', 'Festival'], ['return-gifts', 'gift-hampers', 'home-lifestyle']) },
+]
+
+const drinkwareRanges: ProfileRange[] = [
+  { from: 1, to: 25, profile: photoProfile('Kids’ Character Sipper', 'Baby & Kids', 'Kids Drinkware', 'Kids sipper', 'A children’s bottle or sipper style shown in the supplied drinkware catalogue.', ['Birthday', 'Baby Shower', 'Naming Ceremony'], ['baby-kids']) },
+  { from: 26, to: 50, profile: photoProfile('Playful Kids’ Drink Cup', 'Baby & Kids', 'Kids Drinkware', 'Kids drink cup', 'A playful children’s drinkware style shown in the supplied drinkware catalogue.', ['Birthday', 'Baby Shower', 'Naming Ceremony'], ['baby-kids']) },
+  { from: 51, to: 75, profile: photoProfile('Bottle or Travel Tumbler', 'Home & Lifestyle', 'Bottles and Tumblers', 'Bottle or tumbler', 'A bottle, tumbler or travel cup style shown in the supplied drinkware catalogue.', ['Birthday', 'Corporate', 'Festival', 'Gratitude'], ['home-lifestyle', 'corporate-gifts']) },
+  { from: 76, to: 97, profile: photoProfile('Everyday Drinkware Selection', 'Home & Lifestyle', 'Bottles and Tumblers', 'Drinkware', 'A bottle, sipper or drinking cup style shown in the supplied drinkware catalogue.', ['Birthday', 'Corporate', 'Festival', 'Gratitude'], ['home-lifestyle', 'corporate-gifts']) },
+]
+
+const kidsRanges: ProfileRange[] = [
+  { from: 1, to: 1, profile: photoProfile('Kids’ Creative Art Set', 'Baby & Kids', 'Stationery and Art Sets', 'Art set', 'A children’s creative activity set shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 2, to: 4, profile: photoProfile('Kids’ Alarm Clock', 'Baby & Kids', 'Desk Gifts', 'Kids clock', 'A decorative children’s clock shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 5, to: 8, profile: photoProfile('Kids’ Stationery Gift Set', 'Baby & Kids', 'Stationery and Art Sets', 'Stationery set', 'A children’s stationery or gift set shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 9, to: 25, profile: photoProfile('Kids’ Lunch Box', 'Baby & Kids', 'Lunch Boxes', 'Lunch box', 'A children’s lunch box or food container shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 26, to: 34, profile: photoProfile('Kids’ Activity and Play Set', 'Baby & Kids', 'Kids Gift Sets', 'Kids activity set', 'A children’s activity, stationery or play item shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 35, to: 35, profile: photoProfile('Kids’ Novelty Camera', 'Baby & Kids', 'Toys', 'Toy camera', 'A novelty camera-style children’s gift shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 36, to: 49, profile: photoProfile('Kids’ Lunch Box', 'Baby & Kids', 'Lunch Boxes', 'Lunch box', 'A children’s lunch box or food container shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 50, to: 52, profile: photoProfile('Kids’ Desk Lamp', 'Baby & Kids', 'Desk Gifts', 'Desk lamp', 'A children’s desk lamp shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 53, to: 60, profile: photoProfile('Kids’ Stationery Set', 'Baby & Kids', 'Stationery and Art Sets', 'Stationery set', 'A children’s stationery set shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 61, to: 65, profile: photoProfile('Kids’ Clock or Desk Gift', 'Baby & Kids', 'Desk Gifts', 'Kids desk gift', 'A novelty clock or desk gift shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 66, to: 67, profile: photoProfile('Kids’ Desk Lamp', 'Baby & Kids', 'Desk Gifts', 'Desk lamp', 'A children’s desk lamp shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 68, to: 95, profile: photoProfile('Kids’ Stationery and Activity Set', 'Baby & Kids', 'Stationery and Art Sets', 'Stationery or activity set', 'A children’s stationery or activity selection shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 96, to: 100, profile: photoProfile('Kids’ Pop-it Toy or Pouch', 'Baby & Kids', 'Toys', 'Pop-it toy or pouch', 'A colourful children’s toy or accessory shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 101, to: 110, profile: photoProfile('Kids’ Lunch Box', 'Baby & Kids', 'Lunch Boxes', 'Lunch box', 'A children’s lunch box or food container shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 111, to: 113, profile: photoProfile('Kids’ Creative Gift Set', 'Baby & Kids', 'Stationery and Art Sets', 'Creative gift set', 'A children’s creative activity set shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+  { from: 114, to: 115, profile: photoProfile('Kids’ Drawing Board', 'Baby & Kids', 'Stationery and Art Sets', 'Drawing board', 'A children’s drawing board shown in the supplied kids catalogue.', ['Birthday', 'Kids Birthday Return Gifts'], ['baby-kids']) },
+]
+
+const candleRanges: ProfileRange[] = [
+  { from: 1, to: 25, profile: photoProfile('Sculpted Decorative Candle', 'Home & Lifestyle', 'Candles', 'Decorative candle', 'A sculpted candle design shown in the supplied candles catalogue.', ['Birthday', 'Wedding', 'Anniversary', 'Festival'], ['home-lifestyle', 'return-gifts', 'festive-gifts']) },
+  { from: 26, to: 50, profile: photoProfile('Novelty Shape Candle', 'Home & Lifestyle', 'Candles', 'Decorative candle', 'A novelty-shaped candle design shown in the supplied candles catalogue.', ['Birthday', 'Wedding', 'Anniversary', 'Festival'], ['home-lifestyle', 'return-gifts', 'festive-gifts']) },
+  { from: 51, to: 65, profile: photoProfile('Sculptural Character Candle', 'Home & Lifestyle', 'Candles', 'Decorative candle', 'A sculptural character candle shown in the supplied candles catalogue.', ['Birthday', 'Wedding', 'Anniversary', 'Festival'], ['home-lifestyle', 'return-gifts', 'festive-gifts']) },
+  { from: 66, to: 74, profile: photoProfile('Decorative Candle Set', 'Home & Lifestyle', 'Candles', 'Candle set', 'A decorative candle or candle set shown in the supplied candles catalogue.', ['Birthday', 'Wedding', 'Anniversary', 'Festival'], ['home-lifestyle', 'return-gifts', 'festive-gifts']) },
+  { from: 75, to: 100, profile: photoProfile('Floral or Novelty Candle', 'Home & Lifestyle', 'Candles', 'Decorative candle', 'A floral or novelty candle design shown in the supplied candles catalogue.', ['Birthday', 'Wedding', 'Anniversary', 'Festival'], ['home-lifestyle', 'return-gifts', 'festive-gifts']) },
+  { from: 101, to: 106, profile: photoProfile('Decorative Candle Selection', 'Home & Lifestyle', 'Candles', 'Decorative candle', 'A decorative candle style shown in the supplied candles catalogue.', ['Birthday', 'Wedding', 'Anniversary', 'Festival'], ['home-lifestyle', 'return-gifts', 'festive-gifts']) },
+]
+
+const corporateRanges: ProfileRange[] = [
+  { from: 1, to: 28, profile: photoProfile('Corporate Bottle Gift Selection', 'Corporate Gifts', 'Corporate Drinkware and Office Essentials', 'Corporate bottle', 'A bottle or drinkware selection shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['joining-kits', 'executive-gifts', 'corporate-hampers', 'branded-gifts', 'office-essentials']) },
+  { from: 29, to: 50, profile: photoProfile('Corporate Travel Mug', 'Corporate Gifts', 'Corporate Drinkware and Office Essentials', 'Travel mug', 'A travel mug or tumbler selection shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['joining-kits', 'executive-gifts', 'corporate-hampers', 'branded-gifts', 'office-essentials']) },
+  { from: 51, to: 146, profile: photoProfile('Corporate Bottle or Mug', 'Corporate Gifts', 'Corporate Drinkware and Office Essentials', 'Bottle or mug', 'A bottle, flask, tumbler or mug selection shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['joining-kits', 'executive-gifts', 'corporate-hampers', 'branded-gifts', 'office-essentials']) },
+  { from: 148, to: 169, profile: photoProfile('Corporate Cup or Tumbler', 'Corporate Gifts', 'Corporate Drinkware and Office Essentials', 'Cup or tumbler', 'A cup, tumbler or drinkware selection shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['joining-kits', 'executive-gifts', 'corporate-hampers', 'branded-gifts', 'office-essentials']) },
+  { from: 175, to: 233, profile: photoProfile('Corporate Notebook or Organiser', 'Corporate Gifts', 'Executive Gift Sets', 'Notebook or organiser', 'A notebook, diary or organiser selection shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['joining-kits', 'executive-gifts', 'corporate-hampers', 'branded-gifts', 'office-essentials']) },
+  { from: 236, to: 260, profile: photoProfile('Corporate Tech or Travel Accessory', 'Corporate Gifts', 'Executive Gift Sets', 'Tech or travel accessory', 'A tech or travel accessory selection shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['joining-kits', 'executive-gifts', 'corporate-hampers', 'branded-gifts', 'office-essentials']) },
+  { from: 261, to: 280, profile: photoProfile('Corporate Desk Clock or Accessory', 'Corporate Gifts', 'Executive Gift Sets', 'Desk clock or accessory', 'A desk clock or desk accessory selection shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['joining-kits', 'executive-gifts', 'corporate-hampers', 'branded-gifts', 'office-essentials']) },
+  { from: 281, to: 288, profile: photoProfile('Corporate Desk Gadget', 'Corporate Gifts', 'Executive Gift Sets', 'Desk gadget', 'A desk gadget or presentation accessory shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['executive-gifts', 'corporate-hampers', 'office-essentials']) },
+  { from: 289, to: 296, profile: photoProfile('Corporate Travel Accessory', 'Corporate Gifts', 'Executive Gift Sets', 'Travel accessory', 'A travel or everyday accessory selection shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['joining-kits', 'executive-gifts', 'corporate-hampers', 'office-essentials']) },
+  { from: 297, to: 299, profile: photoProfile('Corporate Umbrella', 'Corporate Gifts', 'Executive Gift Sets', 'Umbrella', 'An umbrella selection shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['executive-gifts', 'corporate-hampers']) },
+  { from: 300, to: 308, profile: photoProfile('Corporate Work Bag', 'Corporate Gifts', 'Executive Gift Sets', 'Work bag', 'A work bag selection shown in the supplied corporate catalogue.', ['Corporate', 'Festival', 'Gratitude'], ['corporate-gifts'], ['joining-kits', 'executive-gifts', 'corporate-hampers', 'branded-gifts', 'office-essentials']) },
+  { from: 309, to: 323, profile: photoProfile('Corporate Award or Trophy', 'Corporate Gifts', 'Executive Gift Sets', 'Award or trophy', 'An award or trophy selection shown in the supplied corporate catalogue.', ['Corporate', 'Gratitude'], ['corporate-gifts'], ['executive-gifts']) },
+]
+
+const comingSoonIds = new Set(['corporate-145', 'corporate-146', 'corporate-147', 'corporate-170', 'corporate-171', 'corporate-172', 'corporate-173', 'corporate-174', 'corporate-212', 'corporate-215', 'corporate-216', 'corporate-220', 'corporate-221', 'corporate-222', 'corporate-223', 'corporate-234', 'corporate-235'])
+
+function profileForPhoto(id: string): PhotoProfile | null {
+  const match = /^(bags|drinkware|kids|candles|corporate)-(\d+)$/.exec(id)
+  if (!match) return null
+  const [, family, numberText] = match
+  const number = Number(numberText)
+  const ranges = family === 'bags' ? bagRanges : family === 'drinkware' ? drinkwareRanges : family === 'kids' ? kidsRanges : family === 'candles' ? candleRanges : corporateRanges
+  return ranges.find((range) => number >= range.from && number <= range.to)?.profile ?? null
+}
+
+// Photo dimensions are 178×150 or 194×229. Keep products quoteable, but flag
+// every catalogue thumbnail for replacement with a sharper approved image.
+export const cataloguePhotoSelections = catalogueSelections.map((selection) => {
+  const profile = profileForPhoto(selection.id)
+  const draft = comingSoonIds.has(selection.id) || !profile
+  const number = selection.id.slice(selection.id.lastIndexOf('-') + 1)
+  const publicName = draft ? 'Corporate catalogue image — coming soon' : `${profile.name} · Style ${number}`
+  return {
+    ...selection,
+    name: publicName,
+    category: profile?.category ?? 'Corporate Gifts',
+    subcategory: profile?.subcategory ?? 'Awaiting product details',
+    productType: profile?.productType ?? 'Unconfirmed catalogue image',
+    description: profile?.description ?? 'This catalogue image is marked as coming soon and is not currently offered as a product.',
+    occasions: profile?.occasions ?? [],
+    collectionIds: profile?.collectionIds ?? ['corporate-gifts'],
+    tags: profile?.collectionTags ?? [],
+    publicationStatus: draft ? 'draft' as const : 'active' as const,
+    quotationEligible: !draft,
+    imageQualityStatus: 'low-resolution-review' as const,
+    imageRightsStatus: 'unverified' as const,
+    reviewStatus: draft ? 'draft' as const : 'needs-review' as const,
+  }
+})
+
+const catalogueProducts: Product[] = cataloguePhotoSelections.map((photo): Product => ({
+  id: photo.id,
+  name: photo.name,
+  category: photo.category,
+  subcategory: photo.subcategory,
+  description: photo.description,
+  image: imageUrl(photo.image),
+  occasions: photo.occasions,
+  budgetBand: null,
+  minimumOrder: null,
+  inventoryStatus: 'not-provided',
+  active: photo.publicationStatus === 'active',
+  quotationEligible: photo.quotationEligible,
+  collectionIds: photo.collectionIds,
+  productType: photo.productType,
+  giftingType: photo.giftingType,
+  collectionTags: photo.tags,
+  customisationStatus: 'not-confirmed',
+  sourceReference: photo.sourceReference,
+  imageQualityStatus: photo.imageQualityStatus,
+  imageRightsStatus: photo.imageRightsStatus,
+  reviewStatus: photo.reviewStatus,
+}))
+
+export const draftCatalogueSelections = cataloguePhotoSelections.filter((photo) => photo.publicationStatus === 'draft')
+export const products: Product[] = [...curatedProducts, ...catalogueProducts].filter((product) => product.active && product.quotationEligible)
 
 export const hamperSeries = [
   { id: 'classic', name: 'Classic direction', note: 'Thoughtful little details', image: products[7].image, description: 'A visual starting point for a custom selection. Contents and pricing are confirmed in your enquiry.' },

@@ -23,6 +23,10 @@ export function Seo({ title, description }: { title: string; description: string
     let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')
     if (!ogUrl) { ogUrl = document.createElement('meta'); ogUrl.setAttribute('property', 'og:url'); document.head.append(ogUrl) }
     ogUrl.content = window.location.href
+    const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')
+    if (twitterTitle) twitterTitle.content = `${title} | RARA Moments`
+    const twitterDescription = document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')
+    if (twitterDescription) twitterDescription.content = description
   }, [title, description])
   return null
 }
@@ -95,8 +99,8 @@ export function ProductCard({ product, compact = false }: { product: Product; co
   }
   return <article className={`product-card ${compact ? 'product-card-compact' : ''}`}>
     <Link className="product-image-wrap" to={`/products/${product.id}`} aria-label={`View ${product.name}`}>
-      <img src={product.image} alt={product.name} loading="lazy" />
-      <span className="image-label">Curated with care</span>
+      <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
+      <span className="image-label">{product.imageQualityStatus === 'low-resolution-review' ? 'Catalogue preview' : 'Curated with care'}</span>
     </Link>
     <button type="button" className={`save-heart ${saved ? 'is-saved' : ''}`} aria-label={saved ? `Remove ${product.name} from saved gifts` : `Save ${product.name}`} aria-pressed={saved} onClick={() => toggle(product.id)}><Heart size={16} fill={saved ? 'currentColor' : 'none'} /></button>
     <div className="product-card-copy">
@@ -122,10 +126,10 @@ export function Footer() {
     <div className="footer-main wrap">
       <div className="footer-brand"><Link to="/" className="footer-logo"><img src={imageUrl('rara-moments-logo.jpeg')} alt="RARA Moments official logo" /></Link><p className="footer-tagline">Wrapped with Grace.<br /><i>Handcrafted with Love.</i></p><p>Thoughtfully curated gifting for life's most beautiful celebrations.</p></div>
       <div className="footer-column"><h3>Explore</h3><Link to="/shop">Shop all gifts</Link><Link to="/occasions">Shop by occasion</Link><Link to="/wedding">Wedding gifting</Link><Link to="/corporate">Corporate gifting</Link><Link to="/custom-hampers">Custom hampers</Link><Link to="/about">About RARA</Link></div>
-      <div className="footer-column"><h3>Collections</h3>{categories.slice(0, 5).map((category) => <Link key={category} to={`/shop?category=${encodeURIComponent(category)}`}>{category}</Link>)}</div>
+      <div className="footer-column"><h3>Collections</h3>{categories.map((category) => <Link key={category} to={`/shop?category=${encodeURIComponent(category)}`}>{category}</Link>)}</div>
       <div className="footer-column footer-contact"><h3>Let’s connect</h3><p>For product, event and bulk gifting enquiries, start a quote and we’ll help you plan.</p><Link to="/contact" className="footer-link">Contact RARA <ArrowRight size={14} /></Link><a className="footer-link" href={whatsappLink} target="_blank" rel="noreferrer">WhatsApp Business: +91 98706 87792 <ArrowRight size={14} /></a><Link to="/shipping">Shipping information</Link><Link to="/faq">Frequently asked questions</Link></div>
     </div>
-    <div className="footer-bottom wrap"><span>© {new Date().getFullYear()} RARA Moments. Wrapped with Grace.</span><div><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms & Conditions</Link></div><span className="sample-note">Prototype preview</span></div>
+    <div className="footer-bottom wrap"><span>© {new Date().getFullYear()} RARA Moments. Wrapped with Grace.</span><div><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms & Conditions</Link></div><span className="sample-note">Product details confirmed by enquiry</span></div>
   </footer>
 }
 
