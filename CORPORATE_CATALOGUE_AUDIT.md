@@ -57,4 +57,8 @@ No existing product name exactly matched a supplier product name, so no supplier
 
 ## Publication
 
-Build: passed locally. Git commit, push, GitHub Actions and live-site verification are recorded here after publication.
+- Production build: passed locally with `pnpm run build` (TypeScript check and Vite build).
+- Catalogue implementation commit: `4735d0577f06550fbc43521a307df6cf3d9e6b11`, pushed to `main`.
+- GitHub Actions run `51636130406`: completed successfully for the catalogue implementation commit.
+- Live website: the homepage and `/#/corporate` route loaded after publication. The corporate page displayed all six collection links, the 337-item combined catalogue, category filter, quote actions and corporate enquiry form.
+- Scope limitation: supplier collection pagination and 235 detail-page galleries remain unverified due to HTTP 429 responses, as detailed above. The live verification confirms deployment, not exhaustive supplier image completion.
