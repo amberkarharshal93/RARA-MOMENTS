@@ -1,4 +1,5 @@
 import { catalogueSelections } from './catalogue-selections'
+import { supplierCorporateProducts } from './corporate-supplier-products'
 
 export type BudgetBand = 'under100' | '100-250' | '250-500' | '500-1000' | '1000-2500' | '2500plus'
 
@@ -20,7 +21,9 @@ export type Product = {
   productType?: string
   giftingType?: 'personal' | 'corporate' | 'both'
   collectionTags?: string[]
+  searchTags?: string[]
   customisationStatus?: 'available' | 'not-confirmed' | 'not-available'
+  customisationNote?: string
   sourceReference?: string
   imageQualityStatus?: 'reviewed' | 'low-resolution-review' | 'unusable'
   imageRightsStatus?: 'verified' | 'unverified'
@@ -49,7 +52,7 @@ export const occasions = [
 export const quantityOptions = ['Just one', '2–10', '11–49', '50–99', '100+']
 
 export const corporateCollections = [
-  { id: 'joining-kits', title: 'Employee Joining Kits', description: 'A welcome selection planned around your team, brand and budget. Kit contents and availability are confirmed for each enquiry.', comingSoon: true },
+  { id: 'joining-kits', title: 'Employee Joining Kits', description: 'Supplier-listed welcome sets with room to discuss your preferred items, branding and packaging.' },
   { id: 'executive-gifts', title: 'Executive Gift Sets', description: 'Considered drinkware, keepsakes and desk gifts for clients, leaders and special milestones.' },
   { id: 'corporate-hampers', title: 'Corporate Hampers', description: 'A thoughtful mix for teams, clients and festive occasions, curated after we learn your brief.' },
   { id: 'branded-gifts', title: 'Custom-Branded Gifts', description: 'Ask about branding on selected gifts. Method, artwork and feasibility are confirmed per item.' },
@@ -332,7 +335,34 @@ const catalogueProducts: Product[] = cataloguePhotoSelections.map((photo): Produ
 }))
 
 export const draftCatalogueSelections = cataloguePhotoSelections.filter((photo) => photo.publicationStatus === 'draft')
-export const products: Product[] = [...curatedProducts, ...catalogueProducts].filter((product) => product.active && product.quotationEligible)
+const supplierProducts: Product[] = supplierCorporateProducts.map((product) => ({
+  id: product.id,
+  name: product.name,
+  category: 'Corporate Gifts',
+  subcategory: product.subcategory,
+  description: product.description,
+  image: imageUrl(product.imagePath),
+  additionalImages: product.additionalImagePaths.map(imageUrl),
+  occasions: ['Corporate'],
+  budgetBand: null,
+  minimumOrder: null,
+  inventoryStatus: 'not-provided',
+  active: true,
+  quotationEligible: true,
+  collectionIds: ['corporate-gifts'],
+  productType: product.productType,
+  giftingType: 'corporate',
+  collectionTags: product.collectionTags,
+  searchTags: product.searchTags,
+  customisationStatus: 'not-confirmed',
+  customisationNote: product.customisationNote,
+  sourceReference: 'Gifts & Beyond supplier catalogue',
+  imageQualityStatus: 'reviewed',
+  imageRightsStatus: 'verified',
+  reviewStatus: 'ready',
+}))
+
+export const products: Product[] = [...curatedProducts, ...catalogueProducts, ...supplierProducts].filter((product) => product.active && product.quotationEligible)
 
 export const hamperSeries = [
   { id: 'classic', name: 'Classic direction', note: 'Thoughtful little details', image: products[7].image, description: 'A visual starting point for a custom selection. Contents and pricing are confirmed in your enquiry.' },
