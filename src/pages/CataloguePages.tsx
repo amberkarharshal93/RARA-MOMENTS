@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ArrowRight, Check, Minus, Plus, Sparkles, Trash2 } from 'lucide-react'
-import { budgetOptions, categories, imageUrl, occasions, products, matchesBudget, type BudgetBand } from '../data/catalog'
+import { categories, collectionDefinitions, imageUrl, occasions, products } from '../data/catalog'
 import { useQuote } from '../context/QuoteContext'
 import { useWishlist } from '../context/WishlistContext'
 import { ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
@@ -16,25 +16,30 @@ export function ShopPage() {
   const maxBudget = Number(params.get('maxBudget')) || null
   const [search, setSearch] = useState(query)
   const [selectedOccasion, setSelectedOccasion] = useState(params.get('occasion') ?? 'All occasions')
-  const [budget, setBudget] = useState<BudgetBand | 'any'>('any')
+  const [subcategory, setSubcategory] = useState(params.get('subcategory') ?? 'All subcategories')
   const [productTypeFilter, setProductTypeFilter] = useState(params.get('type') ?? 'any')
   const [giftType, setGiftType] = useState('any')
   const [customisation, setCustomisation] = useState('any')
   const { ids: savedIds } = useWishlist()
+  const selectedCollection = collectionDefinitions.find((item) => item.label === category)
+  const subcategoryOptions = selectedCollection
+    ? [...selectedCollection.subcategories]
+    : Array.from(new Set(products.map((product) => product.subcategory))).sort()
   const shown = useMemo(() => products.filter((product) => {
-    const categoryMatch = category === 'All gifts' || product.category === category
+    const categoryMatch = category === 'All gifts' || Boolean(selectedCollection && product.collectionIds?.includes(selectedCollection.id))
     const term = search.toLowerCase().trim()
-    const searchMatch = !term || `${product.name} ${product.category} ${product.subcategory} ${product.description} ${product.occasions.join(' ')} ${product.productType ?? ''} ${(product.collectionTags ?? []).join(' ')}`.toLowerCase().includes(term)
+    const searchMatch = !term || `${product.name} ${product.id} ${product.category} ${product.subcategory} ${product.description} ${product.occasions.join(' ')} ${product.productType ?? ''} ${(product.collectionTags ?? []).join(' ')}`.toLowerCase().includes(term)
     const occasionMatch = selectedOccasion === 'All occasions' || product.occasions.includes(selectedOccasion)
-    const productCeiling = budgetOptions.find((item) => item.id === product.budgetBand)?.ceiling ?? Number.POSITIVE_INFINITY
-    const budgetMatch = maxBudget ? productCeiling <= maxBudget : budget === 'any' || matchesBudget(product, budget)
+    // Prices are quote-based and no verified product prices are stored, so budget is never used to hide products.
+    const budgetMatch = true
+    const subcategoryMatch = subcategory === 'All subcategories' || product.subcategory === subcategory
     const typeMatch = giftType === 'any' || (product.giftingType ?? 'personal') === giftType || product.giftingType === 'both'
     const productTypeMatch = productTypeFilter === 'any' || product.productType === productTypeFilter
     const customMatch = customisation === 'any' || (product.customisationStatus ?? 'not-confirmed') === customisation
     const collectionMatch = !collection || (product.collectionTags ?? []).includes(collection)
     const wishlistMatch = !wishlistOnly || savedIds.includes(product.id)
-    return categoryMatch && searchMatch && occasionMatch && budgetMatch && typeMatch && productTypeMatch && customMatch && collectionMatch && wishlistMatch
-  }), [category, search, selectedOccasion, budget, maxBudget, productTypeFilter, giftType, customisation, collection, wishlistOnly, savedIds])
+    return categoryMatch && searchMatch && occasionMatch && budgetMatch && subcategoryMatch && typeMatch && productTypeMatch && customMatch && collectionMatch && wishlistMatch
+  }), [category, selectedCollection, search, selectedOccasion, subcategory, productTypeFilter, giftType, customisation, collection, wishlistOnly, savedIds])
   const [page, setPage] = useState(1)
   const pageSize = 24
   const pageCount = Math.max(1, Math.ceil(shown.length / pageSize))
@@ -44,16 +49,28 @@ export function ShopPage() {
     const nextParams = new URLSearchParams(params)
     if (next === 'All gifts') nextParams.delete('category')
     else nextParams.set('category', next)
+    nextParams.delete('subcategory')
+    setSubcategory('All subcategories')
     setParams(nextParams)
+  }
+  const clearFilters = () => {
+    setSearch('')
+    setSelectedOccasion('All occasions')
+    setSubcategory('All subcategories')
+    setProductTypeFilter('any')
+    setGiftType('any')
+    setCustomisation('any')
+    setParams(new URLSearchParams())
   }
   return <main className="page-main">
     <Seo title={wishlistOnly ? 'Saved Gifts' : category === 'All gifts' ? 'Shop the Gift Collection' : category} description={`Explore thoughtful ${category.toLowerCase()} and gifting inspiration from RARA Moments. Ask us for a personal quote.`} />
     <section className="page-hero page-hero-shop"><div className="wrap"><span className="eyebrow">A COLLECTION OF LITTLE MOMENTS</span><h1>Gifts to make<br /><em>memories of.</em></h1><p>Thoughtfully chosen details for celebrations, keepsakes and meaningful gestures.</p><div className="crumb"><Link to="/">Home</Link><span>/</span><span>Shop</span></div></div><div className="page-hero-art"><img src={imageUrl('products/woven-colourful-round-boxes.jpg')} alt="Colourful woven round gift boxes" /></div></section>
     <section className="wrap shop-page-content"><SectionHeading kicker={wishlistOnly ? 'YOUR SAVED IDEAS' : 'EXPLORE THE COLLECTION'} title={wishlistOnly ? 'Gifts you have saved.' : category === 'All gifts' ? 'Find your thoughtful little something.' : category} text="A sample selection to begin. Ask us about contents, availability and quantities." />
-      <div className="shop-filters"><label className="collection-search"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search gifts, details or occasions…" aria-label="Search catalogue" /></label><select aria-label="Filter by category" value={category} onChange={(e) => updateCategory(e.target.value)}><option>All gifts</option>{categories.map((item) => <option key={item}>{item}</option>)}</select><select aria-label="Filter by occasion" value={selectedOccasion} onChange={(e) => setSelectedOccasion(e.target.value)}><option>All occasions</option>{occasions.map((item) => <option key={item}>{item}</option>)}</select><select aria-label="Filter by product type" value={productTypeFilter} onChange={(e) => setProductTypeFilter(e.target.value)}><option value="any">All product types</option>{Array.from(new Set(products.map((product) => product.productType).filter((item): item is string => Boolean(item)))).sort().map((item) => <option key={item}>{item}</option>)}</select><select aria-label="Filter by budget" value={maxBudget ? `max-${maxBudget}` : budget} onChange={(e) => { if (e.target.value.startsWith('max-')) { const amount = e.target.value.slice(4); const next = new URLSearchParams(params); next.set('maxBudget', amount); setParams(next); setBudget('any') } else { const next = new URLSearchParams(params); next.delete('maxBudget'); setParams(next); setBudget(e.target.value as BudgetBand | 'any') } }}><option value="any">Any budget</option>{[100, 250, 500, 1000, 2000, 5000].map((amount) => <option key={amount} value={`max-${amount}`}>Under ₹{amount.toLocaleString('en-IN')}</option>)}</select><select aria-label="Filter by gifting type" value={giftType} onChange={(e) => setGiftType(e.target.value)}><option value="any">Personal & corporate</option><option value="personal">Personal gifting</option><option value="corporate">Corporate gifting</option></select><select aria-label="Filter by personalisation" value={customisation} onChange={(e) => setCustomisation(e.target.value)}><option value="any">Any customisation</option><option value="available">Confirmed customisation</option><option value="not-confirmed">Ask about customisation</option><option value="not-available">Not customisable</option></select><span className="result-count">{shown.length} sample {shown.length === 1 ? 'piece' : 'pieces'}</span></div>
+      {maxBudget && <p className="budget-request-note">Budget request: under ₹{maxBudget.toLocaleString('en-IN')}. Product prices are quote-based, so this request does not filter by unverified prices.</p>}
+      <div className="shop-filters"><label className="collection-search"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search gifts, IDs or occasions…" aria-label="Search catalogue" /></label><select aria-label="Filter by category" value={category} onChange={(e) => updateCategory(e.target.value)}><option>All gifts</option>{categories.map((item) => <option key={item}>{item}</option>)}</select><select aria-label="Filter by subcategory" value={subcategory} onChange={(e) => setSubcategory(e.target.value)}><option>All subcategories</option>{subcategoryOptions.map((item) => <option key={item}>{item}</option>)}</select><select aria-label="Filter by occasion" value={selectedOccasion} onChange={(e) => setSelectedOccasion(e.target.value)}><option>All occasions</option>{occasions.map((item) => <option key={item}>{item}</option>)}</select><select aria-label="Filter by product type" value={productTypeFilter} onChange={(e) => setProductTypeFilter(e.target.value)}><option value="any">All product types</option>{Array.from(new Set(products.map((product) => product.productType).filter((item): item is string => Boolean(item)))).sort().map((item) => <option key={item}>{item}</option>)}</select><select aria-label="Filter by gifting type" value={giftType} onChange={(e) => setGiftType(e.target.value)}><option value="any">Personal & corporate</option><option value="personal">Personal gifting</option><option value="corporate">Corporate gifting</option></select><select aria-label="Filter by personalisation" value={customisation} onChange={(e) => setCustomisation(e.target.value)}><option value="any">Any customisation</option><option value="available">Confirmed customisation</option><option value="not-confirmed">Ask about customisation</option><option value="not-available">Not customisable</option></select><span className="result-count">{shown.length} verified {shown.length === 1 ? 'listing' : 'listings'}</span><button type="button" className="clear-filters" onClick={clearFilters}>Clear filters</button></div>
       <div className="category-chips shop-category-chips"><button className={category === 'All gifts' ? 'selected' : ''} onClick={() => updateCategory('All gifts')}>All gifts</button>{categories.map((item) => <button key={item} className={category === item ? 'selected' : ''} onClick={() => updateCategory(item)}>{item}</button>)}</div>
       {shown.length ? <><div className="product-grid">{visibleProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div>{pageCount > 1 && <nav className="catalog-pagination" aria-label="Catalogue pages"><button type="button" disabled={page === 1} onClick={() => { setPage((current) => Math.max(1, current - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Previous</button><span>Page {page} of {pageCount} · {shown.length} gifts</span><button type="button" disabled={page === pageCount} onClick={() => { setPage((current) => Math.min(pageCount, current + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Next</button></nav>}</> : <div className="empty-panel"><Sparkles /><h3>{wishlistOnly && !savedIds.length ? 'No saved gifts yet.' : 'We’ll help you find the right piece.'}</h3><p>{wishlistOnly && !savedIds.length ? 'Tap the heart on any gift to save it here.' : 'There are no sample items in this collection yet. Share the occasion and we can help you explore.'}</p><Link to="/shop" className="button button-dark">Explore gifts <ArrowRight size={15} /></Link></div>}
-      <div className="catalogue-note"><Sparkles size={18} /><p><b>Looking for something specific?</b> This is a small sample from a much wider catalogue. Share the occasion and quantity in your quote and we’ll help you plan.</p><Link to="/contact" className="text-action">Talk to us <ArrowRight size={15} /></Link></div>
+      <div className="catalogue-note"><Sparkles size={18} /><p><b>Looking for something specific?</b> We have additional catalogue photographs awaiting product verification. Share the occasion and quantity in your quote and we’ll help you plan.</p><Link to="/contact" className="text-action">Talk to us <ArrowRight size={15} /></Link></div>
     </section>
   </main>
 }
@@ -89,26 +106,31 @@ export function QuotePage() {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
+  const [giftingType, setGiftingType] = useState('')
   const [occasion, setOccasion] = useState('')
   const [extra, setExtra] = useState('')
   const items = lines.map((line) => ({ ...line, product: products.find((product) => product.id === line.productId) })).filter((item) => item.product)
   const total = lines.reduce((sum, line) => sum + line.quantity, 0)
   const sendQuote = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const selected = items.map(({ product, quantity }) => `• ${product?.name} (ref: ${product?.id}) — quantity: ${quantity}`).join('\n')
+    const siteBase = `${window.location.origin}${window.location.pathname}`
+    const selected = items.map(({ product, quantity }) => product
+      ? `• ${product.name} (ID: ${product.id}) — quantity: ${quantity}\n  ${siteBase}#/products/${product.id}`
+      : '').filter(Boolean).join('\n')
     openWhatsApp([
       'Hello RARA Moments, I would like a quote for these gifts.',
-      `Name: ${name}`, `Phone: ${phone}`, email && `Email: ${email}`, `Occasion: ${occasion}`,
+      name && `Name: ${name}`, phone && `Phone: ${phone}`, email && `Email: ${email}`,
+      giftingType && `Gifting type: ${giftingType}`, occasion && `Occasion: ${occasion}`,
       `Selected products:\n${selected}`, extra && `Additional requirements: ${extra}`,
     ].filter(Boolean).join('\n'))
   }
   return <main className="page-main quote-page"><Seo title="Your Quote Selection" description="Review your selected gifts and share your details to request a RARA Moments quotation." />
     <section className="page-hero page-hero-simple"><div className="wrap"><span className="eyebrow">A THOUGHTFUL SELECTION</span><h1>Your quote, <em>your way.</em></h1><p>Bring a few favourites together and tell us a little about what you’re planning.</p><div className="crumb"><Link to="/">Home</Link><span>/</span><span>Quote selection</span></div></div></section>
     <section className="wrap quote-layout"><div className="quote-items-panel"><div className="quote-panel-heading"><div><span className="eyebrow">YOUR SELECTION</span><h2>{total} {total === 1 ? 'gift' : 'gifts'} selected</h2></div>{items.length > 0 && <button className="clear-button" onClick={clear}><Trash2 size={14} /> Clear selection</button>}</div>
-      {items.length ? <div className="quote-items">{items.map(({ product, quantity: qty }) => product && <article className="quote-line" key={product.id}><Link to={`/products/${product.id}`} className="quote-line-image"><img src={product.image} alt={product.name} /></Link><div className="quote-line-copy"><span className="eyebrow">{product.category}</span><Link to={`/products/${product.id}`}>{product.name}</Link><small>Price and MOQ to be confirmed</small></div><div className="quote-line-controls"><div className="quantity-stepper"><button aria-label={`Reduce ${product.name}`} onClick={() => setQuantity(product.id, qty - 1)}><Minus size={14} /></button><input aria-label={`${product.name} quantity`} type="number" min="1" value={qty} onChange={(e) => setQuantity(product.id, Number(e.target.value) || 1)} /><button aria-label={`Increase ${product.name}`} onClick={() => setQuantity(product.id, qty + 1)}><Plus size={14} /></button></div><button className="remove-line" onClick={() => remove(product.id)}><Trash2 size={14} /> Remove</button></div></article>)}</div> : <div className="quote-empty"><span className="empty-gift"><Sparkles /></span><h3>Your selection starts here.</h3><p>Save pieces that catch your eye and bring them together in one quote.</p><Link to="/shop" className="button button-dark">Explore gifts <ArrowRight size={15} /></Link></div>}
+      {items.length ? <div className="quote-items">{items.map(({ product, quantity: qty }) => product && <article className="quote-line" key={product.id}><Link to={`/products/${product.id}`} className="quote-line-image"><img src={product.image} alt={product.name} /></Link><div className="quote-line-copy"><span className="eyebrow">{product.category} · {product.id}</span><Link to={`/products/${product.id}`}>{product.name}</Link><small>Price and availability are confirmed in your quote.</small></div><div className="quote-line-controls"><div className="quantity-stepper"><button aria-label={`Reduce ${product.name}`} onClick={() => setQuantity(product.id, qty - 1)}><Minus size={14} /></button><input aria-label={`${product.name} quantity`} type="number" min="1" step="1" value={qty} onChange={(e) => setQuantity(product.id, Number(e.target.value) || 1)} /><button aria-label={`Increase ${product.name}`} onClick={() => setQuantity(product.id, qty + 1)}><Plus size={14} /></button></div><button className="remove-line" onClick={() => remove(product.id)}><Trash2 size={14} /> Remove</button></div></article>)}</div> : <div className="quote-empty"><span className="empty-gift"><Sparkles /></span><h3>Your selection starts here.</h3><p>Save pieces that catch your eye and bring them together in one quote.</p><Link to="/shop" className="button button-dark">Explore gifts <ArrowRight size={15} /></Link></div>}
       <Link className="continue-shopping" to="/shop"><ArrowRight className="back-arrow" size={14} /> Continue exploring</Link>
       </div>
-      {items.length > 0 && <aside className="quote-form-panel"><span className="eyebrow">LET’S PLAN SOMETHING LOVELY</span><h2>Tell us a little <em>more.</em></h2><p>Complete your details to open a prefilled WhatsApp message with your selection.</p><form className="enquiry-form" onSubmit={sendQuote}><label>Your name<input required value={name} onChange={(e) => setName(e.target.value)} placeholder="How should we address you?" /></label><div className="form-two"><label>Phone number<input required type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Your preferred number" /></label><label>Email address<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Optional" /></label></div><label>What are you celebrating?<select required value={occasion} onChange={(e) => setOccasion(e.target.value)}><option value="" disabled>Select an occasion</option>{occasions.map((item) => <option key={item}>{item}</option>)}</select></label><label>Anything else we should know?<textarea rows={4} value={extra} onChange={(e) => setExtra(e.target.value)} placeholder="Date, location or a little about your vision…" /></label><button className="button button-dark form-submit">Continue in WhatsApp <ArrowRight size={15} /></button><small className="form-disclaimer">WhatsApp opens a message draft. Please press Send in WhatsApp to send your enquiry. This website does not receive or store it.</small></form></aside>}
+      {items.length > 0 && <aside className="quote-form-panel"><span className="eyebrow">LET’S PLAN SOMETHING LOVELY</span><h2>Tell us a little <em>more.</em></h2><p>Complete your details to open a prefilled WhatsApp message with your selection.</p><form className="enquiry-form" onSubmit={sendQuote}><label>Your name<input required value={name} onChange={(e) => setName(e.target.value)} placeholder="How should we address you?" /></label><div className="form-two"><label>Phone number<input required type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Your preferred number" /></label><label>Email address<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Optional" /></label></div><label>Gifting for<select value={giftingType} onChange={(e) => setGiftingType(e.target.value)}><option value="">Choose if known</option><option>Personal gifting</option><option>Corporate gifting</option><option>Both / not sure yet</option></select></label><label>What are you celebrating?<select required value={occasion} onChange={(e) => setOccasion(e.target.value)}><option value="" disabled>Select an occasion</option>{occasions.map((item) => <option key={item}>{item}</option>)}</select></label><label>Anything else we should know?<textarea rows={4} value={extra} onChange={(e) => setExtra(e.target.value)} placeholder="Date, location or a little about your vision…" /></label><button className="button button-dark form-submit">Continue in WhatsApp <ArrowRight size={15} /></button><small className="form-disclaimer">WhatsApp opens a message draft. Please review it and press Send in WhatsApp. This website does not receive or store the message.</small></form></aside>}
     </section>
   </main>
 }

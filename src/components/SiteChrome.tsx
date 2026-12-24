@@ -100,10 +100,11 @@ export function ProductCard({ product, compact = false }: { product: Product; co
     </Link>
     <button type="button" className={`save-heart ${saved ? 'is-saved' : ''}`} aria-label={saved ? `Remove ${product.name} from saved gifts` : `Save ${product.name}`} aria-pressed={saved} onClick={() => toggle(product.id)}><Heart size={16} fill={saved ? 'currentColor' : 'none'} /></button>
     <div className="product-card-copy">
-      <span className="eyebrow product-category">{product.category}</span>
+      <span className="eyebrow product-category">{product.category} · {product.subcategory}</span>
       <Link to={`/products/${product.id}`} className="product-name">{product.name}</Link>
       {!compact && <p>{product.description}</p>}
-      <div className="product-card-bottom"><span className="moq-note">MOQ to be confirmed</span><button className={`small-quote ${added ? 'added' : ''}`} onClick={addToQuote}>{added ? <><Check size={14} /> Added</> : <>Add to quote <ArrowRight size={14} /></>}</button></div>
+      {product.occasions.length > 0 && <div className="product-card-tags" aria-label="Suitable occasions">{product.occasions.slice(0, 3).map((occasion) => <span key={occasion}>{occasion}</span>)}</div>}
+      <div className="product-card-bottom"><small className="product-card-id">Product ID: {product.id}</small><div className="product-card-actions"><Link className="product-details-link" to={`/products/${product.id}`}>View details <ArrowRight size={13} /></Link><button className={`small-quote ${added ? 'added' : ''}`} onClick={addToQuote}>{added ? <><Check size={14} /> Added</> : <>Add to quote <ArrowRight size={14} /></>}</button></div></div>
     </div>
   </article>
 }

@@ -9,7 +9,7 @@ function readWishlist() {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
     if (!Array.isArray(stored)) return []
-    return stored.filter((id): id is string => typeof id === 'string' && products.some((product) => product.id === id))
+    return stored.filter((id): id is string => typeof id === 'string' && products.some((product) => product.id === id && product.active))
   } catch { return [] }
 }
 
@@ -20,7 +20,10 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
     ids,
     count: ids.length,
     has: (id) => ids.includes(id),
-    toggle: (id) => setIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]),
+    toggle: (id) => {
+      if (!products.some((product) => product.id === id && product.active)) return
+      setIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
+    },
   }), [ids])
   return <WishlistContext.Provider value={value}>{children}</WishlistContext.Provider>
 }

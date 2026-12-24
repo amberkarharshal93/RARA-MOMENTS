@@ -21,7 +21,7 @@ function readStoredLines(): QuoteLine[] {
     const parsed: unknown = JSON.parse(saved)
     if (!Array.isArray(parsed)) return []
     return parsed.filter((line): line is QuoteLine => Boolean(
-      line && typeof line.productId === 'string' && products.some((product) => product.id === line.productId)
+      line && typeof line.productId === 'string' && products.some((product) => product.id === line.productId && product.active && product.quotationEligible)
       && Number.isFinite(line.quantity) && line.quantity > 0,
     )).map((line) => ({ productId: line.productId, quantity: Math.floor(line.quantity) }))
   } catch {
@@ -39,11 +39,14 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
   const value = useMemo<QuoteContextValue>(() => ({
     lines,
     count: lines.reduce((total, line) => total + line.quantity, 0),
-    add: (productId, quantity = 1) => setLines((current) => {
+    add: (productId, quantity = 1) => {
+      if (!products.some((product) => product.id === productId && product.active && product.quotationEligible)) return
+      setLines((current) => {
       const found = current.find((line) => line.productId === productId)
       if (found) return current.map((line) => line.productId === productId ? { ...line, quantity: line.quantity + quantity } : line)
       return [...current, { productId, quantity: Math.max(1, quantity) }]
-    }),
+      })
+    },
     setQuantity: (productId, quantity) => setLines((current) => quantity < 1
       ? current.filter((line) => line.productId !== productId)
       : current.map((line) => line.productId === productId ? { ...line, quantity: Math.floor(quantity) } : line)),
