@@ -4,6 +4,21 @@ export function whatsappHref(message: string) {
   return `https://wa.me/${whatsappBusinessNumber}?text=${encodeURIComponent(message)}`
 }
 
+export function productEnquiryMessage(product: { name: string; id: string }, quantity: number | string = 'Please advise') {
+  const siteBase = `${window.location.origin}${window.location.pathname}`
+  return [
+    'Hello RARA Moments!',
+    '',
+    'I am interested in:',
+    `Product: ${product.name}`,
+    `Product ID: ${product.id}`,
+    `Product page: ${siteBase}#/products/${encodeURIComponent(product.id)}`,
+    `Quantity: ${quantity}`,
+    '',
+    'Please share the price and availability.',
+  ].join('\n')
+}
+
 export function openWhatsApp(message: string) {
   window.open(whatsappHref(message), '_blank', 'noopener,noreferrer')
 }

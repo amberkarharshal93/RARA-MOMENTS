@@ -38,7 +38,8 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<QuoteContextValue>(() => ({
     lines,
-    count: lines.reduce((total, line) => total + line.quantity, 0),
+    // The header badge represents selected products; quantities stay editable per product.
+    count: lines.length,
     add: (productId, quantity = 1) => {
       if (!products.some((product) => product.id === productId && product.active && product.quotationEligible)) return
       setLines((current) => {
