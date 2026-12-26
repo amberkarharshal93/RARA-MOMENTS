@@ -1,5 +1,6 @@
 import { catalogueSelections } from './catalogue-selections'
 import { supplierCorporateProducts } from './corporate-supplier-products'
+import aakashBagsCatalogue from './aakash-bags-accessories.json'
 
 export type BudgetBand = 'under100' | '100-250' | '250-500' | '500-1000' | '1000-2500' | '2500plus'
 
@@ -24,6 +25,9 @@ export type Product = {
   searchTags?: string[]
   customisationStatus?: 'available' | 'not-confirmed' | 'not-available'
   customisationNote?: string
+  supplierProductId?: string
+  supplierUrl?: string
+  verifiedSpecifications?: { label: string; value: string }[]
   sourceReference?: string
   imageQualityStatus?: 'reviewed' | 'low-resolution-review' | 'unusable'
   imageRightsStatus?: 'verified' | 'unverified'
@@ -32,6 +36,7 @@ export type Product = {
 
 export const collectionDefinitions = [
   { id: 'return-gifts', label: 'Return Gifts', subcategories: ['Potlis and Pouches', 'Clutches and Handbags', 'Fabric Pouches', 'Gift Bags', 'Woven Baskets', 'Brass Gifts', 'German Silver Gifts', 'Meenakari Gifts', 'Decorative Boxes', 'Jewellery Organisers', 'Candles', 'Pooja Gifts', 'Traditional Gift Sets', 'Keepsakes', 'Wedding Return Gifts'] },
+  { id: 'bags-accessories', label: 'Bags & Accessories', subcategories: ['Potli Bags', 'Ethnic Handbags', 'Wedding & Festive Pouches', 'Coin & Money Pouches', 'Wallets', 'Tote & Jute Bags', 'Cosmetic Bags', 'Jewellery Organizers', 'Gift Bags & Packaging', 'Other Relevant Accessories'] },
   { id: 'gift-hampers', label: 'Gift Hampers', subcategories: ['Traditional Hampers', 'Wedding Hampers', 'Festive Hampers', 'Corporate Hampers', 'Personalised Hampers', 'Ready-made Hampers', 'Custom Hampers', 'Luxury Gift Boxes', 'Dry Fruit Gift Sets'] },
   { id: 'wedding-gifts', label: 'Wedding Gifts', subcategories: ['Haldi Gifts', 'Mehendi Gifts', 'Bridal Gifts', 'Wedding Favours', 'Welcome Hampers', 'Pooja and Ceremony Gifts', 'Wedding Return Gifts', 'Guest Gifting', 'Wedding Gift Trays', 'Wedding Keepsakes'] },
   { id: 'corporate-gifts', label: 'Corporate Gifts', subcategories: ['Employee Joining Kits', 'Executive Gift Sets', 'Corporate Hampers', 'Custom-Branded Gifts', 'Festive Corporate Gifts', 'Corporate Drinkware and Office Essentials'] },
@@ -362,7 +367,33 @@ const supplierProducts: Product[] = supplierCorporateProducts.map((product) => (
   reviewStatus: 'ready',
 }))
 
-export const products: Product[] = [...curatedProducts, ...catalogueProducts, ...supplierProducts].filter((product) => product.active && product.quotationEligible)
+const aakashBagProducts: Product[] = aakashBagsCatalogue.map((product) => ({
+  id: product.id,
+  supplierProductId: product.supplierProductId,
+  supplierUrl: product.supplierUrl,
+  name: product.name,
+  category: product.category,
+  subcategory: product.subcategory,
+  description: product.description,
+  image: imageUrl(product.image),
+  additionalImages: product.additionalImages.map(imageUrl),
+  verifiedSpecifications: product.verifiedSpecifications,
+  occasions: [],
+  budgetBand: null,
+  minimumOrder: null,
+  inventoryStatus: 'not-provided',
+  active: true,
+  quotationEligible: true,
+  collectionIds: product.collectionIds,
+  searchTags: [product.subcategory, product.name],
+  customisationStatus: 'not-confirmed',
+  sourceReference: product.sourceReference,
+  imageQualityStatus: 'reviewed',
+  imageRightsStatus: 'verified',
+  reviewStatus: 'ready',
+}))
+
+export const products: Product[] = [...curatedProducts, ...catalogueProducts, ...supplierProducts, ...aakashBagProducts].filter((product) => product.active && product.quotationEligible)
 
 export const hamperSeries = [
   { id: 'classic', name: 'Classic direction', note: 'Thoughtful little details', image: products[7].image, description: 'A visual starting point for a custom selection. Contents and pricing are confirmed in your enquiry.' },

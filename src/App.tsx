@@ -5,6 +5,7 @@ import { Header, Footer, QuoteDock, WhatsAppButton } from './components/SiteChro
 import { HomePage } from './pages/HomePage'
 import { OccasionPage, ProductPage, QuotePage, ShopPage } from './pages/CataloguePages'
 import { StoryPage } from './pages/StoryPages'
+import { BagsAccessoriesPage } from './pages/BagsAccessoriesPage'
 
 function ScrollToTop() {
   const location = useLocation()
@@ -24,6 +25,7 @@ export function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/shop" element={<ShopPage />} />
+      <Route path="/bags-accessories" element={<BagsAccessoriesPage />} />
       <Route path="/occasions" element={<OccasionPage />} />
       <Route path="/products/:id" element={<ProductPage />} />
       <Route path="/quote" element={<QuotePage />} />
