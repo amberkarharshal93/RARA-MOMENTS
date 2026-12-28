@@ -11,6 +11,7 @@ export type SupplierCorporateProduct = {
   collectionTags: string[]
   searchTags: string[]
   sourceUrl: string
+  reviewStatus?: 'ready' | 'needs-review'
   customisationNote?: string
 }
 

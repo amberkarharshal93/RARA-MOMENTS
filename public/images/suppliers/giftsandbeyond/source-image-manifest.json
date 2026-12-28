@@ -15,10 +15,10 @@
     "detailPagesBlockedByHttp429": 235,
     "sourceImageUrlsRecorded": 367,
     "mappedLocalImageFiles": 367,
-    "localImageFilesPresent": 474,
-    "localImageFilesWithoutSourceManifestEntry": 107,
+    "localImageFilesPresent": 466,
+    "localImageFilesWithoutSourceManifestEntry": 99,
     "failedImageDownloadsRecorded": 0,
-    "duplicateImageContents": 8,
+    "duplicateImageContents": 0,
     "uniqueLocalImageContents": 466
   },
   "products": [
@@ -6585,15 +6585,7 @@
     "suppliers/giftsandbeyond/executive-hamper-glass-bottle.jpg",
     "suppliers/giftsandbeyond/executive-wooden-hamper.jpg",
     "suppliers/giftsandbeyond/mgh-3116-travel-tumbler.jpg",
-    "suppliers/giftsandbeyond/mgh-3183-single-wall-mug.png",
-    "suppliers/giftsandbeyond/mgh-3192-vacuum-flask.jpg",
     "suppliers/giftsandbeyond/mgh-7075-vacuum-flask.png",
-    "suppliers/giftsandbeyond/mgh-7100-laptop-stand.jpg",
-    "suppliers/giftsandbeyond/mgh-8030-10-diary.png",
-    "suppliers/giftsandbeyond/mgh-8030-36-pocket-diary.png",
-    "suppliers/giftsandbeyond/mgh-8030-38-b5-diary.png",
-    "suppliers/giftsandbeyond/mgh-9056-1-bamboo-wireless-charger.jpg",
-    "suppliers/giftsandbeyond/mgh9028-bamboo-usb-cable-set.jpg",
     "suppliers/giftsandbeyond/mgh9058-round-keychain.png",
     "suppliers/giftsandbeyond/premium-hamper-tumbler.jpg",
     "suppliers/giftsandbeyond/wireless-powerbank-diary.jpg"
@@ -6602,7 +6594,7 @@
     "status": "incomplete",
     "reasons": [
       "235 product detail pages were rate-limited (HTTP 429), so additional gallery images could not be checked.",
-      "107 local image files in the supplier directory are not linked by a source URL in this manifest.",
+      "99 local image files in the supplier directory are not linked by a source URL in this manifest.",
       "Category-level collection pagination was not fully crawled."
     ]
   }
