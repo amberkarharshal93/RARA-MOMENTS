@@ -1,6 +1,7 @@
 import { catalogueSelections } from './catalogue-selections'
 import { supplierCorporateProducts } from './corporate-supplier-products'
 import aakashBagsCatalogue from './aakash-bags-accessories.json'
+import { babyKidsReturnGiftCatalogue } from './baby-kids-return-gifts'
 
 export type BudgetBand = 'under100' | '100-250' | '250-500' | '500-1000' | '1000-2500' | '2500plus'
 
@@ -27,6 +28,7 @@ export type Product = {
   customisationNote?: string
   supplierProductId?: string
   supplierUrl?: string
+  supplierImageSources?: string[]
   verifiedSpecifications?: { label: string; value: string }[]
   sourceReference?: string
   imageQualityStatus?: 'reviewed' | 'low-resolution-review' | 'unusable'
@@ -35,7 +37,7 @@ export type Product = {
 }
 
 export const collectionDefinitions = [
-  { id: 'return-gifts', label: 'Return Gifts', subcategories: ['Potlis and Pouches', 'Clutches and Handbags', 'Fabric Pouches', 'Gift Bags', 'Woven Baskets', 'Brass Gifts', 'German Silver Gifts', 'Meenakari Gifts', 'Decorative Boxes', 'Jewellery Organisers', 'Candles', 'Pooja Gifts', 'Traditional Gift Sets', 'Keepsakes', 'Wedding Return Gifts'] },
+  { id: 'return-gifts', label: 'Return Gifts', subcategories: ['Potlis and Pouches', 'Clutches and Handbags', 'Fabric Pouches', 'Gift Bags', 'Woven Baskets', 'Brass Gifts', 'German Silver Gifts', 'Meenakari Gifts', 'Decorative Boxes', 'Jewellery Organisers', 'Candles', 'Pooja Gifts', 'Pooja & Religious Gifts', 'Traditional Gift Sets', 'Traditional Indian Gifts', 'Decorative Gift Items', 'Festive Return Gifts', 'Haldi & Mehndi Gifts', 'Baby Shower Return Gifts', 'Kids Birthday Return Gifts', 'Keepsakes', 'Wedding Return Gifts'] },
   { id: 'bags-accessories', label: 'Bags & Accessories', subcategories: ['Potli Bags', 'Ethnic Handbags', 'Wedding & Festive Pouches', 'Coin & Money Pouches', 'Wallets', 'Tote & Jute Bags', 'Cosmetic Bags', 'Jewellery Organizers', 'Gift Bags & Packaging', 'Other Relevant Accessories'] },
   { id: 'gift-hampers', label: 'Gift Hampers', subcategories: ['Traditional Hampers', 'Wedding Hampers', 'Festive Hampers', 'Corporate Hampers', 'Personalised Hampers', 'Ready-made Hampers', 'Custom Hampers', 'Luxury Gift Boxes', 'Dry Fruit Gift Sets'] },
   { id: 'wedding-gifts', label: 'Wedding Gifts', subcategories: ['Haldi Gifts', 'Mehendi Gifts', 'Bridal Gifts', 'Wedding Favours', 'Welcome Hampers', 'Pooja and Ceremony Gifts', 'Wedding Return Gifts', 'Guest Gifting', 'Wedding Gift Trays', 'Wedding Keepsakes'] },
@@ -43,7 +45,7 @@ export const collectionDefinitions = [
   { id: 'personalised-gifts', label: 'Personalised Gifts', subcategories: ['Engraved Gifts', 'Personalised Frames', 'Name-based Gifts', 'Custom Gift Boxes', 'Personalised Keepsakes', 'Customised Gift Sets'] },
   { id: 'festive-gifts', label: 'Festive Gifts', subcategories: ['Diwali', 'Ganesh Chaturthi', 'Navratri', 'Holi', 'Raksha Bandhan', 'Christmas and New Year', 'Festival Hampers', 'Celebration Gifts'] },
   { id: 'home-lifestyle', label: 'Home & Lifestyle', subcategories: ['Home Decor', 'Decorative Trays', 'Candles', 'Bottles and Tumblers', 'Drinkware', 'Organisers', 'Utility Gifts', 'Table Accessories', 'Decorative Gift Sets'] },
-  { id: 'baby-kids', label: 'Baby & Kids', subcategories: ['Baby Shower Gifts', 'Newborn Gifts', 'Kids Birthday Return Gifts', 'Kids Drinkware', 'Lunch Boxes', 'Toys', 'Stationery and Art Sets', 'Desk Gifts', 'Personalised Baby Gifts', 'Baby Keepsakes', 'Kids Gift Sets'] },
+  { id: 'baby-kids', label: 'Baby & Kids', subcategories: ['Baby Shower Gifts', 'Baby Shower Return Gifts', 'Newborn Gifts', 'Kids Birthday Return Gifts', 'Kids Drinkware', 'Lunch Boxes', 'Toys', 'Stationery and Art Sets', 'Kids Accessories', 'Desk Gifts', 'Personalised Baby Gifts', 'Baby Keepsakes', 'Kids Gift Sets'] },
 ] as const
 
 export const categories = collectionDefinitions.map((collection) => collection.label)
@@ -393,7 +395,36 @@ const aakashBagProducts: Product[] = aakashBagsCatalogue.map((product) => ({
   reviewStatus: 'ready',
 }))
 
-export const products: Product[] = [...curatedProducts, ...catalogueProducts, ...supplierProducts, ...aakashBagProducts].filter((product) => product.active && product.quotationEligible)
+const babyKidsReturnGiftProducts: Product[] = babyKidsReturnGiftCatalogue.map((product) => ({
+  id: product.id,
+  name: product.name,
+  category: product.category,
+  subcategory: product.subcategory,
+  description: product.description,
+  image: imageUrl(product.imagePath),
+  additionalImages: product.additionalImagePaths.map(imageUrl),
+  supplierImageSources: product.supplierImageSources,
+  supplierProductId: product.supplierProductId,
+  supplierUrl: product.supplierUrl,
+  sourceReference: product.sourceReference,
+  verifiedSpecifications: product.verifiedSpecifications,
+  occasions: product.occasions,
+  budgetBand: null,
+  minimumOrder: null,
+  inventoryStatus: 'not-provided',
+  active: true,
+  quotationEligible: true,
+  collectionIds: product.collectionIds,
+  productType: product.subcategory,
+  giftingType: product.giftingType,
+  searchTags: product.searchTags,
+  customisationStatus: 'not-confirmed',
+  imageQualityStatus: 'reviewed',
+  imageRightsStatus: 'verified',
+  reviewStatus: 'ready',
+}))
+
+export const products: Product[] = [...curatedProducts, ...catalogueProducts, ...supplierProducts, ...aakashBagProducts, ...babyKidsReturnGiftProducts].filter((product) => product.active && product.quotationEligible)
 
 export const hamperSeries = [
   { id: 'classic', name: 'Classic direction', note: 'Thoughtful little details', image: products[7].image, description: 'A visual starting point for a custom selection. Contents and pricing are confirmed in your enquiry.' },

@@ -58,6 +58,8 @@ export function Header() {
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
           <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
           <NavLink to="/shop" onClick={closeMenu}>Shop</NavLink>
+          <NavLink to="/return-gifts" onClick={closeMenu}>Return Gifts</NavLink>
+          <NavLink to="/baby-kids" onClick={closeMenu}>Baby & Kids</NavLink>
           <NavLink to="/bags-accessories" onClick={closeMenu}>Bags & Accessories</NavLink>
           <NavLink to="/occasions" onClick={closeMenu}>Occasions</NavLink>
           <NavLink to="/corporate" onClick={closeMenu}>Corporate</NavLink>
@@ -115,7 +117,7 @@ export function Footer() {
   return <footer className="site-footer">
     <div className="footer-main wrap">
       <div className="footer-brand"><Link to="/" className="footer-logo"><img src={imageUrl('rara-moments-logo.jpeg')} alt="RARA Moments official logo" /></Link><p className="footer-tagline">Wrapped with Grace.<br /><i>Handcrafted with Love.</i></p><p>Thoughtfully curated gifting for life's most beautiful celebrations.</p></div>
-      <div className="footer-column"><h3>Explore</h3><Link to="/shop">Shop all gifts</Link><Link to="/bags-accessories">Bags & Accessories</Link><Link to="/occasions">Shop by occasion</Link><Link to="/wedding">Wedding gifting</Link><Link to="/corporate">Corporate gifting</Link><Link to="/custom-hampers">Custom hampers</Link><Link to="/about">About RARA</Link></div>
+      <div className="footer-column"><h3>Explore</h3><Link to="/shop">Shop all gifts</Link><Link to="/return-gifts">Return gifts</Link><Link to="/baby-kids">Baby & Kids</Link><Link to="/bags-accessories">Bags & Accessories</Link><Link to="/occasions">Shop by occasion</Link><Link to="/wedding">Wedding gifting</Link><Link to="/corporate">Corporate gifting</Link><Link to="/custom-hampers">Custom hampers</Link><Link to="/about">About RARA</Link></div>
       <div className="footer-column"><h3>Collections</h3>{categories.map((category) => <Link key={category} to={`/shop?category=${encodeURIComponent(category)}`}>{category}</Link>)}</div>
       <div className="footer-column footer-contact"><h3>Let’s connect</h3><p>For product, event and bulk gifting enquiries, start an enquiry and we’ll help you plan.</p><Link to="/contact" className="footer-link">Contact RARA <ArrowRight size={14} /></Link><a className="footer-link" href={whatsappLink} target="_blank" rel="noreferrer">WhatsApp Business: +91 98706 87792 <ArrowRight size={14} /></a><Link to="/shipping">Shipping information</Link><Link to="/faq">Frequently asked questions</Link></div>
     </div>
