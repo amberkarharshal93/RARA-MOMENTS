@@ -1,4 +1,6 @@
 import type { Product } from './catalog'
+import miniwrapProducts from './miniwrap-products.json'
+import dhMeerutProducts from './dhmeerut-products.json'
 
 type SupplierCollectionProduct = Pick<Product,
   | 'id'
@@ -23,6 +25,8 @@ type SupplierCollectionProduct = Pick<Product,
 // Supplier-listing data only: the RARA selling price, stock, MOQ and delivery details
 // stay unlisted and are confirmed when the customer asks for a quotation.
 export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
+  ...(miniwrapProducts as SupplierCollectionProduct[]),
+  ...(dhMeerutProducts as SupplierCollectionProduct[]),
   {
     id: 'mw-kids-diamond-painting', name: 'Kids Diamond Painting', category: 'Baby & Kids', subcategory: 'Stationery and Art Sets',
     description: 'Kids diamond painting product listed in Miniwrap’s stationery catalogue.',

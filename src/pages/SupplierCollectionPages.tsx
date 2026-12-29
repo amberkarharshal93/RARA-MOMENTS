@@ -45,14 +45,14 @@ const kidsPage: CollectionPageConfig = {
   heroProductId: 'mw-memory-chess-game',
   featuredProductIds: ['mw-wooden-cube-puzzle', 'mw-24-piece-art-marker-set', 'mw-animal-face-lunch-box', 'cg-baby-shower-favour-hamper'],
   filters: [
-    { id: 'craft', label: 'Art & craft sets', productIds: ['mw-kids-diamond-painting', 'mw-24-piece-art-marker-set', 'mw-diy-wooden-pen-stand-kit', 'mw-mini-coloring-book-set', 'mw-diy-coloring-pencil-pouch'], preferredProductId: 'mw-24-piece-art-marker-set' },
+    { id: 'craft', label: 'Art & craft sets', productIds: ['mw-kids-diamond-painting', 'mw-24-piece-art-marker-set', 'mw-diy-wooden-pen-stand-kit', 'mw-mini-coloring-book-set', 'mw-diy-coloring-pencil-pouch'], subcategories: ['Art & Craft Kits'], preferredProductId: 'mw-24-piece-art-marker-set' },
     { id: 'toys', label: 'Toys & puzzles', subcategories: ['Toys'], preferredProductId: 'mw-memory-chess-game' },
-    { id: 'stationery', label: 'Stationery & pencil cases', productIds: ['mw-3d-diary-set-with-pen', 'mw-kawai-crocs-pencil-case'], preferredProductId: 'mw-kawai-crocs-pencil-case' },
-    { id: 'lunch', label: 'Lunch boxes', productIds: ['mw-animal-face-lunch-box'], preferredProductId: 'mw-animal-face-lunch-box' },
+    { id: 'stationery', label: 'Stationery & pencil cases', productIds: ['mw-3d-diary-set-with-pen', 'mw-kawai-crocs-pencil-case'], subcategories: ['Stationery and Art Sets'], preferredProductId: 'mw-kawai-crocs-pencil-case' },
+    { id: 'lunch', label: 'Lunch boxes', productIds: ['mw-animal-face-lunch-box'], subcategories: ['Lunch Boxes'], preferredProductId: 'mw-animal-face-lunch-box' },
     { id: 'drinkware', label: 'Kids drinkware', subcategories: ['Kids Drinkware'], preferredProductId: 'mw-animal-bottles' },
     { id: 'bags', label: 'Backpacks & accessories', subcategories: ['Kids Accessories'], preferredProductId: 'mw-jelly-backpack' },
     { id: 'baby-favours', label: 'Baby shower favours', productIds: ['cg-baby-shower-candle-potli', 'cg-baby-shower-favour-hamper'], preferredProductId: 'cg-baby-shower-favour-hamper' },
-    { id: 'birthday-favours', label: 'Birthday favours', productIds: ['cg-kids-birthday-keychains'], preferredProductId: 'cg-kids-birthday-keychains' },
+    { id: 'birthday-favours', label: 'Birthday favours', productIds: ['cg-kids-birthday-keychains'], subcategories: ['Kids Birthday Return Gifts'], preferredProductId: 'cg-kids-birthday-keychains' },
   ],
   searchPlaceholder: 'Search toys, stationery, gifts or product IDs',
   catalogueKicker: 'BABY & KIDS CATALOGUE',
@@ -93,9 +93,11 @@ const returnGiftsPage: CollectionPageConfig = {
 }
 
 function matchesFilter(product: Product, filter: CollectionFilter) {
-  if (filter.productIds) return filter.productIds.includes(product.id)
-  if (filter.subcategories?.includes(product.subcategory)) return true
-  return Boolean(filter.occasions?.some((occasion) => product.occasions.includes(occasion)))
+  return Boolean(
+    filter.productIds?.includes(product.id)
+    || filter.subcategories?.includes(product.subcategory)
+    || filter.occasions?.some((occasion) => product.occasions.includes(occasion)),
+  )
 }
 
 function SupplierCollectionPage({ config }: { config: CollectionPageConfig }) {
