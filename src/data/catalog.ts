@@ -136,7 +136,7 @@ const babyKidsReturnGiftProducts: Product[] = babyKidsReturnGiftCatalogue.map((p
   category: product.category,
   subcategory: product.subcategory,
   description: product.description,
-  image: imageUrl(product.imagePath),
+  image: product.imagePath ? imageUrl(product.imagePath) : '',
   additionalImages: product.additionalImagePaths.map(imageUrl),
   supplierImageSources: product.supplierImageSources,
   supplierProductId: product.supplierProductId,
@@ -154,9 +154,9 @@ const babyKidsReturnGiftProducts: Product[] = babyKidsReturnGiftCatalogue.map((p
   giftingType: product.giftingType,
   searchTags: product.searchTags,
   customisationStatus: 'not-confirmed',
-  imageQualityStatus: 'reviewed',
-  imageRightsStatus: 'verified',
-  reviewStatus: 'ready',
+  imageQualityStatus: product.imagePath ? product.imageQualityStatus ?? 'reviewed' : 'unusable',
+  imageRightsStatus: product.imageRightsStatus ?? 'verified',
+  reviewStatus: product.reviewStatus ?? 'ready',
 }))
 
 // Each record maps to a supplier catalogue entry and a checked local image path.

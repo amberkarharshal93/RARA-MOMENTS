@@ -79,6 +79,15 @@ export function Header() {
   </>
 }
 
+export function ProductVisual({ product, priority = false }: { product: Product; priority?: boolean }) {
+  if (product.image) return <img src={product.image} alt={product.name} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" />
+  return <div className="product-image-pending" role="img" aria-label={`${product.name}; supplier image pending permission`}>
+    <Sparkles size={24} aria-hidden="true" />
+    <span>Product image</span>
+    <small>Pending supplier permission</small>
+  </div>
+}
+
 export function ProductCard({ product, compact = false }: { product: Product; compact?: boolean }) {
   const { add } = useQuote()
   const [added, setAdded] = useState(false)
@@ -90,8 +99,8 @@ export function ProductCard({ product, compact = false }: { product: Product; co
   const directEnquiry = whatsappHref(productEnquiryMessage(product))
   return <article className={`product-card ${compact ? 'product-card-compact' : ''}`}>
     <Link className="product-image-wrap" to={`/products/${product.id}`} aria-label={`View details for ${product.name}`}>
-      <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
-      <span className="image-label">{product.imageQualityStatus === 'low-resolution-review' ? 'Catalogue preview' : 'Catalogue photograph'}</span>
+      <ProductVisual product={product} />
+      {product.image && <span className="image-label">{product.imageQualityStatus === 'low-resolution-review' ? 'Catalogue preview' : 'Catalogue photograph'}</span>}
     </Link>
     <div className="product-card-copy">
       <span className="eyebrow product-category">{product.category}{product.subcategory ? ` · ${product.subcategory}` : ''}</span>

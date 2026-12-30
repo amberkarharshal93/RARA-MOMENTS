@@ -17,6 +17,9 @@ type SupplierCollectionProduct = Pick<Product,
   | 'sourceReference'
   | 'giftingType'
   | 'verifiedSpecifications'
+  | 'imageRightsStatus'
+  | 'imageQualityStatus'
+  | 'reviewStatus'
 > & {
   imagePath: string
   additionalImagePaths: string[]
@@ -306,5 +309,66 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
       'https://ratnahandicrafts.com/wp-content/uploads/2015/02/ratna-handicrafts-flower-toran-rh-2902.jpg',
     ],
     sourceReference: 'Ratna Handicrafts gallery attachments 1370–1373',
+  },
+  {
+    id: 'h2h-brass-peacock-dry-fruit-box', name: 'Peacock Inlay Brass Gift Box', category: 'Return Gifts', subcategory: 'Traditional Indian Gifts',
+    description: 'Round, lidded brass box with a peacock and floral colour-inlay design and lacquered finish. The supplier lists versions with or without inner bowls for gift presentation.',
+    imagePath: '', additionalImagePaths: [],
+    occasions: ['Wedding', 'Housewarming', 'Festival', 'Birthday', 'Gratitude'], collectionIds: ['return-gifts', 'wedding-gifts', 'festive-gifts'],
+    searchTags: ['brass gift box', 'peacock box', 'dry fruit box', 'wedding return gift', 'hamper'], giftingType: 'personal',
+    supplierProductId: 'brass-masala-gift-box-decorative-lid-8-inch', supplierUrl: 'https://house2home.co.in/product/brass-masala-gift-box-decorative-lid-8-inch/',
+    sourceReference: 'House2Home supplier listing', imageRightsStatus: 'unverified', reviewStatus: 'needs-review',
+    verifiedSpecifications: [
+      { label: 'Material', value: 'Brass' },
+      { label: 'Size', value: '8 inch round' },
+      { label: 'Finish', value: 'Lacquered, with peacock and floral colour inlay' },
+      { label: 'Options', value: 'With bowls or without bowls' },
+    ],
+  },
+  {
+    id: 'h2h-luxe-dry-fruit-gift-box', name: 'Floral Metal Dry Fruit Gift Box', category: 'Return Gifts', subcategory: 'Decorative Gift Items',
+    description: 'Decorative metal sweet and dry-fruit gift box with flower-and-leaf lid details and a carrying handle. The supplier lists matte gold and ceramic off-white finishes.',
+    imagePath: '', additionalImagePaths: [],
+    occasions: ['Wedding', 'Baby Shower', 'Festival', 'Housewarming', 'Gratitude'], collectionIds: ['return-gifts', 'wedding-gifts', 'festive-gifts'],
+    searchTags: ['metal gift box', 'dry fruit hamper', 'sweet box', 'wedding gift', 'return gift'], giftingType: 'personal',
+    supplierProductId: 'luxe-dry-fruit-hamper-bhaji-sweet-box-with-decorative-flowers-10x2-8-inch', supplierUrl: 'https://house2home.co.in/product/luxe-dry-fruit-hamper-bhaji-sweet-box-with-decorative-flowers-10x2-8-inch/',
+    sourceReference: 'House2Home supplier listing', imageRightsStatus: 'unverified', reviewStatus: 'needs-review',
+    verifiedSpecifications: [
+      { label: 'Material', value: 'Metal (exact alloy not specified)' },
+      { label: 'Size', value: '10 × 2.8 inches' },
+      { label: 'Capacity', value: 'Supplier states 800–1,500 g' },
+      { label: 'Listed finishes', value: 'Matte gold and ceramic off-white' },
+    ],
+  },
+  {
+    id: 'h2h-kohra-hamper-jar', name: 'Kohra Metal Hamper Jar', category: 'Return Gifts', subcategory: 'Decorative Gift Items',
+    description: 'Decorative metal jar with a wooden lid and knob, listed for dry fruits and hamper gifting. The supplier page lists a 350 ml capacity and 5 × 4 inch size.',
+    imagePath: '', additionalImagePaths: [],
+    occasions: ['Wedding', 'Festival', 'Housewarming', 'Gratitude'], collectionIds: ['return-gifts', 'wedding-gifts', 'festive-gifts'],
+    searchTags: ['metal jar', 'hamper jar', 'dry fruit jar', 'gift container'], giftingType: 'personal',
+    supplierProductId: 'kohra-metal-jar-air-tight', supplierUrl: 'https://house2home.co.in/product/kohra-metal-jar-air-tight/',
+    sourceReference: 'House2Home supplier listing', imageRightsStatus: 'unverified', reviewStatus: 'needs-review',
+    verifiedSpecifications: [
+      { label: 'Size', value: '5 inch diameter × 4 inches' },
+      { label: 'Capacity', value: '350 ml (supplier listing)' },
+      { label: 'Lid', value: 'Wooden lid with decorative metal knob' },
+      { label: 'Listed finishes', value: 'Gold and ceramic white' },
+    ],
+  },
+  {
+    id: 'decorart-metal-rasgulla-handi', name: 'Metal Rasgulla Gift Handi', category: 'Return Gifts', subcategory: 'Decorative Gift Items',
+    description: 'Iron handi-style gift container in an off-white finish. The supplier lists a round form, 6 × 6 inch size and 460 g box capacity.',
+    imagePath: '', additionalImagePaths: [],
+    occasions: ['Wedding', 'Festival', 'Housewarming', 'Gratitude'], collectionIds: ['return-gifts', 'wedding-gifts', 'festive-gifts'],
+    searchTags: ['rasgulla handi', 'metal gift container', 'wedding gift', 'sweet box'], giftingType: 'personal',
+    supplierProductId: 'white-dryfruit-jar-box-decor-art', supplierUrl: 'https://decorart.co.in/product/white-dryfruit-jar-box-decor-art/',
+    sourceReference: 'Decor Art supplier listing', imageRightsStatus: 'unverified', reviewStatus: 'needs-review',
+    verifiedSpecifications: [
+      { label: 'Material', value: 'Iron' },
+      { label: 'Colour', value: 'Off-white' },
+      { label: 'Shape', value: 'Round' },
+      { label: 'Size', value: '6 × 6 inches' },
+      { label: 'Box capacity', value: '460 g (supplier listing)' },
+    ],
   },
 ]
