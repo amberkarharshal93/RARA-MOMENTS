@@ -20,12 +20,12 @@ const corporateSearchText = (product: CorporateProduct) => `${product.name} ${pr
 const diaryTerms = /diary|diaries|notebook|notepad|journal|planner/i
 
 const corporateBrowseCategories: CorporateCategory[] = [
-  { id: 'joining-kits', title: 'Employee Joining Kits', description: 'Welcome gifts and useful everyday pieces for new team members.', matches: (product) => (product.collectionTags ?? []).includes('joining-kits'), imagePreference: (product) => product.productType === 'Drinkware' },
-  { id: 'executive-gifts', title: 'Executive Gift Sets', description: 'Considered gifts for clients, partners and leadership teams.', matches: (product) => (product.collectionTags ?? []).includes('executive-gifts') },
-  { id: 'corporate-hampers', title: 'Corporate Hampers', description: 'Supplier-listed combinations for team and client gifting.', matches: (product) => (product.collectionTags ?? []).includes('corporate-hampers') },
-  { id: 'branded-gifts', title: 'Custom-Branded Gifts', description: 'Ask us to check branding options for the products you select.', matches: (product) => (product.collectionTags ?? []).includes('branded-gifts'), imagePreference: (product) => diaryTerms.test(product.name) },
-  { id: 'festive-corporate', title: 'Festive Corporate Gifts', description: 'Celebration gifting ideas for teams and business relationships.', matches: (product) => (product.collectionTags ?? []).includes('festive-corporate') },
-  { id: 'office-essentials', title: 'Corporate Drinkware & Office Essentials', description: 'Bottles, mugs, diaries and desk gifts from the supplier catalogue.', matches: (product) => (product.collectionTags ?? []).includes('office-essentials'), imagePreference: (product) => product.productType === 'Stationery' },
+  { id: 'diary', title: 'Diary', description: 'Supplier-listed diaries, notebooks and planners for everyday corporate gifting.', matches: (product) => product.subcategory === 'Diary', imagePreference: (product) => diaryTerms.test(product.name) },
+  { id: 'pen', title: 'Pen', description: 'Supplier-listed pens and writing gifts from Gifts & Beyond.', matches: (product) => product.subcategory === 'Pen' },
+  { id: 'flask-mug', title: 'Flask & Mug', description: 'Supplier-listed flasks, bottles, mugs and travel drinkware.', matches: (product) => product.subcategory === 'Flask & Mug', imagePreference: (product) => product.productType === 'Drinkware' },
+  { id: 'key-card-holder', title: 'Key & Card Holder', description: 'Supplier-listed keychains and card holders for corporate gifting.', matches: (product) => product.subcategory === 'Key & Card Holder' },
+  { id: 'new-joining-kit', title: 'New Joining Kit', description: 'Share a welcome-kit brief and ask RARA Moments to discuss suitable items, branding and packaging.', matches: (product) => product.subcategory === 'New Joining Kit' },
+  { id: 'executive-hampers', title: 'Executive Hampers', description: 'Supplier-listed executive gift sets and hampers, quoted on request.', matches: (product) => product.subcategory === 'Executive Hampers' },
 ]
 
 const scrollToCorporateSection = (id: string) => (event: ReactMouseEvent<HTMLAnchorElement>) => {
@@ -129,10 +129,10 @@ function CorporateContent() {
   const pageCount = Math.max(1, Math.ceil(shownProducts.length / pageSize))
   const pageProducts = shownProducts.slice((page - 1) * pageSize, page * pageSize)
   const featuredProducts = [
-    categoryExamples.get('drinkware'),
-    categoryExamples.get('diaries-notebooks'),
-    categoryExamples.get('gadgets-electronics'),
-    categoryExamples.get('office-essentials'),
+    categoryExamples.get('flask-mug'),
+    categoryExamples.get('diary'),
+    categoryExamples.get('pen'),
+    categoryExamples.get('executive-hampers'),
   ].filter((product): product is CorporateProduct => Boolean(product))
   const chooseCategory = (nextCategory: string) => (event: ReactMouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
@@ -145,7 +145,7 @@ function CorporateContent() {
       const imageProduct = categoryExamples.get(item.id)
       return <article className="corporate-collection-card" key={item.id}><a className="corporate-category-image" href="#corporate-catalogue" onClick={chooseCategory(item.id)} aria-label={`Browse ${item.title}`}><img src={imageProduct?.image ?? categoryImage('Corporate Gifts') ?? ''} alt={imageProduct ? `${imageProduct.name}, an example from ${item.title}` : `${item.title} catalogue example`} loading="lazy" decoding="async" /></a><div className="corporate-category-copy"><span className="corporate-card-no">{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.description}</p><span className="corporate-category-count">{categoryProducts.get(item.id)?.length ?? 0} supplier listings</span><a className="text-action" href="#corporate-catalogue" onClick={chooseCategory(item.id)}>Explore this category <ArrowRight size={14} /></a></div></article>
     })}</div></section>
-    <section className="corporate-welcome"><div className="wrap corporate-welcome-inner"><div className="corporate-welcome-art"><img src={categoryExamples.get('joining-kits')?.image ?? categoryImage('Corporate Gifts') ?? ''} alt="Supplier-listed corporate gift for an employee welcome kit enquiry" loading="lazy" decoding="async" /></div><div><span className="eyebrow">A WARM WELCOME FOR EVERY NEW TEAM MEMBER</span><h2>Employee kits, shaped <em>around your team.</em></h2><p>Share the items you have in mind, your quantity, branding and packaging preferences. RARA Moments can check suitable catalogue options and discuss a kit that fits your brief.</p><a href="#corporate-enquiry" onClick={scrollToCorporateSection('corporate-enquiry')} className="button button-dark">Plan a joining kit <ArrowRight size={15} /></a></div></div></section>
+    <section className="corporate-welcome"><div className="wrap corporate-welcome-inner"><div className="corporate-welcome-art"><img src={categoryExamples.get('new-joining-kit')?.image ?? categoryImage('Corporate Gifts') ?? ''} alt="Corporate gift catalogue image for a new joining kit enquiry" loading="lazy" decoding="async" /></div><div><span className="eyebrow">A WARM WELCOME FOR EVERY NEW TEAM MEMBER</span><h2>Employee kits, shaped <em>around your team.</em></h2><p>Share the items you have in mind, your quantity, branding and packaging preferences. RARA Moments can check suitable catalogue options and discuss a kit that fits your brief.</p><a href="#corporate-enquiry" onClick={scrollToCorporateSection('corporate-enquiry')} className="button button-dark">Plan a joining kit <ArrowRight size={15} /></a></div></div></section>
     <section className="corporate-featured wrap"><div className="corporate-catalogue-heading"><div><span className="eyebrow">A FEW PLACES TO BEGIN</span><h2>Featured corporate <em>gift ideas.</em></h2><p>Explore a small selection from the existing supplier catalogue. Add any item to your enquiry list to ask about it.</p></div><a href="#corporate-catalogue" onClick={chooseCategory('all')} className="text-action">Browse the full catalogue <ArrowRight size={15} /></a></div><div className="product-grid">{featuredProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div></section>
     <section className="corporate-catalogue wrap" id="corporate-catalogue">
       <div className="corporate-catalogue-heading"><div><span className="eyebrow">GIFTS & BEYOND SUPPLIER CATALOGUE</span><h2>Find a gift to <em>make your own.</em></h2><p>Search supplier-listed corporate products and add the pieces you like to your enquiry. Pricing, availability and current product details are confirmed for each request.</p></div><Link to="/shop?category=Corporate%20Gifts" className="text-action">View corporate collection <ArrowRight size={15} /></Link></div>
@@ -159,7 +159,7 @@ function CorporateContent() {
             <button type="button" disabled={page === pageCount} onClick={() => { setPage((current) => Math.min(pageCount, current + 1)); document.getElementById('corporate-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Next</button>
           </nav>}
         </>
-      ) : <div className="empty-panel"><Search /><h3>No matching gifts found.</h3><p>Try another name or category, or tell us what you are looking for in an enquiry.</p><a href="#corporate-enquiry" onClick={scrollToCorporateSection('corporate-enquiry')} className="button button-dark">Request a quote <ArrowRight size={15} /></a></div>}
+      ) : <div className="empty-panel"><Search /><h3>{category === 'new-joining-kit' && !term ? 'No supplier-listed joining kit is currently in the catalogue.' : 'No matching gifts found.'}</h3><p>{category === 'new-joining-kit' && !term ? 'Share your welcome-kit brief and ask us about suitable catalogue items, branding and packaging.' : 'Try another name or category, or tell us what you are looking for in an enquiry.'}</p><a href="#corporate-enquiry" onClick={scrollToCorporateSection('corporate-enquiry')} className="button button-dark">Request a quote <ArrowRight size={15} /></a></div>}
     </section>
     <section className="corporate-customisation"><div className="wrap corporate-customisation-inner"><div><span className="eyebrow">BRANDING & BULK ENQUIRIES</span><h2>Make it <em>recognisably yours.</em></h2><p>Share your logo, artwork and packaging preferences with your request. RARA Moments will check which options suit the products you select before preparing a quote.</p></div><a href="#corporate-enquiry" onClick={scrollToCorporateSection('corporate-enquiry')} className="button button-dark">Request a Corporate Quote <ArrowRight size={15} /></a></div></section>
     <section className="corporate-process"><div className="wrap corporate-process-inner"><div><PackageCheck /><h3>Plan it around your brief.</h3><p>Share your company, contact details, quantity, selected products, branding and packaging. RARA will confirm what is possible before you decide.</p></div><a href={whatsappLink} target="_blank" rel="noreferrer" className="button button-light"><MessageCircle size={16} /> WhatsApp RARA Moments</a></div></section>

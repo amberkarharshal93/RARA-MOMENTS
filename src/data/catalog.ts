@@ -38,7 +38,7 @@ export type Product = {
 // These are the only customer-facing catalogue collections. Supplier-specific
 // filters live inside each collection page rather than becoming extra categories.
 export const collectionDefinitions = [
-  { id: 'corporate-gifts', label: 'Corporate Gifts', subcategories: ['Drinkware', 'Technology gifts', 'Stationery and desk gifts', 'Corporate gifts', 'Bags'] },
+  { id: 'corporate-gifts', label: 'Corporate Gifts', subcategories: ['Diary', 'Pen', 'Flask & Mug', 'Key & Card Holder', 'New Joining Kit', 'Executive Hampers'] },
   { id: 'bags-accessories', label: 'Bags & Accessories', subcategories: ['Potli Bags', 'Ethnic Handbags', 'Wedding & Festive Pouches', 'Coin & Money Pouches', 'Wallets', 'Tote & Jute Bags', 'Cosmetic Bags', 'Jewellery Organizers', 'Gift Bags & Packaging', 'Other Relevant Accessories'] },
   { id: 'baby-kids', label: 'Baby & Kids', subcategories: ['Art & Craft Kits', 'Stationery and Art Sets', 'Lunch Boxes', 'Toys', 'Kids Accessories', 'Kids Drinkware', 'Kids Birthday Return Gifts'] },
   { id: 'return-gifts', label: 'Return Gifts', subcategories: ['Baby Shower Return Gifts', 'Kids Birthday Return Gifts', 'Pooja & Religious Gifts', 'Haldi & Mehndi Gifts', 'Wedding Return Gifts', 'Potlis and Pouches', 'Festive Return Gifts', 'Traditional Indian Gifts', 'Decorative Gift Items'] },
@@ -55,12 +55,12 @@ export const occasions = [
 export const quantityOptions = ['Just one', '2–10', '11–49', '50–99', '100+']
 
 export const corporateCollections = [
-  { id: 'joining-kits', title: 'Employee Joining Kits', description: 'Supplier-listed welcome sets with room to discuss your preferred items, branding and packaging.' },
-  { id: 'executive-gifts', title: 'Executive Gift Sets', description: 'Considered drinkware, keepsakes and desk gifts for clients, leaders and special milestones.' },
-  { id: 'corporate-hampers', title: 'Corporate Hampers', description: 'A thoughtful mix for teams, clients and festive occasions, curated after we learn your brief.' },
-  { id: 'branded-gifts', title: 'Custom-Branded Gifts', description: 'Ask about branding on selected gifts. Method, artwork and feasibility are confirmed per item.' },
-  { id: 'festive-corporate', title: 'Festive Corporate Gifts', description: 'Celebration gifting for teams and clients, shaped around the occasion and quantity.' },
-  { id: 'office-essentials', title: 'Corporate Drinkware and Office Essentials', description: 'Bottle and tumbler options from the supplied catalogues for your office gifting brief.' },
+  { id: 'diary', title: 'Diary', description: 'Supplier-listed diaries, notebooks and planners for everyday corporate gifting.' },
+  { id: 'pen', title: 'Pen', description: 'Supplier-listed pens and writing gifts from Gifts & Beyond.' },
+  { id: 'flask-mug', title: 'Flask & Mug', description: 'Supplier-listed flasks, bottles, mugs and travel drinkware.' },
+  { id: 'key-card-holder', title: 'Key & Card Holder', description: 'Supplier-listed keychains and card holders for corporate gifting.' },
+  { id: 'new-joining-kit', title: 'New Joining Kit', description: 'Share a welcome-kit brief and ask RARA Moments to discuss suitable items, branding and packaging.' },
+  { id: 'executive-hampers', title: 'Executive Hampers', description: 'Supplier-listed executive gift sets and hampers, quoted on request.' },
 ]
 
 // Relative paths keep product images working from the GitHub Pages subpath.
