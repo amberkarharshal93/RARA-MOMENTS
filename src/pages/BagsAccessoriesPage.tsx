@@ -5,7 +5,7 @@ import { products } from '../data/catalog'
 import { ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
 
 const bagProducts = products.filter((product) => product.collectionIds?.includes('bags-accessories'))
-const categoryOrder = ['Potli Bags', 'Ethnic Handbags', 'Wedding & Festive Pouches', 'Coin & Money Pouches', 'Wallets', 'Tote & Jute Bags', 'Cosmetic Bags', 'Jewellery Organizers', 'Gift Bags & Packaging', 'Other Relevant Accessories']
+const categoryOrder = ['Potli', 'Pouches', 'Jute Bags', 'Jewellery Organiser']
 const categoryNames = categoryOrder.filter((category) => bagProducts.some((product) => product.subcategory === category))
 const featuredProducts = ['2099', '2077', '754', '174']
   .map((supplierProductId) => bagProducts.find((product) => product.supplierProductId === supplierProductId))
