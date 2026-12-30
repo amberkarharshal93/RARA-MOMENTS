@@ -28,7 +28,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
   ...(miniwrapProducts as SupplierCollectionProduct[]),
   ...(dhMeerutProducts as SupplierCollectionProduct[]),
   {
-    id: 'mw-kids-diamond-painting', name: 'Kids Diamond Painting', category: 'Baby & Kids', subcategory: 'Stationery and Art Sets',
+    id: 'mw-kids-diamond-painting', name: 'Kids Diamond Painting', category: 'Kids', subcategory: 'Art & Craft Kits',
     description: 'Kids diamond painting product listed in Miniwrap’s stationery catalogue.',
     imagePath: 'suppliers/miniwrap/kids-diamond-painting.jpg', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -38,7 +38,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-24-piece-art-marker-set', name: '24 Piece Art Marker Set', category: 'Baby & Kids', subcategory: 'Stationery and Art Sets',
+    id: 'mw-24-piece-art-marker-set', name: '24 Piece Art Marker Set', category: 'Kids', subcategory: 'Art & Craft Kits',
     description: 'A 24 piece art marker set listed in Miniwrap’s product catalogue.',
     imagePath: 'suppliers/miniwrap/art-marker-set-24-piece.png', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -48,7 +48,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-diy-wooden-pen-stand-kit', name: 'DIY Wooden Pen Stand Painting Kit', category: 'Baby & Kids', subcategory: 'Stationery and Art Sets',
+    id: 'mw-diy-wooden-pen-stand-kit', name: 'DIY Wooden Pen Stand Painting Kit', category: 'Kids', subcategory: 'Art & Craft Kits',
     description: 'A DIY wooden pen stand painting kit listed in Miniwrap’s product catalogue.',
     imagePath: 'suppliers/miniwrap/diy-wooden-pen-stand-painting-kit.png', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -58,7 +58,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-mini-coloring-book-set', name: 'Mini Coloring Book Set', category: 'Baby & Kids', subcategory: 'Stationery and Art Sets',
+    id: 'mw-mini-coloring-book-set', name: 'Mini Coloring Book Set', category: 'Kids', subcategory: 'Art & Craft Kits',
     description: 'A mini coloring book set listed in Miniwrap’s product catalogue.',
     imagePath: 'suppliers/miniwrap/mini-coloring-book-set.png', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -68,7 +68,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-diy-coloring-pencil-pouch', name: 'DIY Coloring Pencil Pouch', category: 'Baby & Kids', subcategory: 'Stationery and Art Sets',
+    id: 'mw-diy-coloring-pencil-pouch', name: 'DIY Coloring Pencil Pouch', category: 'Kids', subcategory: 'Art & Craft Kits',
     description: 'A DIY coloring pencil pouch listed in Miniwrap’s product catalogue.',
     imagePath: 'suppliers/miniwrap/diy-coloring-pencil-pouch.png', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -78,7 +78,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-animal-face-lunch-box', name: 'Animal Face Lunch Box', category: 'Baby & Kids', subcategory: 'Lunch Boxes',
+    id: 'mw-animal-face-lunch-box', name: 'Animal Face Lunch Box', category: 'Kids', subcategory: 'Lunch Boxes',
     description: 'An animal face lunch box listed in Miniwrap’s product catalogue.',
     imagePath: 'suppliers/miniwrap/animal-face-lunch-box.png', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -88,7 +88,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-memory-chess-game', name: 'Memory Chess Game', category: 'Baby & Kids', subcategory: 'Toys',
+    id: 'mw-memory-chess-game', name: 'Memory Chess Game', category: 'Kids', subcategory: 'Toys',
     description: 'A memory chess game listed in Miniwrap’s Toys & Games catalogue.',
     imagePath: 'suppliers/miniwrap/memory-chess-game.png', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -98,7 +98,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-wooden-cube-puzzle', name: 'Wooden Cube Puzzle', category: 'Baby & Kids', subcategory: 'Toys',
+    id: 'mw-wooden-cube-puzzle', name: 'Wooden Cube Puzzle', category: 'Kids', subcategory: 'Toys',
     description: 'A wooden cube puzzle listed in Miniwrap’s Toys & Games catalogue.',
     imagePath: 'suppliers/miniwrap/wooden-cube-puzzle.jpg', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -108,7 +108,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-3d-diary-set-with-pen', name: '3D Diary Set with Pen', category: 'Baby & Kids', subcategory: 'Stationery and Art Sets',
+    id: 'mw-3d-diary-set-with-pen', name: '3D Diary Set with Pen', category: 'Kids', subcategory: 'Stationery and Art Sets',
     description: 'A 3D diary set with pen listed in Miniwrap’s stationery catalogue.',
     imagePath: 'suppliers/miniwrap/3d-diary-set-with-pen.jpg', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -118,7 +118,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-kawai-crocs-pencil-case', name: 'Kawai Crocs Pencil Case', category: 'Baby & Kids', subcategory: 'Stationery and Art Sets',
+    id: 'mw-kawai-crocs-pencil-case', name: 'Kawai Crocs Pencil Case', category: 'Kids', subcategory: 'Stationery and Art Sets',
     description: 'A Kawai Crocs pencil case listed in Miniwrap’s stationery catalogue.',
     imagePath: 'suppliers/miniwrap/kawai-crocs-pencil-case.jpg', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -128,7 +128,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-jelly-backpack', name: 'Jelly Backpack', category: 'Baby & Kids', subcategory: 'Kids Accessories',
+    id: 'mw-jelly-backpack', name: 'Jelly Backpack', category: 'Kids', subcategory: 'Kids Accessories',
     description: 'A jelly backpack listed in Miniwrap’s school bags catalogue.',
     imagePath: 'suppliers/miniwrap/jelly-backpack.jpg', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],
@@ -138,7 +138,7 @@ export const babyKidsReturnGiftCatalogue: SupplierCollectionProduct[] = [
     sourceReference: 'Miniwrap product listing',
   },
   {
-    id: 'mw-animal-bottles', name: 'Animal Bottles', category: 'Baby & Kids', subcategory: 'Kids Drinkware',
+    id: 'mw-animal-bottles', name: 'Animal Bottles', category: 'Kids', subcategory: 'Kids Drinkware',
     description: 'Animal bottles listed in Miniwrap’s product catalogue.',
     imagePath: 'suppliers/miniwrap/animal-bottles.jpg', additionalImagePaths: [],
     occasions: ['Birthday', 'Kids Birthday Return Gifts'], collectionIds: ['baby-kids'],

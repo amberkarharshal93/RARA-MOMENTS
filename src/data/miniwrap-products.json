@@ -2,8 +2,8 @@
   {
     "id": "mw-fantastic-jelly-super",
     "name": "Fantastic jelly super!",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/fantastic-jelly-super.png",
     "additionalImagePaths": [],
@@ -13,7 +13,7 @@
     ],
     "searchTags": [
       "Fantastic jelly super!",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -27,7 +27,7 @@
   {
     "id": "mw-magnetic-cluster-game",
     "name": "Magnetic cluster game",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/magnetic-cluster-game.jpg",
@@ -52,7 +52,7 @@
   {
     "id": "mw-plastic-lunch-box",
     "name": "PLASTIC LUNCH BOX",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/plastic-lunch-box.jpg",
@@ -77,7 +77,7 @@
   {
     "id": "mw-racing-car-water-bottle",
     "name": "RACING CAR WATER BOTTLE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/racing-car-water-bottle.jpg",
@@ -102,7 +102,7 @@
   {
     "id": "mw-premium-gearo-ball",
     "name": "PREMIUM GEARO BALL",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/premium-gearo-ball.jpg",
@@ -127,8 +127,8 @@
   {
     "id": "mw-mini-cartoon-car",
     "name": "Mini cartoon car",
-    "category": "Baby & Kids",
-    "subcategory": "Art & Craft Kits",
+    "category": "Kids",
+    "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/mini-cartoon-car.jpg",
     "additionalImagePaths": [],
@@ -140,7 +140,7 @@
       "Mini cartoon car",
       "Toys",
       "toys games",
-      "Art & Craft Kits"
+      "Toys"
     ],
     "giftingType": "personal",
     "supplierProductId": "119",
@@ -153,7 +153,7 @@
   {
     "id": "mw-steel-stainless-water-bottle",
     "name": "Steel stainless water bottle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/steel-stainless-water-bottle.jpg",
@@ -178,8 +178,8 @@
   {
     "id": "mw-grape-style-bag-charms-keychain",
     "name": "Grape style bag Charms keychain",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/grape-style-bag-charms-keychain.png",
     "additionalImagePaths": [],
@@ -189,7 +189,7 @@
     ],
     "searchTags": [
       "Grape style bag Charms keychain",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -203,7 +203,7 @@
   {
     "id": "mw-fancy-mini-stapler",
     "name": "Fancy mini stapler",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-mini-stapler.jpg",
@@ -228,7 +228,7 @@
   {
     "id": "mw-fancy-two-pockets-pencil-pouch",
     "name": "FANCY TWO POCKETS PENCIL POUCH",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-two-pockets-pencil-pouch.jpg",
@@ -253,8 +253,8 @@
   {
     "id": "mw-diy-acrylic-luminous-writing-board-big",
     "name": "Diy acrylic luminous writing board big",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/diy-acrylic-luminous-writing-board-big.png",
     "additionalImagePaths": [],
@@ -264,7 +264,7 @@
     ],
     "searchTags": [
       "Diy acrylic luminous writing board big",
-      "Kids Birthday Return Gifts",
+      "Art & Craft Kits",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -278,8 +278,8 @@
   {
     "id": "mw-floating-pen-set",
     "name": "floating pen set",
-    "category": "Baby & Kids",
-    "subcategory": "Toys",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/floating-pen-set.png",
     "additionalImagePaths": [],
@@ -289,7 +289,7 @@
     ],
     "searchTags": [
       "floating pen set",
-      "Toys",
+      "Stationery and Art Sets",
       "toys games"
     ],
     "giftingType": "personal",
@@ -303,7 +303,7 @@
   {
     "id": "mw-rope-game",
     "name": "Rope game",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/rope-game.jpg",
@@ -328,8 +328,8 @@
   {
     "id": "mw-piggy-bank-50k",
     "name": "Piggy Bank 50k",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/piggy-bank-50k.jpg",
     "additionalImagePaths": [],
@@ -339,7 +339,6 @@
     ],
     "searchTags": [
       "Piggy Bank 50k",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -353,8 +352,8 @@
   {
     "id": "mw-halloween-pumpkin-squishy",
     "name": "Halloween PUMPKIN SQUISHY",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/halloween-pumpkin-squishy.png",
     "additionalImagePaths": [],
@@ -364,7 +363,7 @@
     ],
     "searchTags": [
       "Halloween PUMPKIN SQUISHY",
-      "Kids Birthday Return Gifts",
+      "Toys",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -378,7 +377,7 @@
   {
     "id": "mw-hilighter",
     "name": "Hilighter",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/hilighter.jpg",
@@ -403,8 +402,8 @@
   {
     "id": "mw-eye-mask-1",
     "name": "EYE MASK",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/eye-mask-1.jpg",
     "additionalImagePaths": [],
@@ -414,7 +413,7 @@
     ],
     "searchTags": [
       "EYE MASK",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -428,7 +427,7 @@
   {
     "id": "mw-electric-eraser-with-fan-2in1",
     "name": "ELECTRIC ERASER WITH FAN 2IN1",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/electric-eraser-with-fan-2in1.jpg",
@@ -453,8 +452,8 @@
   {
     "id": "mw-owl-piggy-bank-1",
     "name": "Owl Piggy Bank",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/owl-piggy-bank-1.jpg",
     "additionalImagePaths": [],
@@ -464,7 +463,6 @@
     ],
     "searchTags": [
       "Owl Piggy Bank",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -478,7 +476,7 @@
   {
     "id": "mw-my-pro-bullet-450-ml-steel-bottle",
     "name": "My pro bullet 450 ml steel bottle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/my-pro-bullet-450-ml-steel-bottle.png",
@@ -503,7 +501,7 @@
   {
     "id": "mw-fashion-accessories",
     "name": "Fashion accessories",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/fashion-accessories.jpg",
@@ -528,7 +526,7 @@
   {
     "id": "mw-s-s-bottle",
     "name": "S.s bottle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/s-s-bottle.jpg",
@@ -553,8 +551,8 @@
   {
     "id": "mw-double-decker-lunch-box",
     "name": "Double decker lunch box",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/double-decker-lunch-box.png",
     "additionalImagePaths": [],
@@ -564,7 +562,7 @@
     ],
     "searchTags": [
       "Double decker lunch box",
-      "Kids Birthday Return Gifts",
+      "Lunch Boxes",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -578,7 +576,7 @@
   {
     "id": "mw-bricks-lego",
     "name": "Bricks lego",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/bricks-lego.png",
@@ -603,8 +601,8 @@
   {
     "id": "mw-insulated-lunch-bag-cylinder-shape",
     "name": "insulated Lunch bag cylinder shape",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/insulated-lunch-bag-cylinder-shape.png",
     "additionalImagePaths": [],
@@ -614,7 +612,7 @@
     ],
     "searchTags": [
       "insulated Lunch bag cylinder shape",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -628,7 +626,7 @@
   {
     "id": "mw-magnatic-book-mark",
     "name": "Magnatic Book  mark",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/magnatic-book-mark.jpg",
@@ -653,7 +651,7 @@
   {
     "id": "mw-lunch-box-4",
     "name": "Lunch box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-4.jpg",
@@ -678,7 +676,7 @@
   {
     "id": "mw-bottle-2",
     "name": "VACUUM CUP SIPPER 400ML",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/bottle-2.jpg",
@@ -703,7 +701,7 @@
   {
     "id": "mw-acrylic-drawing-and-doodle-board-gift-set",
     "name": "Acrylic drawing and doodle board gift set",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/acrylic-drawing-and-doodle-board-gift-set.png",
@@ -729,7 +727,7 @@
   {
     "id": "mw-kids-sipper-water-bottle",
     "name": "Kids sipper water bottle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/kids-sipper-water-bottle.jpg",
@@ -754,7 +752,7 @@
   {
     "id": "mw-paw-squisshy",
     "name": "paw squisshy",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/paw-squisshy.jpg",
@@ -779,8 +777,8 @@
   {
     "id": "mw-lunch-box-10",
     "name": "UNICORN LUNCH BOX WITH 2 PARTITION",
-    "category": "Baby & Kids",
-    "subcategory": "Art & Craft Kits",
+    "category": "Kids",
+    "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-10.jpg",
     "additionalImagePaths": [],
@@ -792,7 +790,7 @@
       "UNICORN LUNCH BOX WITH 2 PARTITION",
       "Lunch Boxes",
       "lunch box",
-      "Art & Craft Kits"
+      "Lunch Boxes"
     ],
     "giftingType": "personal",
     "supplierProductId": "219",
@@ -805,7 +803,7 @@
   {
     "id": "mw-mini-canvas-painting-kit",
     "name": "Mini canvas painting kit",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/mini-canvas-painting-kit.png",
@@ -831,7 +829,7 @@
   {
     "id": "mw-stanleyvitalize-shaker-tumbler",
     "name": "STANLEYVITALIZE SHAKER TUMBLER",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/stanleyvitalize-shaker-tumbler.jpg",
@@ -856,8 +854,8 @@
   {
     "id": "mw-unicorn-spoon-set",
     "name": "Unicorn spoon set",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/unicorn-spoon-set.jpg",
     "additionalImagePaths": [],
@@ -867,7 +865,6 @@
     ],
     "searchTags": [
       "Unicorn spoon set",
-      "Stationery and Art Sets",
       "stationery"
     ],
     "giftingType": "personal",
@@ -881,7 +878,7 @@
   {
     "id": "mw-fancy-kids-headphone",
     "name": "Fancy kids headphone",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-kids-headphone.jpg",
@@ -906,7 +903,7 @@
   {
     "id": "mw-pencil-pouch-with-led",
     "name": "PENCIL POUCH WITH LED",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/pencil-pouch-with-led.jpg",
@@ -931,8 +928,8 @@
   {
     "id": "mw-watermelon-piggy-bank",
     "name": "Watermelon piggy Bank",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/watermelon-piggy-bank.jpg",
     "additionalImagePaths": [],
@@ -942,7 +939,6 @@
     ],
     "searchTags": [
       "Watermelon piggy Bank",
-      "Stationery and Art Sets",
       "stationery"
     ],
     "giftingType": "personal",
@@ -956,8 +952,8 @@
   {
     "id": "mw-fruit-piggy-bank",
     "name": "FRUIT PIGGY BANK",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/fruit-piggy-bank.jpg",
     "additionalImagePaths": [],
@@ -967,7 +963,6 @@
     ],
     "searchTags": [
       "FRUIT PIGGY BANK",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -981,7 +976,7 @@
   {
     "id": "mw-hot-cold-temperature-water-bottle-230ml",
     "name": "HOT & COLD TEMPERATURE WATER BOTTLE 230ML",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/hot-cold-temperature-water-bottle-230ml.jpg",
@@ -1006,8 +1001,8 @@
   {
     "id": "mw-spoon-set-1",
     "name": "Spoon set",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/spoon-set-1.jpg",
     "additionalImagePaths": [],
@@ -1017,7 +1012,6 @@
     ],
     "searchTags": [
       "Spoon set",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1031,8 +1025,8 @@
   {
     "id": "mw-jelly-bag-with-pockets",
     "name": "JELLY BAG WITH POCKETS",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/jelly-bag-with-pockets.jpg",
     "additionalImagePaths": [],
@@ -1042,7 +1036,7 @@
     ],
     "searchTags": [
       "JELLY BAG WITH POCKETS",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1056,7 +1050,7 @@
   {
     "id": "mw-cup-stacking-battle-jenga-cup",
     "name": "CUP-STACKING BATTLE JENGA CUP",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/cup-stacking-battle-jenga-cup.png",
@@ -1081,7 +1075,7 @@
   {
     "id": "mw-charms-sticker",
     "name": "charms sticker",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/charms-sticker.jpg",
@@ -1106,8 +1100,8 @@
   {
     "id": "mw-froggy-lunch-box",
     "name": "FROGGY LUNCH BOX",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/froggy-lunch-box.jpg",
     "additionalImagePaths": [],
@@ -1117,7 +1111,7 @@
     ],
     "searchTags": [
       "FROGGY LUNCH BOX",
-      "Kids Birthday Return Gifts",
+      "Lunch Boxes",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1131,8 +1125,8 @@
   {
     "id": "mw-duck-piggy-bag",
     "name": "DUCK PIGGY BAG",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/duck-piggy-bag.jpg",
     "additionalImagePaths": [],
@@ -1142,7 +1136,6 @@
     ],
     "searchTags": [
       "DUCK PIGGY BAG",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1156,7 +1149,7 @@
   {
     "id": "mw-hair-accessories",
     "name": "hair accessories",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/hair-accessories.jpg",
@@ -1181,8 +1174,8 @@
   {
     "id": "mw-break-time-mug",
     "name": "Break time mug",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/break-time-mug.png",
     "additionalImagePaths": [],
@@ -1192,7 +1185,7 @@
     ],
     "searchTags": [
       "Break time mug",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1206,7 +1199,7 @@
   {
     "id": "mw-pencil-box-with-pen-stand",
     "name": "Pencil box with pen stand",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/pencil-box-with-pen-stand.jpg",
@@ -1231,7 +1224,7 @@
   {
     "id": "mw-fancy-push-eraser",
     "name": "FANCY PUSH ERASER",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-push-eraser.jpg",
@@ -1256,8 +1249,8 @@
   {
     "id": "mw-cute-printed-hand-towel",
     "name": "Cute printed hand towel",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/cute-printed-hand-towel.png",
     "additionalImagePaths": [],
@@ -1267,7 +1260,7 @@
     ],
     "searchTags": [
       "Cute printed hand towel",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1281,7 +1274,7 @@
   {
     "id": "mw-floating-pen-gift-set",
     "name": "FLOATING PEN GIFT SET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/floating-pen-gift-set.png",
@@ -1306,8 +1299,8 @@
   {
     "id": "mw-storage-note-pad",
     "name": "STORAGE NOTE PAD",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/storage-note-pad.jpg",
     "additionalImagePaths": [],
@@ -1317,7 +1310,7 @@
     ],
     "searchTags": [
       "STORAGE NOTE PAD",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1331,8 +1324,8 @@
   {
     "id": "mw-mobile-pouch-1",
     "name": "MOBILE POUCH",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/mobile-pouch-1.jpg",
     "additionalImagePaths": [],
@@ -1342,7 +1335,7 @@
     ],
     "searchTags": [
       "MOBILE POUCH",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1356,7 +1349,7 @@
   {
     "id": "mw-solo-pickle-ball",
     "name": "Solo pickle ball",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/solo-pickle-ball.png",
@@ -1381,7 +1374,7 @@
   {
     "id": "mw-butter-squishy",
     "name": "Butter squishy",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/butter-squishy.jpg",
@@ -1406,7 +1399,7 @@
   {
     "id": "mw-fidget-spinner-band",
     "name": "fidget spinner band",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/fidget-spinner-band.png",
@@ -1431,7 +1424,7 @@
   {
     "id": "mw-fancy-kids-tooth-brush",
     "name": "Fancy  kids tooth brush",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-kids-tooth-brush.jpg",
@@ -1456,8 +1449,8 @@
   {
     "id": "mw-transparent-led",
     "name": "TRANSPARENT LED",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/transparent-led.jpg",
     "additionalImagePaths": [],
@@ -1467,7 +1460,7 @@
     ],
     "searchTags": [
       "TRANSPARENT LED",
-      "Kids Birthday Return Gifts",
+      "Art & Craft Kits",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1481,8 +1474,8 @@
   {
     "id": "mw-glass-sipper",
     "name": "GLASS SIPPER",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/glass-sipper.jpg",
     "additionalImagePaths": [],
@@ -1492,7 +1485,7 @@
     ],
     "searchTags": [
       "GLASS SIPPER",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1506,7 +1499,7 @@
   {
     "id": "mw-painting-set-1",
     "name": "PAINTING SET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/painting-set-1.jpg",
@@ -1532,7 +1525,7 @@
   {
     "id": "mw-fancy-cool-lunch-box",
     "name": "Fancy cool lunch  box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-cool-lunch-box.jpg",
@@ -1557,8 +1550,8 @@
   {
     "id": "mw-wooden-chalk-board",
     "name": "WOODEN CHALK BOARD",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/wooden-chalk-board.jpg",
     "additionalImagePaths": [],
@@ -1568,7 +1561,7 @@
     ],
     "searchTags": [
       "WOODEN CHALK BOARD",
-      "Kids Birthday Return Gifts",
+      "Art & Craft Kits",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1582,8 +1575,8 @@
   {
     "id": "mw-bath-towel",
     "name": "BATH TOWEL",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/bath-towel.jpg",
     "additionalImagePaths": [],
@@ -1593,7 +1586,7 @@
     ],
     "searchTags": [
       "BATH TOWEL",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1607,7 +1600,7 @@
   {
     "id": "mw-diy-lego-puzzle-pencil",
     "name": "DIY  LEGO PUZZLE PENCIL",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/diy-lego-puzzle-pencil.jpg",
@@ -1632,7 +1625,7 @@
   {
     "id": "mw-multi-colour-hot-cold-water-bottle-150ml",
     "name": "MULTI COLOUR HOT & COLD WATER BOTTLE 150ML",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/multi-colour-hot-cold-water-bottle-150ml.jpg",
@@ -1657,7 +1650,7 @@
   {
     "id": "mw-stationery-set-with-box",
     "name": "STATIONERY SET WITH BOX",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationery-set-with-box.jpg",
@@ -1682,7 +1675,7 @@
   {
     "id": "mw-painting-set",
     "name": "PAINTING SET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/painting-set.jpg",
@@ -1708,7 +1701,7 @@
   {
     "id": "mw-uno-card",
     "name": "Uno card",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/uno-card.jpg",
@@ -1733,8 +1726,8 @@
   {
     "id": "mw-happy-jelly-face-bags",
     "name": "happy Jelly face bags",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/happy-jelly-face-bags.png",
     "additionalImagePaths": [],
@@ -1744,7 +1737,7 @@
     ],
     "searchTags": [
       "happy Jelly face bags",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1758,8 +1751,8 @@
   {
     "id": "mw-lunch-bag",
     "name": "lunch bag",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-bag.jpg",
     "additionalImagePaths": [],
@@ -1769,7 +1762,7 @@
     ],
     "searchTags": [
       "lunch bag",
-      "Stationery and Art Sets",
+      "Kids Accessories",
       "stationery"
     ],
     "giftingType": "personal",
@@ -1783,8 +1776,8 @@
   {
     "id": "mw-panda-print-pencil-pouch",
     "name": "Panda print pencil pouch",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/panda-print-pencil-pouch.png",
     "additionalImagePaths": [],
@@ -1794,7 +1787,7 @@
     ],
     "searchTags": [
       "Panda print pencil pouch",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1808,8 +1801,8 @@
   {
     "id": "mw-diy-acrylic-luminous-lamp",
     "name": "Diy acrylic luminous lamp",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/diy-acrylic-luminous-lamp.png",
     "additionalImagePaths": [],
@@ -1819,7 +1812,7 @@
     ],
     "searchTags": [
       "Diy acrylic luminous lamp",
-      "Kids Birthday Return Gifts",
+      "Art & Craft Kits",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1833,8 +1826,8 @@
   {
     "id": "mw-burger-piggy-bank",
     "name": "BURGER PIGGY BANK",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/burger-piggy-bank.jpg",
     "additionalImagePaths": [],
@@ -1844,7 +1837,6 @@
     ],
     "searchTags": [
       "BURGER PIGGY BANK",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1858,8 +1850,8 @@
   {
     "id": "mw-harry-potter-pen",
     "name": "HARRY POTTER PEN",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/harry-potter-pen.jpg",
     "additionalImagePaths": [],
@@ -1869,7 +1861,7 @@
     ],
     "searchTags": [
       "HARRY POTTER PEN",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1883,7 +1875,7 @@
   {
     "id": "mw-drawing-gift-set",
     "name": "DRAWING GIFT SET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/drawing-gift-set.jpg",
@@ -1909,8 +1901,8 @@
   {
     "id": "mw-metal-money-bank-small",
     "name": "Metal money bank, small",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/metal-money-bank-small.jpg",
     "additionalImagePaths": [],
@@ -1920,7 +1912,6 @@
     ],
     "searchTags": [
       "Metal money bank, small",
-      "Stationery and Art Sets",
       "stationery"
     ],
     "giftingType": "personal",
@@ -1934,7 +1925,7 @@
   {
     "id": "mw-stationery-gift-set-1",
     "name": "Stationery gift set",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationery-gift-set-1.jpg",
@@ -1959,8 +1950,8 @@
   {
     "id": "mw-diy-pen-stand",
     "name": "DIY PEN STAND",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/diy-pen-stand.jpg",
     "additionalImagePaths": [],
@@ -1970,7 +1961,7 @@
     ],
     "searchTags": [
       "DIY PEN STAND",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -1984,8 +1975,8 @@
   {
     "id": "mw-steel-bottle-200-ml",
     "name": "Steel bottle 200 ml",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/steel-bottle-200-ml.png",
     "additionalImagePaths": [],
@@ -1995,7 +1986,7 @@
     ],
     "searchTags": [
       "Steel bottle 200 ml",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2009,8 +2000,8 @@
   {
     "id": "mw-silicon-goggles-pouch",
     "name": "silicon goggles pouch",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/silicon-goggles-pouch.png",
     "additionalImagePaths": [],
@@ -2020,7 +2011,7 @@
     ],
     "searchTags": [
       "silicon goggles pouch",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2034,7 +2025,7 @@
   {
     "id": "mw-maltose-needo-squishy",
     "name": "Maltose needo squishy",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/maltose-needo-squishy.jpg",
@@ -2059,8 +2050,8 @@
   {
     "id": "mw-mini-die-cast-car-at-126",
     "name": "MINI DIE CAST CAR AT-126",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/mini-die-cast-car-at-126.jpg",
     "additionalImagePaths": [],
@@ -2070,7 +2061,7 @@
     ],
     "searchTags": [
       "MINI DIE CAST CAR AT-126",
-      "Kids Birthday Return Gifts",
+      "Toys",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2084,7 +2075,7 @@
   {
     "id": "mw-stationery-set-3",
     "name": "STATIONERY SET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationery-set-3.jpg",
@@ -2109,7 +2100,7 @@
   {
     "id": "mw-vacuum-bottle-hot-and-cold",
     "name": "Vacuum bottle hot and cold",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/vacuum-bottle-hot-and-cold.jpg",
@@ -2134,7 +2125,7 @@
   {
     "id": "mw-viral-kids-hand-towels",
     "name": "VIRAL KIDS HAND TOWELS",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/viral-kids-hand-towels.jpg",
@@ -2159,7 +2150,7 @@
   {
     "id": "mw-cold-hot-bottle-with-bpa-free-710ml",
     "name": "COLD & HOT BOTTLE WITH BPA FREE 710ML",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/cold-hot-bottle-with-bpa-free-710ml.jpg",
@@ -2184,8 +2175,8 @@
   {
     "id": "mw-wooden-3-compartment-piggy-bank",
     "name": "WOODEN 3 COMPARTMENT PIGGY BANK",
-    "category": "Baby & Kids",
-    "subcategory": "Art & Craft Kits",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/wooden-3-compartment-piggy-bank.jpg",
     "additionalImagePaths": [],
@@ -2196,8 +2187,7 @@
     "searchTags": [
       "WOODEN 3 COMPARTMENT PIGGY BANK",
       "Kids Birthday Return Gifts",
-      "return gifts",
-      "Art & Craft Kits"
+      "return gifts"
     ],
     "giftingType": "personal",
     "supplierProductId": "355",
@@ -2210,7 +2200,7 @@
   {
     "id": "mw-manually-set-5in1",
     "name": "MANUALLY SET 5IN1",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/manually-set-5in1.jpg",
@@ -2235,8 +2225,8 @@
   {
     "id": "mw-silicon-pencil-pouch-abstract",
     "name": "SILICON PENCIL POUCH ABSTRACT",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/silicon-pencil-pouch-abstract.png",
     "additionalImagePaths": [],
@@ -2246,7 +2236,7 @@
     ],
     "searchTags": [
       "SILICON PENCIL POUCH ABSTRACT",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2260,7 +2250,7 @@
   {
     "id": "mw-fast-string-puck-game",
     "name": "Fast string puck game",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/fast-string-puck-game.png",
@@ -2285,8 +2275,8 @@
   {
     "id": "mw-carry-fresh-lunch-box",
     "name": "Carry fresh lunch box",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/carry-fresh-lunch-box.png",
     "additionalImagePaths": [],
@@ -2296,7 +2286,7 @@
     ],
     "searchTags": [
       "Carry fresh lunch box",
-      "Kids Birthday Return Gifts",
+      "Lunch Boxes",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2310,7 +2300,7 @@
   {
     "id": "mw-stationary-set-0906",
     "name": "STATIONARY SET 0906",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationary-set-0906.png",
@@ -2335,7 +2325,7 @@
   {
     "id": "mw-fancy-hilighter-1",
     "name": "Fancy Hilighter",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-hilighter-1.jpg",
@@ -2360,7 +2350,7 @@
   {
     "id": "mw-premium-fancy-swimming-goggles",
     "name": "Premium fancy swimming goggles",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/premium-fancy-swimming-goggles.jpg",
@@ -2385,8 +2375,8 @@
   {
     "id": "mw-mini-stapler-set",
     "name": "Mini stapler set",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/mini-stapler-set.png",
     "additionalImagePaths": [],
@@ -2396,7 +2386,7 @@
     ],
     "searchTags": [
       "Mini stapler set",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2410,7 +2400,7 @@
   {
     "id": "mw-fancy-sticky-note",
     "name": "Fancy sticky note",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-sticky-note.jpg",
@@ -2435,8 +2425,8 @@
   {
     "id": "mw-white-glass-bottle-with-colour-cap-and-handle",
     "name": "White glass bottle with colour cap and handle",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/white-glass-bottle-with-colour-cap-and-handle.png",
     "additionalImagePaths": [],
@@ -2446,7 +2436,7 @@
     ],
     "searchTags": [
       "White glass bottle with colour cap and handle",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2460,8 +2450,8 @@
   {
     "id": "mw-space-piggy-bank",
     "name": "SPACE PIGGY BANK",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/space-piggy-bank.jpg",
     "additionalImagePaths": [],
@@ -2471,7 +2461,6 @@
     ],
     "searchTags": [
       "SPACE PIGGY BANK",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2485,7 +2474,7 @@
   {
     "id": "mw-mould-and-paint-fridge-magnet-series",
     "name": "Mould and paint fridge magnet series",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/mould-and-paint-fridge-magnet-series.png",
@@ -2511,7 +2500,7 @@
   {
     "id": "mw-3-in-1-gift-set",
     "name": "3 in 1 gift set",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/3-in-1-gift-set.jpg",
@@ -2536,8 +2525,8 @@
   {
     "id": "mw-hoho-mirror-glass-tumbler",
     "name": "HOHO MIRROR GLASS TUMBLER",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/hoho-mirror-glass-tumbler.jpg",
     "additionalImagePaths": [],
@@ -2547,7 +2536,7 @@
     ],
     "searchTags": [
       "HOHO MIRROR GLASS TUMBLER",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2561,7 +2550,7 @@
   {
     "id": "mw-hot-cold-water-bottle-520ml",
     "name": "HOT & COLD WATER BOTTLE 520ML",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/hot-cold-water-bottle-520ml.jpg",
@@ -2586,7 +2575,7 @@
   {
     "id": "mw-minion-sketch-pen",
     "name": "Minion sketch pen",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/minion-sketch-pen.jpg",
@@ -2611,7 +2600,7 @@
   {
     "id": "mw-kids-accessories-series-wy-505",
     "name": "Kids accessories series Wy-505",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/kids-accessories-series-wy-505.png",
@@ -2636,7 +2625,7 @@
   {
     "id": "mw-cute-kawai-tumblers",
     "name": "Cute Kawai tumblers",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/cute-kawai-tumblers.jpg",
@@ -2661,8 +2650,8 @@
   {
     "id": "mw-maggie-and-soup-steel-bowl",
     "name": "Maggie and soup steel bowl",
-    "category": "Baby & Kids",
-    "subcategory": "Toys",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/maggie-and-soup-steel-bowl.png",
     "additionalImagePaths": [],
@@ -2672,7 +2661,6 @@
     ],
     "searchTags": [
       "Maggie and soup steel bowl",
-      "Toys",
       "toys games"
     ],
     "giftingType": "personal",
@@ -2686,8 +2674,8 @@
   {
     "id": "mw-big-zip-non-woven-bags",
     "name": "big zip non woven bags",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/big-zip-non-woven-bags.png",
     "additionalImagePaths": [],
@@ -2697,7 +2685,7 @@
     ],
     "searchTags": [
       "big zip non woven bags",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2711,7 +2699,7 @@
   {
     "id": "mw-diray-wooden-craft-kit",
     "name": "DiRay wooden craft kit",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/diray-wooden-craft-kit.png",
@@ -2737,7 +2725,7 @@
   {
     "id": "mw-fashion-boutique-accessories",
     "name": "fashion boutique accessories",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/fashion-boutique-accessories.jpg",
@@ -2762,7 +2750,7 @@
   {
     "id": "mw-bottle-1",
     "name": "VAUUM CUP BOTTLE SIPPER 620ML",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/bottle-1.jpg",
@@ -2787,7 +2775,7 @@
   {
     "id": "mw-small-tik-tok-puzzle",
     "name": "Small Tik tok puzzle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/small-tik-tok-puzzle.jpg",
@@ -2812,8 +2800,8 @@
   {
     "id": "mw-woolen-mini-bag-with-sunglasses",
     "name": "Woolen mini bag with sunglasses",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/woolen-mini-bag-with-sunglasses.png",
     "additionalImagePaths": [],
@@ -2823,7 +2811,7 @@
     ],
     "searchTags": [
       "Woolen mini bag with sunglasses",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2837,8 +2825,8 @@
   {
     "id": "mw-huntry-lunch-box",
     "name": "Huntry lunch box",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/huntry-lunch-box.png",
     "additionalImagePaths": [],
@@ -2848,7 +2836,7 @@
     ],
     "searchTags": [
       "Huntry lunch box",
-      "Kids Birthday Return Gifts",
+      "Lunch Boxes",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2862,8 +2850,8 @@
   {
     "id": "mw-fancy-glass-straw-cup",
     "name": "FANCY GLASS STRAW CUP",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-glass-straw-cup.jpg",
     "additionalImagePaths": [],
@@ -2873,7 +2861,7 @@
     ],
     "searchTags": [
       "FANCY GLASS STRAW CUP",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2887,8 +2875,8 @@
   {
     "id": "mw-spoon-set-2",
     "name": "SPOON SET",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/spoon-set-2.jpg",
     "additionalImagePaths": [],
@@ -2898,7 +2886,6 @@
     ],
     "searchTags": [
       "SPOON SET",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2912,7 +2899,7 @@
   {
     "id": "mw-tasty-lunch-box",
     "name": "TASTY LUNCH BOX",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/tasty-lunch-box.jpg",
@@ -2937,8 +2924,8 @@
   {
     "id": "mw-ice-cream-sipper",
     "name": "ICE CREAM SIPPER",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/ice-cream-sipper.jpg",
     "additionalImagePaths": [],
@@ -2948,7 +2935,7 @@
     ],
     "searchTags": [
       "ICE CREAM SIPPER",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -2962,7 +2949,7 @@
   {
     "id": "mw-gold-bar-squishy",
     "name": "gold bar squishy",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/gold-bar-squishy.jpg",
@@ -2987,7 +2974,7 @@
   {
     "id": "mw-stainless-steel-lunch-box",
     "name": "Stainless steel Lunch box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/stainless-steel-lunch-box.jpg",
@@ -3012,7 +2999,7 @@
   {
     "id": "mw-sipper-bottle",
     "name": "Sipper bottle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/sipper-bottle.jpg",
@@ -3037,8 +3024,8 @@
   {
     "id": "mw-book-set-4-pcs",
     "name": "BOOK SET 4 PCS",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/book-set-4-pcs.jpg",
     "additionalImagePaths": [],
@@ -3048,7 +3035,7 @@
     ],
     "searchTags": [
       "BOOK SET 4 PCS",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3062,8 +3049,8 @@
   {
     "id": "mw-eyes-jelly-bag",
     "name": "EYES JELLY BAG",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/eyes-jelly-bag.jpg",
     "additionalImagePaths": [],
@@ -3073,7 +3060,7 @@
     ],
     "searchTags": [
       "EYES JELLY BAG",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3087,7 +3074,7 @@
   {
     "id": "mw-viral-kids-hand-towels-1",
     "name": "VIRAL KIDS HAND TOWELS",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/viral-kids-hand-towels-1.jpg",
@@ -3112,8 +3099,8 @@
   {
     "id": "mw-rabbit-piggy-bank-1",
     "name": "Rabbit Piggy bank",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/rabbit-piggy-bank-1.jpg",
     "additionalImagePaths": [],
@@ -3123,7 +3110,6 @@
     ],
     "searchTags": [
       "Rabbit Piggy bank",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3137,7 +3123,7 @@
   {
     "id": "mw-sugar-dice-needo-squishy",
     "name": "sugar dice needo squishy",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/sugar-dice-needo-squishy.jpg",
@@ -3162,8 +3148,8 @@
   {
     "id": "mw-bear-lcd-writing-tablet",
     "name": "Bear LCD writing tablet",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/bear-lcd-writing-tablet.png",
     "additionalImagePaths": [],
@@ -3173,7 +3159,7 @@
     ],
     "searchTags": [
       "Bear LCD writing tablet",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3187,8 +3173,8 @@
   {
     "id": "mw-insulated-lunch-bivilas",
     "name": "INSULATED LUNCH BIVILAS",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/insulated-lunch-bivilas.png",
     "additionalImagePaths": [],
@@ -3198,7 +3184,7 @@
     ],
     "searchTags": [
       "INSULATED LUNCH BIVILAS",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3212,8 +3198,8 @@
   {
     "id": "mw-panda-bubble-toy",
     "name": "Panda bubble toy",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/panda-bubble-toy.png",
     "additionalImagePaths": [],
@@ -3223,7 +3209,7 @@
     ],
     "searchTags": [
       "Panda bubble toy",
-      "Kids Birthday Return Gifts",
+      "Toys",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3237,8 +3223,8 @@
   {
     "id": "mw-pencil-box-combo",
     "name": "PENCIL BOX COMBO",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/pencil-box-combo.jpg",
     "additionalImagePaths": [],
@@ -3248,7 +3234,7 @@
     ],
     "searchTags": [
       "PENCIL BOX COMBO",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3262,7 +3248,7 @@
   {
     "id": "mw-craft-set-with-markers",
     "name": "CRAFT SET WITH MARKERS",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/craft-set-with-markers.jpg",
@@ -3288,8 +3274,8 @@
   {
     "id": "mw-glass-mug-coffee-with-push-button-and-sipper",
     "name": "Glass mug coffee with push button and sipper",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/glass-mug-coffee-with-push-button-and-sipper.png",
     "additionalImagePaths": [],
@@ -3299,7 +3285,7 @@
     ],
     "searchTags": [
       "Glass mug coffee with push button and sipper",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3313,8 +3299,8 @@
   {
     "id": "mw-lunch-box-8",
     "name": "LUNCH BOX WITH 2 PARTITION",
-    "category": "Baby & Kids",
-    "subcategory": "Art & Craft Kits",
+    "category": "Kids",
+    "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-8.jpg",
     "additionalImagePaths": [],
@@ -3326,7 +3312,7 @@
       "LUNCH BOX WITH 2 PARTITION",
       "Lunch Boxes",
       "lunch box",
-      "Art & Craft Kits"
+      "Lunch Boxes"
     ],
     "giftingType": "personal",
     "supplierProductId": "217",
@@ -3339,8 +3325,8 @@
   {
     "id": "mw-glass-bottle-character-inside-cap",
     "name": "Glass bottle character inside cap",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/glass-bottle-character-inside-cap.png",
     "additionalImagePaths": [],
@@ -3350,7 +3336,7 @@
     ],
     "searchTags": [
       "Glass bottle character inside cap",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3364,7 +3350,7 @@
   {
     "id": "mw-melody-push-eraser",
     "name": "Melody push eraser",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/melody-push-eraser.png",
@@ -3389,7 +3375,7 @@
   {
     "id": "mw-lovely-glass-bottle",
     "name": "LOVELY GLASS BOTTLE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/lovely-glass-bottle.jpg",
@@ -3414,8 +3400,8 @@
   {
     "id": "mw-teddy-light-keychain",
     "name": "TEDDY LIGHT KEYCHAIN",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/teddy-light-keychain.jpg",
     "additionalImagePaths": [],
@@ -3425,7 +3411,7 @@
     ],
     "searchTags": [
       "TEDDY LIGHT KEYCHAIN",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3439,7 +3425,7 @@
   {
     "id": "mw-cute-tumbler-stripes",
     "name": "Cute tumbler stripes",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/cute-tumbler-stripes.jpg",
@@ -3464,8 +3450,8 @@
   {
     "id": "mw-mini-cross-body-bag",
     "name": "MINI CROSS BODY BAG",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/mini-cross-body-bag.jpg",
     "additionalImagePaths": [],
@@ -3475,7 +3461,7 @@
     ],
     "searchTags": [
       "MINI CROSS BODY BAG",
-      "Stationery and Art Sets",
+      "Kids Accessories",
       "stationery"
     ],
     "giftingType": "personal",
@@ -3489,7 +3475,7 @@
   {
     "id": "mw-charms-radium-keychain",
     "name": "Charms radium keychain",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/charms-radium-keychain.jpg",
@@ -3514,8 +3500,8 @@
   {
     "id": "mw-cartoon-head-glass-bottle",
     "name": "Cartoon head glass bottle",
-    "category": "Baby & Kids",
-    "subcategory": "Art & Craft Kits",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/cartoon-head-glass-bottle.png",
     "additionalImagePaths": [],
@@ -3527,7 +3513,7 @@
       "Cartoon head glass bottle",
       "Kids Birthday Return Gifts",
       "return gifts",
-      "Art & Craft Kits"
+      "Kids Drinkware"
     ],
     "giftingType": "personal",
     "supplierProductId": "419",
@@ -3540,7 +3526,7 @@
   {
     "id": "mw-diy-space-paint-kit",
     "name": "Diy space paint kit",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/diy-space-paint-kit.png",
@@ -3566,7 +3552,7 @@
   {
     "id": "mw-kids-accessories-series-wei-ya",
     "name": "Kids accessories series wei ya",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/kids-accessories-series-wei-ya.png",
@@ -3591,8 +3577,8 @@
   {
     "id": "mw-motivational-bottle-2000-ml",
     "name": "Motivational bottle 2000 ml",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/motivational-bottle-2000-ml.png",
     "additionalImagePaths": [],
@@ -3602,7 +3588,7 @@
     ],
     "searchTags": [
       "Motivational bottle 2000 ml",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3616,7 +3602,7 @@
   {
     "id": "mw-bottle-3",
     "name": "HOT AND COLD BOTTLE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/bottle-3.jpg",
@@ -3641,8 +3627,8 @@
   {
     "id": "mw-lunch-box-9",
     "name": "UNICORN LUNCH BOX WITH 3 PARTITION",
-    "category": "Baby & Kids",
-    "subcategory": "Art & Craft Kits",
+    "category": "Kids",
+    "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-9.jpg",
     "additionalImagePaths": [],
@@ -3654,7 +3640,7 @@
       "UNICORN LUNCH BOX WITH 3 PARTITION",
       "Lunch Boxes",
       "lunch box",
-      "Art & Craft Kits"
+      "Lunch Boxes"
     ],
     "giftingType": "personal",
     "supplierProductId": "218",
@@ -3667,8 +3653,8 @@
   {
     "id": "mw-mini-pull-back-car-hl-0045",
     "name": "MINI PULL - BACK CAR HL-0045",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/mini-pull-back-car-hl-0045.jpg",
     "additionalImagePaths": [],
@@ -3678,7 +3664,7 @@
     ],
     "searchTags": [
       "MINI PULL - BACK CAR HL-0045",
-      "Kids Birthday Return Gifts",
+      "Toys",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3692,8 +3678,8 @@
   {
     "id": "mw-cute-kawai-mug-gift-set",
     "name": "Cute kawai mug gift set",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/cute-kawai-mug-gift-set.jpg",
     "additionalImagePaths": [],
@@ -3703,7 +3689,7 @@
     ],
     "searchTags": [
       "Cute kawai mug gift set",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3717,7 +3703,7 @@
   {
     "id": "mw-storage-pad",
     "name": "Storage pad",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/storage-pad.jpg",
@@ -3742,8 +3728,8 @@
   {
     "id": "mw-star-paper-soap",
     "name": "STAR PAPER SOAP",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/star-paper-soap.jpg",
     "additionalImagePaths": [],
@@ -3753,7 +3739,6 @@
     ],
     "searchTags": [
       "STAR PAPER SOAP",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3767,7 +3752,7 @@
   {
     "id": "mw-maltose-squishu",
     "name": "Maltose squishu",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/maltose-squishu.jpg",
@@ -3792,7 +3777,7 @@
   {
     "id": "mw-fancy-eraser-double",
     "name": "Fancy eraser double",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-eraser-double.png",
@@ -3817,7 +3802,7 @@
   {
     "id": "mw-smiley-piggy-bank",
     "name": "Smiley Piggy Bank",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/smiley-piggy-bank.jpg",
@@ -3842,8 +3827,8 @@
   {
     "id": "mw-metal-book-stand",
     "name": "METAL BOOK STAND",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/metal-book-stand.jpg",
     "additionalImagePaths": [],
@@ -3853,7 +3838,7 @@
     ],
     "searchTags": [
       "METAL BOOK STAND",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3867,7 +3852,7 @@
   {
     "id": "mw-lunch-box-1",
     "name": "Lunch box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-1.jpg",
@@ -3892,8 +3877,8 @@
   {
     "id": "mw-cloudy-non-woven-carry-bag",
     "name": "Cloudy non-woven carry bag",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/cloudy-non-woven-carry-bag.png",
     "additionalImagePaths": [],
@@ -3903,7 +3888,7 @@
     ],
     "searchTags": [
       "Cloudy non-woven carry bag",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -3917,7 +3902,7 @@
   {
     "id": "mw-sports-football",
     "name": "SPORTS FOOTBALL",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/sports-football.png",
@@ -3942,7 +3927,7 @@
   {
     "id": "mw-gobble-e",
     "name": "Gobble e",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/gobble-e.jpg",
@@ -3967,7 +3952,7 @@
   {
     "id": "mw-lunch-box-6",
     "name": "Lunch box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-6.jpg",
@@ -3992,8 +3977,8 @@
   {
     "id": "mw-mini-fan",
     "name": "Mini fan",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/mini-fan.jpg",
     "additionalImagePaths": [],
@@ -4003,7 +3988,7 @@
     ],
     "searchTags": [
       "Mini fan",
-      "Stationery and Art Sets",
+      "Kids Accessories",
       "stationery"
     ],
     "giftingType": "personal",
@@ -4017,7 +4002,7 @@
   {
     "id": "mw-memory-chess-game-58",
     "name": "Memory chess game",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/memory-chess-game.jpg",
@@ -4042,7 +4027,7 @@
   {
     "id": "mw-fancy-eraser",
     "name": "Fancy eraser",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-eraser.jpg",
@@ -4067,8 +4052,8 @@
   {
     "id": "mw-space-money-bank",
     "name": "SPACE MONEY BANK",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/space-money-bank.jpg",
     "additionalImagePaths": [],
@@ -4078,7 +4063,6 @@
     ],
     "searchTags": [
       "SPACE MONEY BANK",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4092,7 +4076,7 @@
   {
     "id": "mw-calculator-pouch",
     "name": "CALCULATOR POUCH",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/calculator-pouch.jpg",
@@ -4117,7 +4101,7 @@
   {
     "id": "mw-glass-water-bottle-2",
     "name": "Glass water bottle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/glass-water-bottle-2.jpg",
@@ -4142,7 +4126,7 @@
   {
     "id": "mw-lunch-box",
     "name": "Lunch box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box.jpg",
@@ -4167,7 +4151,7 @@
   {
     "id": "mw-habit-tracker",
     "name": "Habit tracker",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/habit-tracker.jpg",
@@ -4192,8 +4176,8 @@
   {
     "id": "mw-instagram-viral-ss-bottle",
     "name": "Instagram viral SS bottle",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/instagram-viral-ss-bottle.png",
     "additionalImagePaths": [],
@@ -4203,7 +4187,7 @@
     ],
     "searchTags": [
       "Instagram viral SS bottle",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4217,8 +4201,8 @@
   {
     "id": "mw-unicorn-4-pcs-spoon-set",
     "name": "UNICORN 4 PCS SPOON SET",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/unicorn-4-pcs-spoon-set.jpg",
     "additionalImagePaths": [],
@@ -4228,7 +4212,6 @@
     ],
     "searchTags": [
       "UNICORN 4 PCS SPOON SET",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4242,7 +4225,7 @@
   {
     "id": "mw-stationery-gift-set",
     "name": "Stationery gift set",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationery-gift-set.jpg",
@@ -4267,8 +4250,8 @@
   {
     "id": "mw-k-pop-kids-carry-case-notebook",
     "name": "K-Pop kids carry case notebook",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/k-pop-kids-carry-case-notebook.png",
     "additionalImagePaths": [],
@@ -4278,7 +4261,7 @@
     ],
     "searchTags": [
       "K-Pop kids carry case notebook",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4292,8 +4275,8 @@
   {
     "id": "mw-lunch-box-12",
     "name": "INDIVIDUAL SEAL LUNCH BOX WITH 3 PARTITION",
-    "category": "Baby & Kids",
-    "subcategory": "Art & Craft Kits",
+    "category": "Kids",
+    "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-12.jpg",
     "additionalImagePaths": [],
@@ -4305,7 +4288,7 @@
       "INDIVIDUAL SEAL LUNCH BOX WITH 3 PARTITION",
       "Lunch Boxes",
       "lunch box",
-      "Art & Craft Kits"
+      "Lunch Boxes"
     ],
     "giftingType": "personal",
     "supplierProductId": "221",
@@ -4318,8 +4301,8 @@
   {
     "id": "mw-spoon-set",
     "name": "Spoon set",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/spoon-set.jpg",
     "additionalImagePaths": [],
@@ -4329,7 +4312,6 @@
     ],
     "searchTags": [
       "Spoon set",
-      "Stationery and Art Sets",
       "stationery"
     ],
     "giftingType": "personal",
@@ -4343,8 +4325,8 @@
   {
     "id": "mw-eye-mask",
     "name": "Eye mask",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/eye-mask.jpg",
     "additionalImagePaths": [],
@@ -4354,7 +4336,7 @@
     ],
     "searchTags": [
       "Eye mask",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4368,7 +4350,7 @@
   {
     "id": "mw-bunny-fancy-glass-hotel",
     "name": "Bunny fancy glass hotel",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/bunny-fancy-glass-hotel.jpg",
@@ -4393,7 +4375,7 @@
   {
     "id": "mw-owl-piggy-bank",
     "name": "Owl Piggy Bank",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/owl-piggy-bank.jpg",
@@ -4418,7 +4400,7 @@
   {
     "id": "mw-kids-water-game",
     "name": "Kids Water game",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/kids-water-game.jpg",
@@ -4443,7 +4425,7 @@
   {
     "id": "mw-fancy-unicorn-folder",
     "name": "Fancy unicorn folder",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-unicorn-folder.jpg",
@@ -4468,8 +4450,8 @@
   {
     "id": "mw-steamed-squishy-paw",
     "name": "STEAMED SQUISHY PAW",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/steamed-squishy-paw.png",
     "additionalImagePaths": [],
@@ -4479,7 +4461,7 @@
     ],
     "searchTags": [
       "STEAMED SQUISHY PAW",
-      "Kids Birthday Return Gifts",
+      "Toys",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4493,7 +4475,7 @@
   {
     "id": "mw-kids-accessories-series",
     "name": "Kids accessories series",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/kids-accessories-series.png",
@@ -4518,8 +4500,8 @@
   {
     "id": "mw-physics-spinner",
     "name": "PHYSICS SPINNER",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/physics-spinner.jpg",
     "additionalImagePaths": [],
@@ -4529,7 +4511,7 @@
     ],
     "searchTags": [
       "PHYSICS SPINNER",
-      "Kids Birthday Return Gifts",
+      "Toys",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4543,7 +4525,7 @@
   {
     "id": "mw-sipper-water-bottle",
     "name": "Sipper water bottle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/sipper-water-bottle.jpg",
@@ -4568,7 +4550,7 @@
   {
     "id": "mw-drop-ball",
     "name": "Drop ball",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/drop-ball.png",
@@ -4593,8 +4575,8 @@
   {
     "id": "mw-matal-monkey-bank",
     "name": "Matal monkey bank",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/matal-monkey-bank.jpg",
     "additionalImagePaths": [],
@@ -4604,7 +4586,6 @@
     ],
     "searchTags": [
       "Matal monkey bank",
-      "Stationery and Art Sets",
       "stationery"
     ],
     "giftingType": "personal",
@@ -4618,7 +4599,7 @@
   {
     "id": "mw-minecraft-pixel-block",
     "name": "Minecraft pixel block",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/minecraft-pixel-block.png",
@@ -4644,7 +4625,7 @@
   {
     "id": "mw-steel-bottle",
     "name": "STEEL BOTTLE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/steel-bottle.jpg",
@@ -4669,7 +4650,7 @@
   {
     "id": "mw-fancy-gifting-pouches-for-return-gift",
     "name": "FANCY GIFTING POUCHES FOR RETURN GIFT",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Birthday Return Gifts",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-gifting-pouches-for-return-gift.jpg",
@@ -4694,7 +4675,7 @@
   {
     "id": "mw-icecream-highlighter",
     "name": "Icecream highlighter",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/icecream-highlighter.jpg",
@@ -4719,7 +4700,7 @@
   {
     "id": "mw-colour-and-shape-stacking-game",
     "name": "COLOUR AND SHAPE STACKING GAME",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/colour-and-shape-stacking-game.png",
@@ -4744,8 +4725,8 @@
   {
     "id": "mw-calculator-with-book",
     "name": "CALCULATOR WITH BOOK",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/calculator-with-book.jpg",
     "additionalImagePaths": [],
@@ -4755,7 +4736,7 @@
     ],
     "searchTags": [
       "CALCULATOR WITH BOOK",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4769,7 +4750,7 @@
   {
     "id": "mw-lunch-box-5",
     "name": "Lunch box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-5.jpg",
@@ -4794,8 +4775,8 @@
   {
     "id": "mw-mosquito-repellent-band",
     "name": "Mosquito repellent band",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/mosquito-repellent-band.jpg",
     "additionalImagePaths": [],
@@ -4805,7 +4786,7 @@
     ],
     "searchTags": [
       "Mosquito repellent band",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4819,7 +4800,7 @@
   {
     "id": "mw-fancy-scale",
     "name": "Fancy scale",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-scale.jpg",
@@ -4844,7 +4825,7 @@
   {
     "id": "mw-kids-hair-accessories-series-childrens-jwellery",
     "name": "Kids hair accessories series  Childrens jwellery",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/kids-hair-accessories-series-childrens-jwellery.png",
@@ -4869,8 +4850,8 @@
   {
     "id": "mw-insulated-lunch-bag-jumbo",
     "name": "Insulated Lunch bag jumbo",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/insulated-lunch-bag-jumbo.png",
     "additionalImagePaths": [],
@@ -4880,7 +4861,7 @@
     ],
     "searchTags": [
       "Insulated Lunch bag jumbo",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4894,7 +4875,7 @@
   {
     "id": "mw-rabbit-piggy-bank",
     "name": "Rabbit Piggy Bank",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/rabbit-piggy-bank.jpg",
@@ -4919,8 +4900,8 @@
   {
     "id": "mw-giraffe-ball-pen",
     "name": "GIRAFFE BALL PEN",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/giraffe-ball-pen.png",
     "additionalImagePaths": [],
@@ -4930,7 +4911,7 @@
     ],
     "searchTags": [
       "GIRAFFE BALL PEN",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -4944,8 +4925,8 @@
   {
     "id": "mw-radium-mug-small",
     "name": "Radium mug small",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/radium-mug-small.jpg",
     "additionalImagePaths": [],
@@ -4955,7 +4936,7 @@
     ],
     "searchTags": [
       "Radium mug small",
-      "Stationery and Art Sets",
+      "Kids Drinkware",
       "stationery"
     ],
     "giftingType": "personal",
@@ -4969,7 +4950,7 @@
   {
     "id": "mw-fancy-jelly-sipper",
     "name": "Fancy jelly sipper",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-jelly-sipper.jpg",
@@ -4994,7 +4975,7 @@
   {
     "id": "mw-fancy-book-with-diary",
     "name": "Fancy book with diary",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-book-with-diary.jpg",
@@ -5019,8 +5000,8 @@
   {
     "id": "mw-cute-bunny-woman-mini-bag",
     "name": "Cute bunny woman mini bag",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/cute-bunny-woman-mini-bag.png",
     "additionalImagePaths": [],
@@ -5030,7 +5011,7 @@
     ],
     "searchTags": [
       "Cute bunny woman mini bag",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5044,7 +5025,7 @@
   {
     "id": "mw-lcd-drawing-slate-with-pencil-case",
     "name": "LCD DRAWING SLATE WITH PENCIL CASE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/lcd-drawing-slate-with-pencil-case.jpg",
@@ -5070,8 +5051,8 @@
   {
     "id": "mw-matal-money-bank",
     "name": "Matal money Bank",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/matal-money-bank.jpg",
     "additionalImagePaths": [],
@@ -5081,7 +5062,6 @@
     ],
     "searchTags": [
       "Matal money Bank",
-      "Stationery and Art Sets",
       "stationery"
     ],
     "giftingType": "personal",
@@ -5095,7 +5075,7 @@
   {
     "id": "mw-cute-birdy-lunch-box",
     "name": "CUTE BIRDY LUNCH BOX",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/cute-birdy-lunch-box.jpg",
@@ -5120,8 +5100,8 @@
   {
     "id": "mw-smiley-piggy-bank-1",
     "name": "Smiley Piggy Bank",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/smiley-piggy-bank-1.jpg",
     "additionalImagePaths": [],
@@ -5131,7 +5111,6 @@
     ],
     "searchTags": [
       "Smiley Piggy Bank",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5145,8 +5124,8 @@
   {
     "id": "mw-oho-glass-sipper",
     "name": "OHO  GLASS SIPPER",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/oho-glass-sipper.jpg",
     "additionalImagePaths": [],
@@ -5156,7 +5135,7 @@
     ],
     "searchTags": [
       "OHO  GLASS SIPPER",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5170,7 +5149,7 @@
   {
     "id": "mw-face-puzzle-game",
     "name": "Face puzzle game",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/face-puzzle-game.jpg",
@@ -5195,7 +5174,7 @@
   {
     "id": "mw-combo-lunch-box",
     "name": "COMBO LUNCH BOX",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/combo-lunch-box.jpg",
@@ -5220,8 +5199,8 @@
   {
     "id": "mw-radium-mug-big",
     "name": "Radium mug big",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/radium-mug-big.jpg",
     "additionalImagePaths": [],
@@ -5231,7 +5210,7 @@
     ],
     "searchTags": [
       "Radium mug big",
-      "Stationery and Art Sets",
+      "Kids Drinkware",
       "stationery"
     ],
     "giftingType": "personal",
@@ -5245,7 +5224,7 @@
   {
     "id": "mw-stationery-set-2",
     "name": "Stationery set",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationery-set-2.jpg",
@@ -5270,7 +5249,7 @@
   {
     "id": "mw-fancy-water-botle",
     "name": "Fancy Water botle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-water-botle.jpg",
@@ -5295,7 +5274,7 @@
   {
     "id": "mw-lunch-box-2",
     "name": "Lunch box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-2.jpg",
@@ -5320,7 +5299,7 @@
   {
     "id": "mw-smiley-ball",
     "name": "SMILEY BALL",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/smiley-ball.png",
@@ -5345,7 +5324,7 @@
   {
     "id": "mw-fancy-silicon-sharpner",
     "name": "Fancy silicon sharpner",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-silicon-sharpner.jpg",
@@ -5370,7 +5349,7 @@
   {
     "id": "mw-face-painting-set",
     "name": "FACE PAINTING SET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/face-painting-set.jpg",
@@ -5396,7 +5375,7 @@
   {
     "id": "mw-lunch-box-3",
     "name": "Lunch box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-3.jpg",
@@ -5421,7 +5400,7 @@
   {
     "id": "mw-fancy-gifting-pouches-for-return-gift-1",
     "name": "FANCY GIFTING POUCHES FOR RETURN GIFT",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Birthday Return Gifts",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-gifting-pouches-for-return-gift-1.jpg",
@@ -5446,8 +5425,8 @@
   {
     "id": "mw-burger-piggy-y",
     "name": "Burger piggy y",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/burger-piggy-y.jpg",
     "additionalImagePaths": [],
@@ -5457,7 +5436,6 @@
     ],
     "searchTags": [
       "Burger piggy y",
-      "Stationery and Art Sets",
       "stationery"
     ],
     "giftingType": "personal",
@@ -5471,7 +5449,7 @@
   {
     "id": "mw-bottle-4",
     "name": "VACUUM CUP BOTTLE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/bottle-4.jpg",
@@ -5496,7 +5474,7 @@
   {
     "id": "mw-infinity-cube",
     "name": "INFINITY CUBE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/infinity-cube.jpg",
@@ -5521,7 +5499,7 @@
   {
     "id": "mw-stationery-set",
     "name": "Stationery set",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationery-set.jpg",
@@ -5546,8 +5524,8 @@
   {
     "id": "mw-magic-jellykins-jar-squishy",
     "name": "MAGIC JELLYKINS JAR  SQUISHY",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/magic-jellykins-jar-squishy.jpg",
     "additionalImagePaths": [],
@@ -5557,7 +5535,7 @@
     ],
     "searchTags": [
       "MAGIC JELLYKINS JAR  SQUISHY",
-      "Kids Birthday Return Gifts",
+      "Toys",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5571,8 +5549,8 @@
   {
     "id": "mw-spoonfork",
     "name": "Spoonfork",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/spoonfork.jpg",
     "additionalImagePaths": [],
@@ -5582,7 +5560,6 @@
     ],
     "searchTags": [
       "Spoonfork",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5596,7 +5573,7 @@
   {
     "id": "mw-toony-travel-tumbler-bpa-free",
     "name": "TOONY TRAVEL TUMBLER (BPA FREE)",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/toony-travel-tumbler-bpa-free.jpg",
@@ -5621,8 +5598,8 @@
   {
     "id": "mw-sports-water-bottle",
     "name": "Sports water bottle",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/sports-water-bottle.png",
     "additionalImagePaths": [],
@@ -5632,7 +5609,7 @@
     ],
     "searchTags": [
       "Sports water bottle",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5646,7 +5623,7 @@
   {
     "id": "mw-painting-book-small-12-sheets",
     "name": "PAINTING BOOK SMALL 12 SHEETS",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/painting-book-small-12-sheets.jpg",
@@ -5672,8 +5649,8 @@
   {
     "id": "mw-sunshine-velvet-bag-charms-keychain",
     "name": "Sunshine velvet bag Charms keychain",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/sunshine-velvet-bag-charms-keychain.png",
     "additionalImagePaths": [],
@@ -5683,7 +5660,7 @@
     ],
     "searchTags": [
       "Sunshine velvet bag Charms keychain",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5697,8 +5674,8 @@
   {
     "id": "mw-50-000-savings-challenge-box",
     "name": "50,000 savings challenge box",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/50-000-savings-challenge-box.png",
     "additionalImagePaths": [],
@@ -5708,7 +5685,6 @@
     ],
     "searchTags": [
       "50,000 savings challenge box",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5722,8 +5698,8 @@
   {
     "id": "mw-silicon-foldable-bottle",
     "name": "Silicon foldable bottle",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/silicon-foldable-bottle.jpg",
     "additionalImagePaths": [],
@@ -5733,7 +5709,7 @@
     ],
     "searchTags": [
       "Silicon foldable bottle",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5747,8 +5723,8 @@
   {
     "id": "mw-watch-gift-set",
     "name": "Watch gift set",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/watch-gift-set.jpg",
     "additionalImagePaths": [],
@@ -5758,7 +5734,7 @@
     ],
     "searchTags": [
       "Watch gift set",
-      "Stationery and Art Sets",
+      "Kids Accessories",
       "stationery"
     ],
     "giftingType": "personal",
@@ -5772,8 +5748,8 @@
   {
     "id": "mw-habit-tracker-mini",
     "name": "Habit tracker mini",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/habit-tracker-mini.png",
     "additionalImagePaths": [],
@@ -5783,7 +5759,7 @@
     ],
     "searchTags": [
       "Habit tracker mini",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5797,8 +5773,8 @@
   {
     "id": "mw-1-lakh-savings-challenge-box",
     "name": "1 lakh savings challenge box",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/1-lakh-savings-challenge-box.png",
     "additionalImagePaths": [],
@@ -5808,7 +5784,6 @@
     ],
     "searchTags": [
       "1 lakh savings challenge box",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5822,7 +5797,7 @@
   {
     "id": "mw-magic-water-book",
     "name": "MAGIC WATER BOOK",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/magic-water-book.jpg",
@@ -5848,8 +5823,8 @@
   {
     "id": "mw-gearo-ball-spinner",
     "name": "gearo ball spinner",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/gearo-ball-spinner.jpg",
     "additionalImagePaths": [],
@@ -5859,7 +5834,7 @@
     ],
     "searchTags": [
       "gearo ball spinner",
-      "Kids Birthday Return Gifts",
+      "Toys",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5873,8 +5848,8 @@
   {
     "id": "mw-steel-bottle-300ml",
     "name": "Steel bottle 300ml",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/steel-bottle-300ml.png",
     "additionalImagePaths": [],
@@ -5884,7 +5859,7 @@
     ],
     "searchTags": [
       "Steel bottle 300ml",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5898,8 +5873,8 @@
   {
     "id": "mw-cute-3d-duffle-bag",
     "name": "Cute 3d duffle bag",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/cute-3d-duffle-bag.png",
     "additionalImagePaths": [],
@@ -5909,7 +5884,7 @@
     ],
     "searchTags": [
       "Cute 3d duffle bag",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5923,7 +5898,7 @@
   {
     "id": "mw-click-bricks",
     "name": "CLICK BRICKS",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/click-bricks.png",
@@ -5948,8 +5923,8 @@
   {
     "id": "mw-happy-day-plush-notebook-set",
     "name": "Happy day plush notebook set",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/happy-day-plush-notebook-set.png",
     "additionalImagePaths": [],
@@ -5959,7 +5934,7 @@
     ],
     "searchTags": [
       "Happy day plush notebook set",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5973,8 +5948,8 @@
   {
     "id": "mw-super-lunch-box",
     "name": "Super lunch box",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/super-lunch-box.png",
     "additionalImagePaths": [],
@@ -5984,7 +5959,7 @@
     ],
     "searchTags": [
       "Super lunch box",
-      "Kids Birthday Return Gifts",
+      "Lunch Boxes",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -5998,8 +5973,8 @@
   {
     "id": "mw-lcd-tablet-8-5-inch",
     "name": "LCD TABLET 8.5 INCH",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/lcd-tablet-8-5-inch.png",
     "additionalImagePaths": [],
@@ -6009,7 +5984,7 @@
     ],
     "searchTags": [
       "LCD TABLET 8.5 INCH",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -6023,7 +5998,7 @@
   {
     "id": "mw-metal-fidget-spinner",
     "name": "Metal fidget spinner",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/metal-fidget-spinner.png",
@@ -6048,8 +6023,8 @@
   {
     "id": "mw-phone-pouch",
     "name": "Phone pouch",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/phone-pouch.jpg",
     "additionalImagePaths": [],
@@ -6059,7 +6034,7 @@
     ],
     "searchTags": [
       "Phone pouch",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -6073,7 +6048,7 @@
   {
     "id": "mw-diy-coloring-tote-bag-kit",
     "name": "Diy coloring tote bag kit",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/diy-coloring-tote-bag-kit.png",
@@ -6099,8 +6074,8 @@
   {
     "id": "mw-lunch-box-11",
     "name": "LUNCH BOX WITH 2 PARTITION",
-    "category": "Baby & Kids",
-    "subcategory": "Art & Craft Kits",
+    "category": "Kids",
+    "subcategory": "Lunch Boxes",
     "description": "",
     "imagePath": "suppliers/miniwrap/lunch-box-11.jpg",
     "additionalImagePaths": [],
@@ -6112,7 +6087,7 @@
       "LUNCH BOX WITH 2 PARTITION",
       "Lunch Boxes",
       "lunch box",
-      "Art & Craft Kits"
+      "Lunch Boxes"
     ],
     "giftingType": "personal",
     "supplierProductId": "220",
@@ -6125,7 +6100,7 @@
   {
     "id": "mw-my-first-shape-puzzle",
     "name": "MY FIRST SHAPE PUZZLE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/my-first-shape-puzzle.png",
@@ -6150,7 +6125,7 @@
   {
     "id": "mw-fancy-plastic-bottle",
     "name": "Fancy plastic bottle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-plastic-bottle.jpg",
@@ -6175,8 +6150,8 @@
   {
     "id": "mw-cool-bag-pouch-hanging-charms",
     "name": "Cool bag pouch hanging charms",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/cool-bag-pouch-hanging-charms.png",
     "additionalImagePaths": [],
@@ -6186,7 +6161,7 @@
     ],
     "searchTags": [
       "Cool bag pouch hanging charms",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -6200,8 +6175,8 @@
   {
     "id": "mw-teddy-vanity-bag",
     "name": "TEDDY VANITY BAG",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/teddy-vanity-bag.jpg",
     "additionalImagePaths": [],
@@ -6211,7 +6186,7 @@
     ],
     "searchTags": [
       "TEDDY VANITY BAG",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -6225,7 +6200,7 @@
   {
     "id": "mw-shape-matching-game",
     "name": "SHAPE MATCHING GAME",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/shape-matching-game.png",
@@ -6250,7 +6225,7 @@
   {
     "id": "mw-pencil-pouch-1",
     "name": "PENCIL POUCH",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/pencil-pouch-1.jpg",
@@ -6275,7 +6250,7 @@
   {
     "id": "mw-water-bottle",
     "name": "Water bottle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/water-bottle.jpg",
@@ -6300,7 +6275,7 @@
   {
     "id": "mw-wheat-west-glass-water-bottle",
     "name": "WHEAT WEST GLASS WATER BOTTLE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/wheat-west-glass-water-bottle.jpg",
@@ -6325,8 +6300,8 @@
   {
     "id": "mw-insulated-lunch-bag-m",
     "name": "insulated Lunch bag M",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/insulated-lunch-bag-m.png",
     "additionalImagePaths": [],
@@ -6336,7 +6311,7 @@
     ],
     "searchTags": [
       "insulated Lunch bag M",
-      "Kids Birthday Return Gifts",
+      "Kids Accessories",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -6350,7 +6325,7 @@
   {
     "id": "mw-stationery-set-4",
     "name": "STATIONERY SET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationery-set-4.jpg",
@@ -6375,7 +6350,7 @@
   {
     "id": "mw-smile-glass-bottle",
     "name": "SMILE GLASS BOTTLE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/smile-glass-bottle.jpg",
@@ -6400,7 +6375,7 @@
   {
     "id": "mw-stationery-set-5",
     "name": "STATIONERY SET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationery-set-5.jpg",
@@ -6425,7 +6400,7 @@
   {
     "id": "mw-speaker-sets",
     "name": "SPEAKER SETS",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/speaker-sets.jpg",
@@ -6450,8 +6425,8 @@
   {
     "id": "mw-fancy-mini-fan",
     "name": "Fancy mini fan",
-    "category": "Baby & Kids",
-    "subcategory": "Stationery and Art Sets",
+    "category": "Kids",
+    "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-mini-fan.jpg",
     "additionalImagePaths": [],
@@ -6461,7 +6436,7 @@
     ],
     "searchTags": [
       "Fancy mini fan",
-      "Stationery and Art Sets",
+      "Kids Accessories",
       "stationery"
     ],
     "giftingType": "personal",
@@ -6475,7 +6450,7 @@
   {
     "id": "mw-unicorn-rainbow-squishy-mystery-box",
     "name": "Unicorn rainbow squishy mystery box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/unicorn-rainbow-squishy-mystery-box.png",
@@ -6500,7 +6475,7 @@
   {
     "id": "mw-fancy-hilighter-2",
     "name": "Fancy Hilighter",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-hilighter-2.jpg",
@@ -6525,8 +6500,8 @@
   {
     "id": "mw-3-in-1-lcd-pencil-box-calculator",
     "name": "3 in 1 lcd pencil box + calculator",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/3-in-1-lcd-pencil-box-calculator.png",
     "additionalImagePaths": [],
@@ -6536,7 +6511,7 @@
     ],
     "searchTags": [
       "3 in 1 lcd pencil box + calculator",
-      "Kids Birthday Return Gifts",
+      "Stationery and Art Sets",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -6550,7 +6525,7 @@
   {
     "id": "mw-sketch-pen",
     "name": "Sketch pen",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/sketch-pen.jpg",
@@ -6575,7 +6550,7 @@
   {
     "id": "mw-fancy-electrical-eraser",
     "name": "Fancy electrical eraser",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-electrical-eraser.jpg",
@@ -6600,7 +6575,7 @@
   {
     "id": "mw-cut-glass-bottle",
     "name": "Cut glass bottle",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/cut-glass-bottle.jpg",
@@ -6625,8 +6600,8 @@
   {
     "id": "mw-winnie-glass-tumbler",
     "name": "WINNIE GLASS TUMBLER",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/winnie-glass-tumbler.jpg",
     "additionalImagePaths": [],
@@ -6636,7 +6611,7 @@
     ],
     "searchTags": [
       "WINNIE GLASS TUMBLER",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -6650,7 +6625,7 @@
   {
     "id": "mw-diy-paint-and-create-it-football-theme",
     "name": "Diy paint and create it football theme",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/diy-paint-and-create-it-football-theme.png",
@@ -6676,7 +6651,7 @@
   {
     "id": "mw-flip-and-match-game",
     "name": "Flip and match game",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/flip-and-match-game.png",
@@ -6701,8 +6676,8 @@
   {
     "id": "mw-coffee-glass-tumbler",
     "name": "COFFEE GLASS TUMBLER",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/coffee-glass-tumbler.jpg",
     "additionalImagePaths": [],
@@ -6712,7 +6687,7 @@
     ],
     "searchTags": [
       "COFFEE GLASS TUMBLER",
-      "Kids Birthday Return Gifts",
+      "Kids Drinkware",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -6726,7 +6701,7 @@
   {
     "id": "mw-diy-coloring-backpack",
     "name": "Diy coloring backpack",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/diy-coloring-backpack.png",
@@ -6752,7 +6727,7 @@
   {
     "id": "mw-pencil-pouch",
     "name": "PENCIL POUCH",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/pencil-pouch.jpg",
@@ -6777,8 +6752,8 @@
   {
     "id": "mw-gift-wrapping-sheets",
     "name": "Gift wrapping sheets!",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Birthday Return Gifts",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/gift-wrapping-sheets.png",
     "additionalImagePaths": [],
@@ -6788,7 +6763,6 @@
     ],
     "searchTags": [
       "Gift wrapping sheets!",
-      "Kids Birthday Return Gifts",
       "return gifts"
     ],
     "giftingType": "personal",
@@ -6802,7 +6776,7 @@
   {
     "id": "mw-lcd-drawing-set",
     "name": "LCD drawing set",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/lcd-drawing-set.jpg",
@@ -6828,7 +6802,7 @@
   {
     "id": "mw-pocket-raincoat",
     "name": "pocket raincoat",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/pocket-raincoat.jpg",
@@ -6853,7 +6827,7 @@
   {
     "id": "mw-viral-kids-hand-towels-2",
     "name": "VIRAL KIDS HAND TOWELS",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/viral-kids-hand-towels-2.jpg",
@@ -6878,7 +6852,7 @@
   {
     "id": "mw-book-mark",
     "name": "Book mark",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/book-mark.jpg",
@@ -6903,7 +6877,7 @@
   {
     "id": "mw-magic-cube",
     "name": "Magic cube",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/magic-cube.jpg",
@@ -6928,7 +6902,7 @@
   {
     "id": "mw-matal-pencil-box",
     "name": "Matal pencil box",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/matal-pencil-box.jpg",
@@ -6953,8 +6927,8 @@
   {
     "id": "mw-chocolate-wafer-bar",
     "name": "Chocolate wafer bar",
-    "category": "Baby & Kids",
-    "subcategory": "Toys",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/chocolate-wafer-bar.jpg",
     "additionalImagePaths": [],
@@ -6964,7 +6938,6 @@
     ],
     "searchTags": [
       "Chocolate wafer bar",
-      "Toys",
       "toys games"
     ],
     "giftingType": "personal",
@@ -6978,8 +6951,8 @@
   {
     "id": "mw-nail-cutter",
     "name": "Nail cutter",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Accessories",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/nail-cutter-extra.jpg",
     "additionalImagePaths": [],
@@ -6989,7 +6962,7 @@
     ],
     "searchTags": [
       "Nail cutter",
-      "Kids Accessories",
+      "Stationery and Art Sets",
       "Miniwrap"
     ],
     "giftingType": "personal",
@@ -7003,7 +6976,7 @@
   {
     "id": "mw-jelly-sling-bag",
     "name": "Jelly sling bag",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/jelly-sling-bag-extra.jpg",
@@ -7028,7 +7001,7 @@
   {
     "id": "mw-wood-craft-paint",
     "name": "WOOD CRAFT PAINT",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/wood-craft-paint-extra.jpg",
@@ -7053,7 +7026,7 @@
   {
     "id": "mw-colouring-book-with-scratchbook-set",
     "name": "Colouring book with scratchbook set",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/colouring-book-with-scratchbook-set-extra.jpg",
@@ -7078,7 +7051,7 @@
   {
     "id": "mw-canvas-paintings",
     "name": "Canvas paintings",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/canvas-paintings-extra.jpg",
@@ -7103,7 +7076,7 @@
   {
     "id": "mw-jelly-cross-bag",
     "name": "Jelly cross bag",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/jelly-cross-bag-extra.jpg",
@@ -7128,7 +7101,7 @@
   {
     "id": "mw-stickers",
     "name": "Stickers",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stickers-extra.jpg",
@@ -7153,7 +7126,7 @@
   {
     "id": "mw-tent-with-led-light",
     "name": "Tent with led light",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/tent-with-led-light-extra.jpg",
@@ -7178,7 +7151,7 @@
   {
     "id": "mw-wood-craft-2",
     "name": "WOOD CRAFT",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/wood-craft-2-extra.jpg",
@@ -7203,7 +7176,7 @@
   {
     "id": "mw-car-backpack",
     "name": "Car backpack",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/car-backpack-extra.jpg",
@@ -7228,8 +7201,8 @@
   {
     "id": "mw-fancy-paid-with-book",
     "name": "Fancy paid with book",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Accessories",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-paid-with-book-extra.jpg",
     "additionalImagePaths": [],
@@ -7239,7 +7212,7 @@
     ],
     "searchTags": [
       "Fancy paid with book",
-      "Kids Accessories",
+      "Stationery and Art Sets",
       "Miniwrap"
     ],
     "giftingType": "personal",
@@ -7253,7 +7226,7 @@
   {
     "id": "mw-fancy-spinner-with-band",
     "name": "Fancy spinner with Band",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-spinner-with-band-extra.jpg",
@@ -7278,7 +7251,7 @@
   {
     "id": "mw-push-bricks-puzzle",
     "name": "PUSH BRICKS PUZZLE",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/push-bricks-puzzle-extra.jpg",
@@ -7303,7 +7276,7 @@
   {
     "id": "mw-stationery-set-1",
     "name": "Stationery set",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationery-set-1-extra.jpg",
@@ -7328,7 +7301,7 @@
   {
     "id": "mw-rope-game-1",
     "name": "ROPE GAME",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/rope-game-1-extra.jpg",
@@ -7353,7 +7326,7 @@
   {
     "id": "mw-fancy-mini-fan-1",
     "name": "Fancy mini fan",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-mini-fan-1-extra.jpg",
@@ -7378,7 +7351,7 @@
   {
     "id": "mw-wooden-pen-stand",
     "name": "Wooden pen stand",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/wooden-pen-stand-extra.jpg",
@@ -7403,8 +7376,8 @@
   {
     "id": "mw-fancy-hilighter",
     "name": "Fancy Hilighter",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Accessories",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-hilighter-extra.jpg",
     "additionalImagePaths": [],
@@ -7414,7 +7387,7 @@
     ],
     "searchTags": [
       "Fancy Hilighter",
-      "Kids Accessories",
+      "Stationery and Art Sets",
       "Miniwrap"
     ],
     "giftingType": "personal",
@@ -7428,7 +7401,7 @@
   {
     "id": "mw-book-with-pen",
     "name": "Book with pen",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/book-with-pen-extra.jpg",
@@ -7453,8 +7426,8 @@
   {
     "id": "mw-mickey-mini-tableware-for-kids-eco-friendly-made-up-of-wheat-waste",
     "name": "MICKEY MINI TABLEWARE FOR KIDS Eco friendly made up of wheat waste",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Drinkware",
+    "category": "Kids",
+    "subcategory": "",
     "description": "",
     "imagePath": "suppliers/miniwrap/mickey-mini-tableware-for-kids-eco-friendly-made-up-of-wheat-waste-extra.jpg",
     "additionalImagePaths": [],
@@ -7464,7 +7437,6 @@
     ],
     "searchTags": [
       "MICKEY MINI TABLEWARE FOR KIDS Eco friendly made up of wheat waste",
-      "Kids Drinkware",
       "Miniwrap"
     ],
     "giftingType": "personal",
@@ -7478,7 +7450,7 @@
   {
     "id": "mw-jelly-backpack-51",
     "name": "Jelly backpack",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/jelly-backpack-extra.jpg",
@@ -7503,7 +7475,7 @@
   {
     "id": "mw-stationery-gift-set-2",
     "name": "STATIONERY GIFT SET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/stationery-gift-set-2-extra.jpg",
@@ -7528,7 +7500,7 @@
   {
     "id": "mw-water-dispenser",
     "name": "Water dispenser",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/water-dispenser-extra.jpg",
@@ -7553,7 +7525,7 @@
   {
     "id": "mw-projector-flashlight",
     "name": "Projector flashlight",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Toys",
     "description": "",
     "imagePath": "suppliers/miniwrap/projector-flashlight-extra.jpg",
@@ -7578,8 +7550,8 @@
   {
     "id": "mw-weekly-to-dos",
     "name": "Weekly to dos",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Accessories",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/weekly-to-dos-extra.jpg",
     "additionalImagePaths": [],
@@ -7589,7 +7561,7 @@
     ],
     "searchTags": [
       "Weekly to dos",
-      "Kids Accessories",
+      "Stationery and Art Sets",
       "Miniwrap"
     ],
     "giftingType": "personal",
@@ -7603,7 +7575,7 @@
   {
     "id": "mw-harry-potter-backpack",
     "name": "Harry Potter backpack",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/harry-potter-backpack-extra.jpg",
@@ -7628,8 +7600,8 @@
   {
     "id": "mw-lcd-diya-lamp",
     "name": "LCD Diya lamp",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Accessories",
+    "category": "Kids",
+    "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/lcd-diya-lamp-extra.jpg",
     "additionalImagePaths": [],
@@ -7639,7 +7611,7 @@
     ],
     "searchTags": [
       "LCD Diya lamp",
-      "Kids Accessories",
+      "Art & Craft Kits",
       "Miniwrap"
     ],
     "giftingType": "personal",
@@ -7653,7 +7625,7 @@
   {
     "id": "mw-rainbow-slim-bag",
     "name": "Rainbow slim bag",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/rainbow-slim-bag-extra.jpg",
@@ -7678,7 +7650,7 @@
   {
     "id": "mw-magnetic-drawing-board",
     "name": "Magnetic drawing board",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/magnetic-drawing-board-extra.jpg",
@@ -7703,7 +7675,7 @@
   {
     "id": "mw-wooden-penstand-with-photo-frame",
     "name": "Wooden Penstand with Photo Frame",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/wooden-penstand-with-photo-frame-extra.jpg",
@@ -7728,7 +7700,7 @@
   {
     "id": "mw-dual-color-bottle-with-carry-string",
     "name": "Dual color bottle with carry string",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/dual-color-bottle-with-carry-string-extra.png",
@@ -7753,8 +7725,8 @@
   {
     "id": "mw-mini-cutter-panda",
     "name": "Mini cutter panda",
-    "category": "Baby & Kids",
-    "subcategory": "Kids Accessories",
+    "category": "Kids",
+    "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/mini-cutter-panda-extra.png",
     "additionalImagePaths": [],
@@ -7764,7 +7736,7 @@
     ],
     "searchTags": [
       "Mini cutter panda",
-      "Kids Accessories",
+      "Stationery and Art Sets",
       "Miniwrap"
     ],
     "giftingType": "personal",
@@ -7778,7 +7750,7 @@
   {
     "id": "mw-wood-craft",
     "name": "WOOD CRAFT",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/wood-craft-extra.jpg",
@@ -7803,7 +7775,7 @@
   {
     "id": "mw-pen-stand",
     "name": "Pen stand",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/pen-stand-extra.jpg",
@@ -7828,7 +7800,7 @@
   {
     "id": "mw-fancy-bracelet",
     "name": "FANCY BRACELET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/fancy-bracelet-extra.jpg",
@@ -7853,7 +7825,7 @@
   {
     "id": "mw-wood-craft-1",
     "name": "WOOD CRAFT",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/wood-craft-1-extra.jpg",
@@ -7878,7 +7850,7 @@
   {
     "id": "mw-wooden-photo-frame",
     "name": "WOODEN PHOTO FRAME",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Art & Craft Kits",
     "description": "",
     "imagePath": "suppliers/miniwrap/wooden-photo-frame-extra.jpg",
@@ -7903,7 +7875,7 @@
   {
     "id": "mw-astronaut-pencil-set",
     "name": "ASTRONAUT PENCIL SET",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Stationery and Art Sets",
     "description": "",
     "imagePath": "suppliers/miniwrap/astronaut-pencil-set-extra.jpg",
@@ -7928,7 +7900,7 @@
   {
     "id": "mw-mini-bag",
     "name": "MINI BAG",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/mini-bag-extra.jpg",
@@ -7953,7 +7925,7 @@
   {
     "id": "mw-jelly-pocket-bag",
     "name": "Jelly Pocket bag",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Accessories",
     "description": "",
     "imagePath": "suppliers/miniwrap/jelly-pocket-bag-extra.jpg",
@@ -7978,7 +7950,7 @@
   {
     "id": "mw-small-water-dispenser",
     "name": "Small water dispenser",
-    "category": "Baby & Kids",
+    "category": "Kids",
     "subcategory": "Kids Drinkware",
     "description": "",
     "imagePath": "suppliers/miniwrap/small-water-dispenser-extra.jpg",

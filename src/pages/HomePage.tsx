@@ -7,7 +7,7 @@ import { whatsappLink } from '../utils/whatsapp'
 const collectionDetails: Record<string, { supplier: string; path: string; summary: string }> = {
   'Corporate Gifts': { supplier: 'Gifts & Beyond', path: '/corporate', summary: 'Thoughtful gifts for teams, clients and business occasions.' },
   'Bags & Accessories': { supplier: 'Aakash Wholesaler', path: '/bags-accessories', summary: 'Bags, pouches and useful accessories for gifting.' },
-  'Baby & Kids': { supplier: 'Miniwrap', path: '/baby-kids', summary: 'Playful finds, art sets, toys and children’s essentials.' },
+  Kids: { supplier: 'Miniwrap', path: '/baby-kids', summary: 'Playful finds, art sets, toys and children’s essentials.' },
   'Return Gifts': { supplier: 'Chaukhat Gifts · Ratna Handicrafts', path: '/return-gifts', summary: 'Traditional favours and keepsakes for celebrations.' },
 }
 
@@ -20,7 +20,7 @@ const detailProduct = products.find((product) => product.category === 'Return Gi
 
 export function HomePage() {
   return <>
-    <Seo title="Supplier-Backed Indian Gifting Catalogues" description="Explore four supplier-backed RARA Moments catalogues for corporate gifts, bags and accessories, baby and kids gifts, and return gifts. Request a quotation on WhatsApp." />
+    <Seo title="Supplier-Backed Indian Gifting Catalogues" description="Explore four supplier-backed RARA Moments catalogues for corporate gifts, bags and accessories, kids gifts, and return gifts. Request a quotation on WhatsApp." />
     <main>
       <section className="hero wrap">
         <div className="hero-copy">

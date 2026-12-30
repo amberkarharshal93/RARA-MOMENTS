@@ -8,7 +8,7 @@ import { productEnquiryMessage, whatsappHref, whatsappLink } from '../utils/what
 const collectionRoutes: Record<string, string> = {
   'Corporate Gifts': '/corporate',
   'Bags & Accessories': '/bags-accessories',
-  'Baby & Kids': '/baby-kids',
+  Kids: '/baby-kids',
   'Return Gifts': '/return-gifts',
 }
 
@@ -66,7 +66,7 @@ export function Header() {
           <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
           <NavLink to="/corporate" onClick={closeMenu}>Corporate Gifts</NavLink>
           <NavLink to="/bags-accessories" onClick={closeMenu}>Bags & Accessories</NavLink>
-          <NavLink to="/baby-kids" onClick={closeMenu}>Baby & Kids</NavLink>
+          <NavLink to="/baby-kids" onClick={closeMenu}>Kids</NavLink>
           <NavLink to="/return-gifts" onClick={closeMenu}>Return Gifts</NavLink>
         </nav>
         <div className="header-actions">

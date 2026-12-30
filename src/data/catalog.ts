@@ -40,7 +40,7 @@ export type Product = {
 export const collectionDefinitions = [
   { id: 'corporate-gifts', label: 'Corporate Gifts', subcategories: ['Diary', 'Pen', 'Flask & Mug', 'Key & Card Holder', 'New Joining Kit', 'Executive Hampers'] },
   { id: 'bags-accessories', label: 'Bags & Accessories', subcategories: ['Potli', 'Pouches', 'Jute Bags', 'Jewellery Organiser'] },
-  { id: 'baby-kids', label: 'Baby & Kids', subcategories: ['Art & Craft Kits', 'Stationery and Art Sets', 'Lunch Boxes', 'Toys', 'Kids Accessories', 'Kids Drinkware', 'Kids Birthday Return Gifts'] },
+  { id: 'baby-kids', label: 'Kids', subcategories: ['Art & Craft Kits', 'Stationery and Art Sets', 'Lunch Boxes', 'Toys', 'Kids Accessories', 'Kids Drinkware', 'Kids Birthday Return Gifts'] },
   { id: 'return-gifts', label: 'Return Gifts', subcategories: ['Baby Shower Return Gifts', 'Kids Birthday Return Gifts', 'Pooja & Religious Gifts', 'Haldi & Mehndi Gifts', 'Wedding Return Gifts', 'Potlis and Pouches', 'Festive Return Gifts', 'Traditional Indian Gifts', 'Decorative Gift Items'] },
 ] as const
 
