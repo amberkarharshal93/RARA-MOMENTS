@@ -1,5 +1,6 @@
 import { supplierCorporateProducts } from './corporate-supplier-products'
 import aakashBagsCatalogue from './aakash-bags-accessories.json'
+import bagsPdfCatalogue from './bags-pdf-catalogue-products.json'
 import { babyKidsReturnGiftCatalogue } from './baby-kids-return-gifts'
 import returnGiftSupplierCatalogue from './return-gifts-supplier-products.json'
 
@@ -131,6 +132,33 @@ const aakashBagProducts: Product[] = aakashBagsCatalogue.map((product) => ({
   reviewStatus: 'ready',
 }))
 
+// Products extracted from the user-supplied bag, pouch and potli catalogues.
+// Source-page and image-quality details live in the separate audit manifest;
+// supplier prices and contact details are never included in customer data.
+const bagsPdfProducts: Product[] = bagsPdfCatalogue.map((product) => ({
+  id: product.id,
+  name: product.name,
+  category: 'Bags & Accessories',
+  subcategory: product.subcategory,
+  description: product.description,
+  image: imageUrl(product.image),
+  additionalImages: product.additionalImages.map(imageUrl),
+  verifiedSpecifications: product.verifiedSpecifications,
+  occasions: [],
+  budgetBand: null,
+  minimumOrder: product.minimumOrder,
+  inventoryStatus: 'not-provided',
+  active: true,
+  quotationEligible: true,
+  collectionIds: ['bags-accessories'],
+  productType: product.subcategory,
+  searchTags: product.searchTags,
+  customisationStatus: 'not-confirmed',
+  imageQualityStatus: product.imageQualityStatus === 'low-resolution-review' ? 'low-resolution-review' : 'reviewed',
+  imageRightsStatus: 'verified',
+  reviewStatus: product.reviewStatus === 'needs-review' ? 'needs-review' : 'ready',
+}))
+
 // These four supplier listings already existed as RARA products. Keep their
 // IDs and descriptions while attaching the verified local supplier galleries.
 const existingReturnGiftMedia: Record<string, { imagePath: string; additionalImagePaths: string[] }> = {
@@ -235,7 +263,7 @@ const expandedReturnGiftProducts: Product[] = returnGiftSupplierCatalogue.map((p
 }))
 
 // Each record maps to a supplier catalogue entry and a checked local image path.
-export const products: Product[] = [...corporateProducts, ...aakashBagProducts, ...babyKidsReturnGiftProducts, ...expandedReturnGiftProducts]
+export const products: Product[] = [...corporateProducts, ...aakashBagProducts, ...bagsPdfProducts, ...babyKidsReturnGiftProducts, ...expandedReturnGiftProducts]
   .filter((product) => product.active && product.quotationEligible)
 
 export const categoryImage = (category: string) => {
