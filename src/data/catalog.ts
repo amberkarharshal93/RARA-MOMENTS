@@ -3,6 +3,7 @@ import aakashBagsCatalogue from './aakash-bags-accessories.json'
 import bagsPdfCatalogue from './bags-pdf-catalogue-products.json'
 import { babyKidsReturnGiftCatalogue } from './baby-kids-return-gifts'
 import returnGiftSupplierCatalogue from './return-gifts-supplier-products.json'
+import hamperBasketsSupplierCatalogue from './hamper-baskets-supplier-products.json'
 
 export type BudgetBand = 'under100' | '100-250' | '250-500' | '500-1000' | '1000-2500' | '2500plus'
 
@@ -44,6 +45,7 @@ export const collectionDefinitions = [
   { id: 'bags-accessories', label: 'Bags & Accessories', subcategories: ['Potli', 'Pouches', 'Jute Bags', 'Jewellery Organiser'] },
   { id: 'baby-kids', label: 'Kids', subcategories: ['Art & Craft Kits', 'Stationery and Art Sets', 'Lunch Boxes', 'Toys', 'Kids Accessories', 'Kids Drinkware', 'Kids Birthday Return Gifts'] },
   { id: 'return-gifts', label: 'Return Gifts', subcategories: ['Baby Shower Return Gifts', 'Kids Birthday Return Gifts', 'Pooja & Religious Gifts', 'Haldi & Mehndi Gifts', 'Wedding Return Gifts', 'Potlis and Pouches', 'Festive Return Gifts', 'Traditional Indian Gifts', 'Decorative Gift Items'] },
+  { id: 'hamper-baskets', label: 'Hamper Baskets', subcategories: ['Baskets', 'Korai (Eco-Friendly)'] },
 ] as const
 
 export const categories = collectionDefinitions.map((collection) => collection.label)
@@ -262,8 +264,35 @@ const expandedReturnGiftProducts: Product[] = returnGiftSupplierCatalogue.map((p
   reviewStatus: 'ready',
 }))
 
+const hamperBasketProducts: Product[] = hamperBasketsSupplierCatalogue.map((product) => ({
+  id: product.id,
+  supplierProductId: product.supplierProductId,
+  supplierUrl: product.supplierUrl,
+  name: product.name,
+  category: 'Hamper Baskets',
+  subcategory: product.subcategory,
+  description: product.description,
+  image: imageUrl(product.image),
+  additionalImages: product.additionalImages.map(imageUrl),
+  occasions: product.occasions ?? [],
+  budgetBand: null,
+  minimumOrder: null,
+  inventoryStatus: 'not-provided',
+  active: true,
+  quotationEligible: true,
+  collectionIds: ['hamper-baskets'],
+  productType: product.subcategory,
+  searchTags: product.searchTags,
+  verifiedSpecifications: product.verifiedSpecifications,
+  customisationStatus: 'not-confirmed',
+  sourceReference: product.sourceReference,
+  imageQualityStatus: product.imageQualityStatus === 'low-resolution-review' ? 'low-resolution-review' : product.imageQualityStatus === 'unusable' ? 'unusable' : 'reviewed',
+  imageRightsStatus: 'verified',
+  reviewStatus: product.reviewStatus === 'needs-review' ? 'needs-review' : product.reviewStatus === 'draft' ? 'draft' : 'ready',
+}))
+
 // Each record maps to a supplier catalogue entry and a checked local image path.
-export const products: Product[] = [...corporateProducts, ...aakashBagProducts, ...bagsPdfProducts, ...babyKidsReturnGiftProducts, ...expandedReturnGiftProducts]
+export const products: Product[] = [...corporateProducts, ...aakashBagProducts, ...bagsPdfProducts, ...babyKidsReturnGiftProducts, ...expandedReturnGiftProducts, ...hamperBasketProducts]
   .filter((product) => product.active && product.quotationEligible)
 
 export const categoryImage = (category: string) => {

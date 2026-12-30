@@ -6,7 +6,7 @@ import { HomePage } from './pages/HomePage'
 import { OccasionPage, ProductPage, QuotePage, ShopPage } from './pages/CataloguePages'
 import { StoryPage } from './pages/StoryPages'
 import { BagsAccessoriesPage } from './pages/BagsAccessoriesPage'
-import { BabyKidsPage, ReturnGiftsPage } from './pages/SupplierCollectionPages'
+import { BabyKidsPage, HamperBasketsPage, ReturnGiftsPage } from './pages/SupplierCollectionPages'
 
 function ScrollToTop() {
   const location = useLocation()
@@ -29,6 +29,7 @@ export function App() {
       <Route path="/bags-accessories" element={<BagsAccessoriesPage />} />
       <Route path="/baby-kids" element={<BabyKidsPage />} />
       <Route path="/return-gifts" element={<ReturnGiftsPage />} />
+      <Route path="/hamper-baskets" element={<HamperBasketsPage />} />
       <Route path="/occasions" element={<OccasionPage />} />
       <Route path="/products/:id" element={<ProductPage />} />
       <Route path="/quote" element={<QuotePage />} />

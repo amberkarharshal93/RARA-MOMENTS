@@ -92,6 +92,29 @@ const returnGiftsPage: CollectionPageConfig = {
   enquiryText: 'Choose the pieces you like and add them to one enquiry list. Tell us your occasion and quantity when you request a quote.',
 }
 
+const hamperBasketsPage: CollectionPageConfig = {
+  id: 'hamper-baskets',
+  label: 'Hamper Baskets',
+  seoTitle: 'Hamper Baskets and Korai Gift Containers',
+  seoDescription: 'Browse supplier-listed hamper baskets, decorative gift containers and Korai eco-friendly baskets from RARA Moments. Request a quotation on WhatsApp.',
+  kicker: 'THOUGHTFUL CONTAINERS, BEAUTIFULLY GIFTED',
+  heading: 'A lovely home',
+  headingAccent: 'for every gift.',
+  introduction: 'Explore decorative hamper baskets and boxes, along with handwoven Korai containers for celebrations, gifting and keepsakes.',
+  heroProductId: 'hb-pdf-baskets-p002',
+  featuredProductIds: ['hb-pdf-baskets-p002', 'hb-pdf-trunk-baskets-trays-p030', 'hb-korai-korai-mat-basket', 'hb-korai-square-brocade-korai-box'],
+  filters: [
+    { id: 'baskets', label: 'Baskets', subcategories: ['Baskets'], preferredProductId: 'hb-pdf-baskets-p002' },
+    { id: 'korai', label: 'Korai (Eco-Friendly)', subcategories: ['Korai (Eco-Friendly)'], preferredProductId: 'hb-korai-korai-mat-basket' },
+  ],
+  searchPlaceholder: 'Search baskets, gift boxes, Korai or product IDs',
+  catalogueKicker: 'HAMPER BASKETS CATALOGUE',
+  catalogueHeading: 'Find the right way to present it.',
+  catalogueDescription: 'Browse supplier-listed baskets and eco-friendly Korai containers. Product details and quotation are confirmed with you.',
+  enquiryHeading: 'Putting together a thoughtful hamper?',
+  enquiryText: 'Choose the baskets or containers you like and add them to one enquiry list. Share your occasion and quantity when you request a quote.',
+}
+
 function matchesFilter(product: Product, filter: CollectionFilter) {
   return Boolean(
     filter.productIds?.includes(product.id)
@@ -195,4 +218,8 @@ export function BabyKidsPage() {
 
 export function ReturnGiftsPage() {
   return <SupplierCollectionPage config={returnGiftsPage} />
+}
+
+export function HamperBasketsPage() {
+  return <SupplierCollectionPage config={hamperBasketsPage} />
 }

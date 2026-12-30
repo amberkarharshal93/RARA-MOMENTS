@@ -10,6 +10,7 @@ const collectionRoutes: Record<string, string> = {
   'Bags & Accessories': '/bags-accessories',
   Kids: '/baby-kids',
   'Return Gifts': '/return-gifts',
+  'Hamper Baskets': '/hamper-baskets',
 }
 
 export function Seo({ title, description }: { title: string; description: string }) {
@@ -68,6 +69,7 @@ export function Header() {
           <NavLink to="/bags-accessories" onClick={closeMenu}>Bags & Accessories</NavLink>
           <NavLink to="/baby-kids" onClick={closeMenu}>Kids</NavLink>
           <NavLink to="/return-gifts" onClick={closeMenu}>Return Gifts</NavLink>
+          <NavLink to="/hamper-baskets" onClick={closeMenu}>Hamper Baskets</NavLink>
         </nav>
         <div className="header-actions">
           <button className="icon-button" aria-label={searchOpen ? 'Close product search' : 'Search products'} aria-expanded={searchOpen} onClick={() => setSearchOpen(!searchOpen)}>{searchOpen ? <X /> : <Search />}</button>
