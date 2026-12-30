@@ -1,6 +1,7 @@
 import { supplierCorporateProducts } from './corporate-supplier-products'
 import aakashBagsCatalogue from './aakash-bags-accessories.json'
 import { babyKidsReturnGiftCatalogue } from './baby-kids-return-gifts'
+import returnGiftSupplierCatalogue from './return-gifts-supplier-products.json'
 
 export type BudgetBand = 'under100' | '100-250' | '250-500' | '500-1000' | '1000-2500' | '2500plus'
 
@@ -130,37 +131,111 @@ const aakashBagProducts: Product[] = aakashBagsCatalogue.map((product) => ({
   reviewStatus: 'ready',
 }))
 
-const babyKidsReturnGiftProducts: Product[] = babyKidsReturnGiftCatalogue.map((product) => ({
+// These four supplier listings already existed as RARA products. Keep their
+// IDs and descriptions while attaching the verified local supplier galleries.
+const existingReturnGiftMedia: Record<string, { imagePath: string; additionalImagePaths: string[] }> = {
+  'h2h-brass-peacock-dry-fruit-box': {
+    imagePath: 'suppliers/house2home/brass-masala-box-with-peacock-color-inlay-8-inch-dry-46cfe9aaf1a8.webp',
+    additionalImagePaths: [
+      'suppliers/house2home/brass-masala-box-with-peacock-color-inlay-8-inch-dry-429337f045c1.webp',
+      'suppliers/house2home/brass-masala-box-with-peacock-color-inlay-8-inch-dry-803ca25abe3f.webp',
+    ],
+  },
+  'h2h-luxe-dry-fruit-gift-box': {
+    imagePath: 'suppliers/house2home/luxe-dry-fruit-hamper-bhaji-sweet-box-with-decorativ-c9fccc676a6d.webp',
+    additionalImagePaths: [
+      'suppliers/house2home/luxe-dry-fruit-hamper-bhaji-sweet-box-with-decorativ-955b6f7b863f.webp',
+      'suppliers/house2home/luxe-dry-fruit-hamper-bhaji-sweet-box-with-decorativ-b26acc689bad.webp',
+      'suppliers/house2home/luxe-dry-fruit-hamper-bhaji-sweet-box-with-decorativ-53bbc97236c1.webp',
+      'suppliers/house2home/luxe-dry-fruit-hamper-bhaji-sweet-box-with-decorativ-95fb322ebe6e.webp',
+      'suppliers/house2home/luxe-dry-fruit-hamper-bhaji-sweet-box-with-decorativ-3ac0781bef94.webp',
+      'suppliers/house2home/luxe-dry-fruit-hamper-bhaji-sweet-box-with-decorativ-42068661cb66.webp',
+      'suppliers/house2home/luxe-dry-fruit-hamper-bhaji-sweet-box-with-decorativ-03ace09a1f93.webp',
+    ],
+  },
+  'h2h-kohra-hamper-jar': {
+    imagePath: 'suppliers/house2home/kohra-metal-jar-with-decorative-metal-knob-air-tight-024cd53a4d00.webp',
+    additionalImagePaths: [
+      'suppliers/house2home/kohra-metal-jar-with-decorative-metal-knob-air-tight-6a038626b26c.webp',
+      'suppliers/house2home/kohra-metal-jar-with-decorative-metal-knob-air-tight-6f43259ee361.webp',
+      'suppliers/house2home/kohra-metal-jar-with-decorative-metal-knob-air-tight-24fd81fca26c.webp',
+      'suppliers/house2home/kohra-metal-jar-with-decorative-metal-knob-air-tight-9ded9204873e.webp',
+      'suppliers/house2home/kohra-metal-jar-with-decorative-metal-knob-air-tight-5b1bf543d6e8.webp',
+      'suppliers/house2home/kohra-metal-jar-with-decorative-metal-knob-air-tight-945162806a92.webp',
+      'suppliers/house2home/kohra-metal-jar-with-decorative-metal-knob-air-tight-046346909f8b.webp',
+      'suppliers/house2home/kohra-metal-jar-with-decorative-metal-knob-air-tight-13f5f6b9bdf2.webp',
+    ],
+  },
+  'decorart-metal-rasgulla-handi': {
+    imagePath: 'suppliers/decorart/metal-rasgulla-handi-for-gift-decor-art-0a6cfddca520.webp',
+    additionalImagePaths: [
+      'suppliers/decorart/metal-rasgulla-handi-for-gift-decor-art-666abe8bc4d0.webp',
+      'suppliers/decorart/metal-rasgulla-handi-for-gift-decor-art-b9a0bfb52045.webp',
+    ],
+  },
+}
+
+const babyKidsReturnGiftProducts: Product[] = babyKidsReturnGiftCatalogue.map((product) => {
+  const media = existingReturnGiftMedia[product.id]
+  return {
+    id: product.id,
+    name: product.name,
+    category: product.category,
+    subcategory: product.subcategory,
+    description: product.description,
+    image: media ? imageUrl(media.imagePath) : product.imagePath ? imageUrl(product.imagePath) : '',
+    additionalImages: (media?.additionalImagePaths ?? product.additionalImagePaths).map(imageUrl),
+    supplierImageSources: product.supplierImageSources,
+    supplierProductId: product.supplierProductId,
+    // Supplier URLs are retained in the internal research file; public detail
+    // pages stay quotation based and do not expose supplier procurement prices.
+    supplierUrl: product.category === 'Return Gifts' ? undefined : product.supplierUrl,
+    sourceReference: product.sourceReference,
+    verifiedSpecifications: product.verifiedSpecifications,
+    occasions: product.occasions,
+    budgetBand: null,
+    minimumOrder: null,
+    inventoryStatus: 'not-provided',
+    active: true,
+    quotationEligible: true,
+    collectionIds: product.collectionIds,
+    productType: product.subcategory,
+    giftingType: product.giftingType,
+    searchTags: product.searchTags,
+    customisationStatus: 'not-confirmed',
+    imageQualityStatus: media ? 'reviewed' : product.imagePath ? product.imageQualityStatus ?? 'reviewed' : 'unusable',
+    imageRightsStatus: media ? 'verified' : product.imageRightsStatus ?? 'verified',
+    reviewStatus: media ? 'ready' : product.reviewStatus ?? 'ready',
+  }
+})
+
+const expandedReturnGiftProducts: Product[] = returnGiftSupplierCatalogue.map((product) => ({
   id: product.id,
   name: product.name,
-  category: product.category,
+  category: 'Return Gifts',
   subcategory: product.subcategory,
   description: product.description,
-  image: product.imagePath ? imageUrl(product.imagePath) : '',
+  image: imageUrl(product.imagePath),
   additionalImages: product.additionalImagePaths.map(imageUrl),
-  supplierImageSources: product.supplierImageSources,
-  supplierProductId: product.supplierProductId,
-  supplierUrl: product.supplierUrl,
-  sourceReference: product.sourceReference,
-  verifiedSpecifications: product.verifiedSpecifications,
   occasions: product.occasions,
   budgetBand: null,
   minimumOrder: null,
   inventoryStatus: 'not-provided',
   active: true,
   quotationEligible: true,
-  collectionIds: product.collectionIds,
+  collectionIds: ['return-gifts'],
   productType: product.subcategory,
-  giftingType: product.giftingType,
+  giftingType: 'personal',
   searchTags: product.searchTags,
+  verifiedSpecifications: product.verifiedSpecifications,
   customisationStatus: 'not-confirmed',
-  imageQualityStatus: product.imagePath ? product.imageQualityStatus ?? 'reviewed' : 'unusable',
-  imageRightsStatus: product.imageRightsStatus ?? 'verified',
-  reviewStatus: product.reviewStatus ?? 'ready',
+  imageQualityStatus: 'reviewed',
+  imageRightsStatus: 'verified',
+  reviewStatus: 'ready',
 }))
 
 // Each record maps to a supplier catalogue entry and a checked local image path.
-export const products: Product[] = [...corporateProducts, ...aakashBagProducts, ...babyKidsReturnGiftProducts]
+export const products: Product[] = [...corporateProducts, ...aakashBagProducts, ...babyKidsReturnGiftProducts, ...expandedReturnGiftProducts]
   .filter((product) => product.active && product.quotationEligible)
 
 export const categoryImage = (category: string) => {

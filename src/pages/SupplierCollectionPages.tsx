@@ -10,6 +10,7 @@ type CollectionFilter = {
   productIds?: string[]
   subcategories?: string[]
   occasions?: string[]
+  searchTags?: string[]
   preferredProductId?: string
 }
 
@@ -78,7 +79,7 @@ const returnGiftsPage: CollectionPageConfig = {
     { id: 'baby-shower', label: 'Baby shower favours', occasions: ['Baby Shower'], preferredProductId: 'cg-baby-shower-favour-hamper' },
     { id: 'birthday', label: 'Birthday return gifts', productIds: ['cg-kids-birthday-keychains'], preferredProductId: 'cg-kids-birthday-keychains' },
     { id: 'pooja', label: 'Pooja & religious gifts', subcategories: ['Pooja & Religious Gifts', 'Pooja Gifts'], preferredProductId: 'rh-meenakari-pooja-thali' },
-    { id: 'hampers', label: 'Gift hampers & sets', productIds: ['cg-bangle-bindi-mehndi-hamper', 'cg-baby-shower-favour-hamper'], preferredProductId: 'cg-baby-shower-favour-hamper' },
+    { id: 'hampers', label: 'Gift hampers & sets', productIds: ['cg-bangle-bindi-mehndi-hamper', 'cg-baby-shower-favour-hamper'], searchTags: ['gift hamper', 'gift box', 'gift basket', 'gift set'], preferredProductId: 'cg-baby-shower-favour-hamper' },
     { id: 'festive', label: 'Festive return gifts', occasions: ['Festival'], preferredProductId: 'rh-decorated-diya' },
     { id: 'pouches', label: 'Potlis & pouches', subcategories: ['Potlis and Pouches'], preferredProductId: 'cg-festive-coin-pouch-set' },
     { id: 'traditional', label: 'Traditional keepsakes', subcategories: ['Traditional Indian Gifts', 'Traditional Gift Sets', 'Decorative Gift Items'], preferredProductId: 'cg-minakari-chowki' },
@@ -95,6 +96,7 @@ function matchesFilter(product: Product, filter: CollectionFilter) {
   return Boolean(
     filter.productIds?.includes(product.id)
     || filter.subcategories?.includes(product.subcategory)
+    || filter.searchTags?.some((tag) => product.searchTags?.includes(tag))
     || filter.occasions?.some((occasion) => product.occasions.includes(occasion)),
   )
 }
