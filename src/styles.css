@@ -755,16 +755,66 @@ select:focus, input:focus, textarea:focus { border-color: var(--rose-deep); box-
 .faq-list summary { min-height: 54px; display: flex; align-items: center; font-family: var(--serif); font-size: 20px; font-weight: 600; cursor: pointer; }
 .faq-list details p { max-width: 720px; color: var(--muted); font-size: 11px; line-height: 1.8; }
 
+/* Verified Google reviews and consent-led WhatsApp follow-up request */
+.customer-love-section { padding-top: 70px; padding-bottom: 72px; }
+.customer-love-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 24px; }
+.customer-love-heading h2 { margin: 8px 0 5px; font-size: clamp(36px, 4.2vw, 48px); }
+.customer-love-heading p { margin: 0; color: var(--muted); font-size: 11px; }
+.google-rating { min-width: 185px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 10px; padding: 13px 16px; border: 1px solid var(--line); background: var(--paper); }
+.google-rating > b { grid-row: span 2; color: var(--charcoal); font-family: var(--serif); font-size: 35px; line-height: 1; }
+.google-rating > span, .review-stars { color: #ba9251; font-size: 13px; letter-spacing: .08em; }
+.google-rating small { color: var(--muted); font-size: 9px; }
+.google-rating a { grid-column: 1 / -1; min-height: 34px; display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; color: var(--rose-deep); font-size: 9px; font-weight: 700; }
+.customer-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.customer-review-card { min-height: 190px; display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line); background: var(--paper); }
+.customer-review-card blockquote { flex: 1; margin: 13px 0 19px; color: #554541; font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+.review-attribution { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 11px; font-size: 9px; }
+.review-attribution b { font-weight: 700; }
+.review-attribution span, .google-attribution { color: var(--muted); font-size: 9px; }
+.google-attribution { margin: 12px 0 0; text-align: right; }
+.google-attribution a { color: var(--rose-deep); text-decoration: underline; text-underline-offset: 2px; }
+.follow-up-opt-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr); align-items: center; gap: clamp(28px, 6vw, 72px); margin-bottom: 50px; padding: 32px clamp(22px, 5vw, 56px); background: #ece8dd; }
+.follow-up-copy h2 { margin: 9px 0; font-size: clamp(32px, 4vw, 45px); }
+.follow-up-copy p { max-width: 520px; margin: 0; color: #74685f; font-size: 11px; line-height: 1.8; }
+.follow-up-action { display: grid; justify-items: start; gap: 12px; }
+.follow-up-consent { display: flex; align-items: flex-start; gap: 10px; color: #655951; font-size: 10px; line-height: 1.55; cursor: pointer; }
+.follow-up-consent input { flex: 0 0 18px; width: 18px; height: 18px; margin: 0; accent-color: var(--rose-deep); }
+.follow-up-action .button { min-height: 46px; }
+.follow-up-action .button:disabled { opacity: .48; cursor: not-allowed; transform: none; }
+.follow-up-action small { color: #7a6c63; font-size: 9px; line-height: 1.5; }
+
+/* Product photographs use the unchanged source image in the full-size view. */
+.product-image-zoom-trigger { width: 100%; height: 100%; min-height: 456px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.product-image-zoom-trigger > img { width: 100%; height: 100%; min-height: 456px; max-height: 626px; object-fit: contain; }
+.product-image-lightbox { z-index: 100; position: fixed; inset: 0; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); background: rgba(42, 34, 32, .92); cursor: zoom-out; }
+.product-image-lightbox > img { width: auto; height: auto; max-width: min(94vw, 1400px); max-height: 88vh; object-fit: contain; image-rendering: auto; }
+.lightbox-close { z-index: 1; position: absolute; top: max(13px, env(safe-area-inset-top)); right: max(13px, env(safe-area-inset-right)); width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid #ffffff60; border-radius: 50%; color: white; background: #302724a8; }
+
+/* Keep contact actions together and clear of the fixed enquiry dock. */
+.floating-contact-stack { z-index: 39; position: fixed; left: max(8px, calc((100vw - 1220px) / 2 - 48px)); bottom: calc(87px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+.floating-contact-stack.is-covered { opacity: 0; visibility: hidden; pointer-events: none; }
+.instagram-float, .floating-contact-stack .whatsapp-float { position: static; width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 999px; color: white; box-shadow: 0 8px 22px #173d2e30; font-size: 10px; font-weight: 700; }
+.instagram-float span, .floating-contact-stack .whatsapp-float span { display: none; }
+.instagram-float { background: linear-gradient(130deg, #8052a0, #c24d82 58%, #db805f); }
+.floating-contact-stack .whatsapp-float { background: #258c62; }
+.instagram-float:hover, .floating-contact-stack .whatsapp-float:hover { transform: translateY(-2px); }
+.floating-contact-stack .whatsapp-float:hover { background: #1f7653; }
+
+/* The complete supplied logo artwork is used as one image in the header. */
+.header-inner { height: 94px; }
+.brand-lockup { width: 88px; height: 88px; flex: 0 0 88px; gap: 0; overflow: hidden; }
+.brand-lockup img { width: 100%; height: 100%; border-radius: 0; object-fit: contain; }
+
 @media (max-width: 900px) {
   .corporate-collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .corporate-enquiry-layout { grid-template-columns: 1fr; gap: 28px; }
   .corporate-enquiry-copy { position: static; }
+  .follow-up-opt-in { grid-template-columns: 1fr; gap: 22px; }
 }
 @media (max-width: 700px) {
   .brand-lockup { gap: 5px; }
-  .brand-lockup img { width: 40px; height: 40px; }
-  .header-brand-copy b { font-size: 17px; }
-  .header-brand-copy small { margin-top: 3px; font-size: 10px; }
+  .header-inner { height: 74px; }
+  .brand-lockup { width: 68px; height: 68px; flex-basis: 68px; }
   .header-actions { flex-basis: auto; gap: 1px; }
   .shop-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .shop-filters .collection-search { grid-column: 1 / -1; }
@@ -788,8 +838,19 @@ select:focus, input:focus, textarea:focus { border-color: var(--rose-deep); box-
   .corporate-enquiry-layout { padding-top: 48px; padding-bottom: 58px; }
   .corporate-enquiry-copy h2 { font-size: 36px; }
   .info-page { padding-top: 52px; padding-bottom: 70px; }
-  .whatsapp-float { right: 12px; bottom: 78px; min-height: 46px; padding: 0 13px; }
-  .whatsapp-float span { display: none; }
+  .floating-contact-stack { right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); gap: 8px; }
+  .floating-contact-stack { left: auto; flex-direction: row; align-items: center; }
+  .instagram-float, .floating-contact-stack .whatsapp-float { width: 42px; min-height: 42px; }
+  .customer-love-section { padding-top: 48px; padding-bottom: 50px; }
+  .customer-love-heading { align-items: flex-start; flex-direction: column; gap: 17px; }
+  .google-rating { width: 100%; }
+  .customer-review-grid { grid-template-columns: 1fr; gap: 10px; }
+  .customer-review-card { min-height: 150px; padding: 17px; }
+  .customer-review-card blockquote { font-size: 21px; }
+  .google-attribution { text-align: left; }
+  .follow-up-opt-in { margin-bottom: 34px; padding: 25px 19px; }
+  .follow-up-action .button { width: 100%; }
+  .product-image-zoom-trigger, .product-image-zoom-trigger > img { min-height: 0; height: 100%; max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }

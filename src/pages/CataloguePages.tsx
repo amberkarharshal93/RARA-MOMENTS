@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { ArrowRight, Check, Minus, Plus, Search, Sparkles, Trash2 } from 'lucide-react'
+import { ArrowRight, Check, Minus, Plus, Search, Sparkles, Trash2, X } from 'lucide-react'
 import { categories, collectionDefinitions, imageUrl, occasions, products } from '../data/catalog'
 import { useQuote } from '../context/QuoteContext'
 import { ProductCard, ProductVisual, SectionHeading, Seo } from '../components/SiteChrome'
@@ -71,13 +71,73 @@ export function ProductPage() {
   const product = products.find((item) => item.id === id)
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
+  const [zoomedImage, setZoomedImage] = useState('')
   const { add } = useQuote()
+  useEffect(() => {
+    if (!zoomedImage) return
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setZoomedImage('') }
+    document.addEventListener('keydown', closeOnEscape)
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', closeOnEscape); document.body.style.overflow = '' }
+  }, [zoomedImage])
   if (!product) return <main className="wrap not-found"><Seo title="Gift not found" description="Browse thoughtful gifts from RARA Moments." /><span className="eyebrow">A LITTLE DETOUR</span><h1>This gift is still being wrapped.</h1><Link to="/shop" className="button button-dark">Back to the collection <ArrowRight size={15} /></Link></main>
   const related = products.filter((item) => item.id !== product.id && (item.category === product.category || item.occasions.some((occasion) => product.occasions.includes(occasion)))).slice(0, 4)
   const enquiryHref = whatsappHref(productEnquiryMessage(product, quantity))
   return <main className="page-main product-detail-page"><Seo title={product.name} description={`${product.description} Ask RARA Moments for price and current availability.`} />
     <div className="wrap crumb product-crumb"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><span>{product.name}</span></div>
-    <section className="wrap product-detail"><div className="product-detail-image"><ProductVisual product={product} priority />{product.image && <span className="image-label">{product.imageQualityStatus === 'low-resolution-review' ? 'Catalogue preview' : 'Catalogue photograph'}</span>}{product.additionalImages && product.additionalImages.length > 0 && <div className="product-image-gallery" aria-label={`${product.name} additional product images`}>{product.additionalImages.map((image, index) => <img key={image} src={image} alt={`${product.name}, additional view ${index + 2}`} loading="lazy" decoding="async" />)}</div>}</div><div className="product-detail-copy"><span className="eyebrow">{product.category.toUpperCase()}{product.subcategory ? ` · ${product.subcategory.toUpperCase()}` : ''}</span><h1>{product.name}</h1>{product.description && <p className="product-detail-description">{product.description}</p>}{product.verifiedSpecifications && product.verifiedSpecifications.length > 0 && <section className="verified-product-specs" aria-label="Verified product details"><h2>Product details</h2><dl>{product.verifiedSpecifications.map((specification, index) => <div key={`${specification.label}-${index}`}><dt>{specification.label}</dt><dd>{specification.value}</dd></div>)}</dl></section>}{product.customisationNote && <div className="product-customisation-note"><b>Customisation to ask about</b><p>{product.customisationNote}</p></div>}<div className="detail-rule"></div><div className="detail-meta"><span>Product ID</span><b>{product.id}</b></div><div className="detail-meta"><span>Price</span><b>Price on request</b></div>{product.sourceReference && <div className="detail-meta"><span>Catalogue reference</span><b>{product.sourceReference}</b></div>}{product.supplierUrl && <div className="detail-meta"><span>Supplier listing</span><a href={product.supplierUrl} target="_blank" rel="noreferrer">View source product <ArrowRight size={13} /></a></div>}<p className="detail-context">We’ll confirm product details, quantity and pricing with you.</p><label className="quantity-label">Quantity<div className="quantity-stepper"><button aria-label="Reduce quantity" onClick={() => setQuantity(Math.max(1, quantity - 1))}><Minus size={15} /></button><input type="number" min="1" step="1" value={quantity} onChange={(event) => setQuantity(Math.max(1, Number(event.target.value) || 1))} /><button aria-label="Increase quantity" onClick={() => setQuantity(quantity + 1)}><Plus size={15} /></button></div></label><div className="product-detail-actions"><a className="button button-dark" href={enquiryHref} onClick={(event) => { event.preventDefault(); openWhatsApp(productEnquiryMessage(product, quantity)) }} target="_blank" rel="noreferrer">Enquire now <ArrowRight size={16} /></a><button className={`button button-outline detail-add ${added ? 'added' : ''}`} onClick={() => { add(product.id, quantity); setAdded(true); window.setTimeout(() => setAdded(false), 1400) }}>{added ? <><Check size={16} /> Added to enquiry list</> : <>Add to enquiry list <ArrowRight size={15} /></>}</button></div><div className="occasion-tags">{product.occasions.map((tag) => <Link key={tag} to={`/occasions?occasion=${encodeURIComponent(tag)}`}>{tag}</Link>)}</div></div></section>
+    <section className="wrap product-detail">
+      <div className="product-detail-image">
+        {product.image && product.imageQualityStatus !== 'low-resolution-review' ? (
+          <button className="product-image-zoom-trigger" type="button" aria-label={'View full-size image of ' + product.name} onClick={() => setZoomedImage(product.image)}>
+            <ProductVisual product={product} priority />
+          </button>
+        ) : (
+          <ProductVisual product={product} priority />
+        )}
+        {product.image && <span className="image-label">{product.imageQualityStatus === 'low-resolution-review' ? 'Catalogue preview' : 'Catalogue photograph · select to enlarge'}</span>}
+        {product.additionalImages && product.additionalImages.length > 0 && (
+          <div className="product-image-gallery" aria-label={product.name + ' additional product images'}>
+            {product.additionalImages.map((image, index) => <img key={image} src={image} alt={product.name + ', additional view ' + (index + 2)} loading="lazy" decoding="async" />)}
+          </div>
+        )}
+      </div>
+      <div className="product-detail-copy">
+        <span className="eyebrow">{product.category.toUpperCase()}{product.subcategory ? ' · ' + product.subcategory.toUpperCase() : ''}</span>
+        <h1>{product.name}</h1>
+        {product.description && <p className="product-detail-description">{product.description}</p>}
+        {product.verifiedSpecifications && product.verifiedSpecifications.length > 0 && (
+          <section className="verified-product-specs" aria-label="Verified product details">
+            <h2>Product details</h2>
+            <dl>{product.verifiedSpecifications.map((specification, index) => <div key={specification.label + '-' + index}><dt>{specification.label}</dt><dd>{specification.value}</dd></div>)}</dl>
+          </section>
+        )}
+        {product.customisationNote && <div className="product-customisation-note"><b>Customisation to ask about</b><p>{product.customisationNote}</p></div>}
+        <div className="detail-rule"></div>
+        <div className="detail-meta"><span>Product ID</span><b>{product.id}</b></div>
+        <div className="detail-meta"><span>Price</span><b>Price on request</b></div>
+        {product.sourceReference && <div className="detail-meta"><span>Catalogue reference</span><b>{product.sourceReference}</b></div>}
+        {product.supplierUrl && <div className="detail-meta"><span>Supplier listing</span><a href={product.supplierUrl} target="_blank" rel="noreferrer">View source product <ArrowRight size={13} /></a></div>}
+        <p className="detail-context">We’ll confirm product details, quantity and pricing with you.</p>
+        <label className="quantity-label">Quantity
+          <div className="quantity-stepper">
+            <button aria-label="Reduce quantity" onClick={() => setQuantity(Math.max(1, quantity - 1))}><Minus size={15} /></button>
+            <input type="number" min="1" step="1" value={quantity} onChange={(event) => setQuantity(Math.max(1, Number(event.target.value) || 1))} />
+            <button aria-label="Increase quantity" onClick={() => setQuantity(quantity + 1)}><Plus size={15} /></button>
+          </div>
+        </label>
+        <div className="product-detail-actions">
+          <a className="button button-dark" href={enquiryHref} onClick={(event) => { event.preventDefault(); openWhatsApp(productEnquiryMessage(product, quantity)) }} target="_blank" rel="noreferrer">Enquire now <ArrowRight size={16} /></a>
+          <button className={'button button-outline detail-add ' + (added ? 'added' : '')} onClick={() => { add(product.id, quantity); setAdded(true); window.setTimeout(() => setAdded(false), 1400) }}>{added ? <><Check size={16} /> Added to enquiry list</> : <>Add to enquiry list <ArrowRight size={15} /></>}</button>
+        </div>
+        <div className="occasion-tags">{product.occasions.map((tag) => <Link key={tag} to={'/occasions?occasion=' + encodeURIComponent(tag)}>{tag}</Link>)}</div>
+      </div>
+    </section>
+    {zoomedImage && (
+      <div className="product-image-lightbox" role="dialog" aria-modal="true" aria-label={'Full-size product image of ' + product.name} onClick={() => setZoomedImage('')}>
+        <button type="button" className="lightbox-close" aria-label="Close enlarged product image" onClick={() => setZoomedImage('')}><X size={22} /></button>
+        <img src={zoomedImage} alt={product.name + ', full-size catalogue photograph'} onClick={(event) => event.stopPropagation()} />
+      </div>
+    )}
     <section className="wrap related-products"><SectionHeading kicker="YOU MAY ALSO LIKE" title="Keep exploring." link="See all gifts" /><div className="product-grid">{related.map((item) => <ProductCard key={item.id} product={item} compact />)}</div></section>
   </main>
 }

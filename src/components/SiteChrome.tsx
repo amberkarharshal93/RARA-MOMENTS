@@ -13,6 +13,10 @@ const collectionRoutes: Record<string, string> = {
   'Hamper Baskets': '/hamper-baskets',
 }
 
+function InstagramIcon() {
+  return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" /></svg>
+}
+
 export function Seo({ title, description }: { title: string; description: string }) {
   useEffect(() => {
     document.title = `${title} | RARA Moments`
@@ -62,7 +66,7 @@ export function Header() {
     <header className="site-header">
       <div className="header-inner">
         <button className="icon-button mobile-menu-button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-        <Link to="/" className="brand-lockup" aria-label="RARA Moments home"><img src={imageUrl('rara-gift-mark.jpg')} alt="RARA Moments gift mark" /><span className="header-brand-copy"><b>RARA Moments</b><small>Wrapped with Grace</small></span></Link>
+        <Link to="/" className="brand-lockup" aria-label="RARA Moments home"><img src={imageUrl('rara-moments-logo.jpeg')} alt="RARA Moments complete logo, Wrapped with Grace" /></Link>
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
           <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
           <NavLink to="/corporate" onClick={closeMenu}>Corporate Gifts</NavLink>
@@ -141,7 +145,40 @@ export function Footer() {
 }
 
 export function WhatsAppButton() {
-  return <a className="whatsapp-float" href={whatsappLink} target="_blank" rel="noreferrer" aria-label="Chat with RARA Moments on WhatsApp"><MessageCircle size={23} /><span>WhatsApp us</span></a>
+  const [overProductImage, setOverProductImage] = useState(false)
+  useEffect(() => {
+    let frame = 0
+    const checkForImageOverlap = () => {
+      const stack = document.querySelector('.floating-contact-stack')
+      if (!stack) return
+      const stackRect = stack.getBoundingClientRect()
+      const overlaps = Array.from(document.images).some((image) => {
+        if (!image.complete || image.naturalWidth === 0 || getComputedStyle(image).visibility === 'hidden') return false
+        const rect = image.getBoundingClientRect()
+        return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > stackRect.left && rect.left < stackRect.right && rect.bottom > stackRect.top && rect.top < stackRect.bottom
+      })
+      setOverProductImage(overlaps)
+    }
+    const scheduleCheck = () => {
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(checkForImageOverlap)
+    }
+    scheduleCheck()
+    window.addEventListener('scroll', scheduleCheck, { passive: true })
+    window.addEventListener('resize', scheduleCheck)
+    document.addEventListener('load', scheduleCheck, true)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', scheduleCheck)
+      window.removeEventListener('resize', scheduleCheck)
+      document.removeEventListener('load', scheduleCheck, true)
+    }
+  }, [])
+
+  return <div className={'floating-contact-stack' + (overProductImage ? ' is-covered' : '')}>
+    <a className="instagram-float" href="https://www.instagram.com/rara.moments/" target="_blank" rel="noreferrer" aria-label="Visit RARA Moments on Instagram"><InstagramIcon /><span>Instagram</span></a>
+    <a className="whatsapp-float" href={whatsappLink} target="_blank" rel="noreferrer" aria-label="Chat with RARA Moments on WhatsApp"><MessageCircle size={22} /><span>WhatsApp us</span></a>
+  </div>
 }
 
 export function SectionHeading({ kicker, title, text, link, to = '/shop', light = false }: { kicker?: string; title: string; text?: string; link?: string; to?: string; light?: boolean }) {
