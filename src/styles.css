@@ -397,15 +397,15 @@ select:focus, input:focus, textarea:focus { border-color: var(--rose-deep); box-
 .bags-hero-orbit-two { top: 43px; right: -31px; width: 300px; height: 300px; }
 .bags-category-section { padding-top: 75px; padding-bottom: 68px; }
 .bags-category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
-.bags-category-card { position: relative; min-width: 0; min-height: 205px; display: flex; align-items: stretch; overflow: hidden; padding: 0; border: 0; background: #e6ded2; color: white; text-align: left; }
-.bags-category-card > img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 10px; object-fit: contain; transition: transform .45s ease; }
+.bags-category-card { position: relative; min-width: 0; min-height: 0; aspect-ratio: 1; display: flex; align-items: stretch; overflow: hidden; padding: 0; border: 0; border-radius: 50%; background: #e6ded2; color: white; text-align: left; }
+.bags-category-card > img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 10px; object-fit: contain; object-position: center; transition: transform .45s ease; }
 .bags-category-card:hover > img { transform: scale(1.05); }
 .bags-category-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #3327231a 0%, #34282300 38%, #342823c9 100%); }
-.bags-category-number { position: absolute; top: 10px; left: 11px; color: #574840; font-family: var(--serif); font-size: 17px; }
-.bags-category-copy { position: absolute; right: 29px; bottom: 13px; left: 12px; display: grid; gap: 3px; }
+.bags-category-number { position: absolute; top: 18%; left: 18%; color: #574840; font-family: var(--serif); font-size: 17px; }
+.bags-category-copy { position: absolute; right: 14%; bottom: 19%; left: 14%; display: grid; justify-items: center; gap: 4px; text-align: center; }
 .bags-category-copy small { color: #fff5ed; font-size: 7px; font-weight: 700; letter-spacing: .13em; }
-.bags-category-copy b { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: .95; }
-.bags-category-arrow { position: absolute; right: 9px; bottom: 11px; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid #ffffffa3; border-radius: 50%; transition: background .2s, color .2s; }
+.bags-category-copy b { max-width: 100%; font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.15; text-wrap: balance; }
+.bags-category-arrow { position: absolute; top: 18%; right: 18%; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid #ffffffa3; border-radius: 50%; transition: background .2s, color .2s; }
 .bags-category-card:hover .bags-category-arrow { background: white; color: var(--charcoal); }
 .bags-featured-section { padding: 66px 0 72px; background: #efe8de; }
 .bags-catalogue-section { padding-top: 74px; padding-bottom: 55px; scroll-margin-top: 96px; }
@@ -448,11 +448,11 @@ select:focus, input:focus, textarea:focus { border-color: var(--rose-deep); box-
   .bags-hero-orbit-two { top: 25px; width: 220px; height: 220px; }
   .bags-category-section { padding-top: 54px; padding-bottom: 50px; }
   .bags-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-  .bags-category-card { min-height: 175px; }
-  .bags-category-copy { right: 25px; bottom: 10px; left: 9px; }
+  .bags-category-card { min-height: 0; }
+  .bags-category-copy { right: 14%; bottom: 19%; left: 14%; }
   .bags-category-copy b { font-size: 18px; }
-  .bags-category-number { top: 7px; left: 9px; font-size: 14px; }
-  .bags-category-arrow { right: 6px; bottom: 8px; width: 23px; height: 23px; }
+  .bags-category-number { top: 18%; left: 18%; font-size: 14px; }
+  .bags-category-arrow { top: 18%; right: 18%; bottom: auto; width: 23px; height: 23px; }
   .bags-featured-section { padding: 52px 0; }
   .bags-catalogue-section { padding-top: 55px; padding-bottom: 42px; scroll-margin-top: 75px; }
   .bags-catalogue-controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
