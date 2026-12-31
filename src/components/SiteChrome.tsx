@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
-import { ArrowRight, Menu, MessageCircle, Search, ShoppingBag, Sparkles, X } from 'lucide-react'
-import { categories, imageUrl, type Product } from '../data/catalog'
+import { ArrowRight, Menu, MessageCircle, Minus, Plus, Search, ShoppingBag, Sparkles, X } from 'lucide-react'
+import { categories, customerFacingDescription, customerFacingProductId, imageUrl, type Product } from '../data/catalog'
 import { useQuote } from '../context/QuoteContext'
 import { productEnquiryMessage, whatsappHref, whatsappLink } from '../utils/whatsapp'
 
@@ -40,6 +40,79 @@ export function Seo({ title, description }: { title: string; description: string
     if (twitterDescription) twitterDescription.content = description
   }, [title, description])
   return null
+}
+
+export function CataloguePagination({ page, pageCount, productCount, ariaLabel, targetId, onPageChange }: {
+  page: number
+  pageCount: number
+  productCount: number
+  ariaLabel: string
+  targetId?: string
+  onPageChange: (nextPage: number) => void
+}) {
+  const changePage = (nextPage: number) => {
+    onPageChange(nextPage)
+    const target = targetId ? document.getElementById(targetId) : null
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return <nav className="catalog-pagination" aria-label={ariaLabel}>
+    <button type="button" disabled={page === 1} onClick={() => changePage(Math.max(1, page - 1))}>Previous</button>
+    <span>Page {page} of {pageCount} · {productCount} products</span>
+    <button type="button" disabled={page === pageCount} onClick={() => changePage(Math.min(pageCount, page + 1))}>Next</button>
+  </nav>
+}
+
+export function QuantityStepper({ value, onChange, label = 'Quantity' }: {
+  value: number
+  onChange: (quantity: number) => void
+  label?: string
+}) {
+  const [draft, setDraft] = useState(String(value))
+
+  useEffect(() => { setDraft(String(value)) }, [value])
+
+  const validQuantity = (raw: string) => {
+    const parsed = Number(raw)
+    return Number.isSafeInteger(parsed) && parsed >= 1 ? parsed : 1
+  }
+
+  const commit = (raw = draft) => {
+    const next = validQuantity(raw)
+    setDraft(String(next))
+    onChange(next)
+  }
+
+  const step = (amount: number) => {
+    const next = Math.max(1, validQuantity(draft) + amount)
+    setDraft(String(next))
+    onChange(next)
+  }
+
+  return <div className="quantity-stepper">
+    <button type="button" aria-label={`Reduce ${label.toLowerCase()}`} onClick={() => step(-1)}><Minus size={15} /></button>
+    <input
+      type="number"
+      inputMode="numeric"
+      min="1"
+      step="1"
+      aria-label={label}
+      value={draft}
+      onChange={(event) => {
+        const nextDraft = event.currentTarget.value
+        setDraft(nextDraft)
+        const parsed = Number(nextDraft)
+        if (Number.isSafeInteger(parsed) && parsed >= 1) onChange(parsed)
+      }}
+      onBlur={(event) => commit(event.currentTarget.value)}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') { event.preventDefault(); commit(event.currentTarget.value); event.currentTarget.blur() }
+        if (event.key === 'Escape') { event.preventDefault(); setDraft(String(value)); onChange(value); event.currentTarget.value = String(value); event.currentTarget.blur() }
+      }}
+    />
+    <button type="button" aria-label={`Increase ${label.toLowerCase()}`} onClick={() => step(1)}><Plus size={15} /></button>
+  </div>
 }
 
 export function Header() {
@@ -90,10 +163,10 @@ export function Header() {
 
 export function ProductVisual({ product, priority = false }: { product: Product; priority?: boolean }) {
   if (product.image) return <img src={product.image} alt={product.name} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" />
-  return <div className="product-image-pending" role="img" aria-label={`${product.name}; supplier image pending permission`}>
+  return <div className="product-image-pending" role="img" aria-label={`${product.name}; image preview not available`}>
     <Sparkles size={24} aria-hidden="true" />
     <span>Product image</span>
-    <small>Pending supplier permission</small>
+    <small>Preview not available</small>
   </div>
 }
 
@@ -107,18 +180,18 @@ export function ProductCard({ product, compact = false }: { product: Product; co
   }
   const directEnquiry = whatsappHref(productEnquiryMessage(product))
   return <article className={`product-card ${compact ? 'product-card-compact' : ''}`}>
-    <Link className="product-image-wrap" to={`/products/${product.id}`} aria-label={`View details for ${product.name}`}>
+    <Link className="product-image-wrap" to={`/products/${customerFacingProductId(product)}`} aria-label={`View details for ${product.name}`}>
       <ProductVisual product={product} />
       {product.image && <span className="image-label">{product.imageQualityStatus === 'low-resolution-review' ? 'Catalogue preview' : 'Catalogue photograph'}</span>}
     </Link>
     <div className="product-card-copy">
       <span className="eyebrow product-category">{product.category}{product.subcategory ? ` · ${product.subcategory}` : ''}</span>
-      <Link to={`/products/${product.id}`} className="product-name">{product.name}</Link>
-      {!compact && product.description && <p>{product.description}</p>}
+      <Link to={`/products/${customerFacingProductId(product)}`} className="product-name">{product.name}</Link>
+      {!compact && product.description && <p>{customerFacingDescription(product.description)}</p>}
       <div className="product-card-price">Price on Request</div>
       {product.occasions.length > 0 && <div className="product-card-tags" aria-label="Suitable occasions">{product.occasions.slice(0, 3).map((occasion) => <span key={occasion}>{occasion}</span>)}</div>}
-      <div className="product-card-bottom"><small className="product-card-id">Product ID: {product.id}</small><div className="product-card-actions">
-        <Link className="product-details-link" to={`/products/${product.id}`}>View details <ArrowRight size={13} /></Link>
+      <div className="product-card-bottom"><small className="product-card-id">Product ID: {customerFacingProductId(product)}</small><div className="product-card-actions">
+        <Link className="product-details-link" to={`/products/${customerFacingProductId(product)}`}>View details <ArrowRight size={13} /></Link>
         <a className="product-enquire-link" href={directEnquiry} target="_blank" rel="noreferrer">Enquire now <ArrowRight size={13} /></a>
         <button className={`small-quote ${added ? 'added' : ''}`} onClick={addToEnquiry}>{added ? 'Added to enquiry list' : 'Add to enquiry list'}</button>
       </div></div>

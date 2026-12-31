@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type TouchEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { ArrowRight, Check, Minus, Plus, Search, Sparkles, Trash2, X } from 'lucide-react'
-import { categories, collectionDefinitions, imageUrl, occasions, products } from '../data/catalog'
+import { ArrowRight, Check, Search, Sparkles, Trash2, X } from 'lucide-react'
+import { categories, collectionDefinitions, customerFacingDescription, customerFacingProductId, imageUrl, occasions, products } from '../data/catalog'
 import { useQuote } from '../context/QuoteContext'
-import { ProductCard, ProductVisual, SectionHeading, Seo } from '../components/SiteChrome'
+import { CataloguePagination, ProductCard, ProductVisual, QuantityStepper, SectionHeading, Seo } from '../components/SiteChrome'
 import { openWhatsApp, productEnquiryMessage, whatsappHref } from '../utils/whatsapp'
 
 export function ShopPage() {
@@ -19,7 +19,7 @@ export function ShopPage() {
   const shown = useMemo(() => products.filter((product) => {
     const categoryMatch = category === 'All gifts' || Boolean(selectedCollection && product.collectionIds?.includes(selectedCollection.id))
     const term = search.toLowerCase().trim()
-    const searchMatch = !term || `${product.name} ${product.id} ${product.category} ${product.subcategory} ${product.description} ${product.occasions.join(' ')} ${(product.searchTags ?? []).join(' ')}`.toLowerCase().includes(term)
+    const searchMatch = !term || `${product.name} ${customerFacingProductId(product)} ${product.id} ${product.category} ${product.subcategory} ${product.description} ${product.occasions.join(' ')} ${(product.searchTags ?? []).join(' ')}`.toLowerCase().includes(term)
     const collectionMatch = !collection || (product.collectionTags ?? []).includes(collection) || (product.collectionIds ?? []).includes(collection)
     return product.active && categoryMatch && searchMatch && collectionMatch
   }), [category, selectedCollection, search, collection])
@@ -48,7 +48,7 @@ export function ShopPage() {
       <div className="shop-filters"><label className="collection-search"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products or IDs…" aria-label="Search products" /></label><select aria-label="Filter by collection" value={category} onChange={(event) => updateCategory(event.target.value)}><option>All gifts</option>{categories.map((item) => <option key={item}>{item}</option>)}</select><span className="result-count">{shown.length} {shown.length === 1 ? 'product' : 'products'}</span>{(category !== 'All gifts' || collection || search) && <button type="button" className="clear-filters" onClick={clearFilters}>Clear</button>}</div>
       {shown.length ? <>
         <div className="product-grid">{visibleProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div>
-        {pageCount > 1 && <nav className="catalog-pagination" aria-label="Catalogue pages"><button type="button" disabled={page === 1} onClick={() => { setPage((current) => Math.max(1, current - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Previous</button><span>Page {page} of {pageCount} · {shown.length} products</span><button type="button" disabled={page === pageCount} onClick={() => { setPage((current) => Math.min(pageCount, current + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Next</button></nav>}
+        {pageCount > 1 && <CataloguePagination page={page} pageCount={pageCount} productCount={shown.length} ariaLabel="Catalogue pages" onPageChange={setPage} />}
       </> : <div className="empty-panel"><Search /><h3>No products match that search.</h3><p>Try a different product name or browse the full catalogue.</p><button type="button" className="button button-dark" onClick={clearFilters}>Show all products <ArrowRight size={15} /></button></div>}
       <div className="catalogue-note"><Sparkles size={18} /><p><b>Looking for something specific?</b> Ask us to confirm the exact design, specifications, price and availability for your quantity.</p><Link to="/contact" className="text-action">Talk to us <ArrowRight size={15} /></Link></div>
     </section>
@@ -68,7 +68,7 @@ export function OccasionPage() {
 
 export function ProductPage() {
   const { id = '' } = useParams()
-  const product = products.find((item) => item.id === id)
+  const product = products.find((item) => item.id === id || customerFacingProductId(item) === id)
   const productImages = product ? [product.image, ...(product.additionalImages ?? [])].filter((image): image is string => Boolean(image)) : []
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
@@ -122,7 +122,9 @@ export function ProductPage() {
     const distance = Math.hypot(event.touches[0].clientX - event.touches[1].clientX, event.touches[0].clientY - event.touches[1].clientY)
     setZoomLevel(Math.max(1, Math.min(3, pinchStartRef.current.zoom * distance / pinchStartRef.current.distance)))
   }
-  return <main className="page-main product-detail-page"><Seo title={product.name} description={`${product.description} Ask RARA Moments for price and current availability.`} />
+  const publicId = customerFacingProductId(product)
+  const publicDescription = customerFacingDescription(product.description)
+  return <main className="page-main product-detail-page"><Seo title={product.name} description={`${publicDescription} Ask RARA Moments for price and current availability.`} />
     <div className="wrap crumb product-crumb"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><span>{product.name}</span></div>
     <section className="wrap product-detail">
       <div className="product-detail-image">
@@ -143,7 +145,7 @@ export function ProductPage() {
       <div className="product-detail-copy">
         <span className="eyebrow">{product.category.toUpperCase()}{product.subcategory ? ' · ' + product.subcategory.toUpperCase() : ''}</span>
         <h1>{product.name}</h1>
-        {product.description && <p className="product-detail-description">{product.description}</p>}
+        {publicDescription && <p className="product-detail-description">{publicDescription}</p>}
         {product.verifiedSpecifications && product.verifiedSpecifications.length > 0 && (
           <section className="verified-product-specs" aria-label="Verified product details">
             <h2>Product details</h2>
@@ -152,15 +154,11 @@ export function ProductPage() {
         )}
         {product.customisationNote && <div className="product-customisation-note"><b>Customisation to ask about</b><p>{product.customisationNote}</p></div>}
         <div className="detail-rule"></div>
-        <div className="detail-meta"><span>Product ID</span><b>{product.id}</b></div>
+        <div className="detail-meta"><span>Product ID</span><b>{publicId}</b></div>
         <div className="detail-meta"><span>Price</span><b>Price on request</b></div>
         <p className="detail-context">We’ll confirm product details, quantity and pricing with you.</p>
         <label className="quantity-label">Quantity
-          <div className="quantity-stepper">
-            <button aria-label="Reduce quantity" onClick={() => setQuantity(Math.max(1, quantity - 1))}><Minus size={15} /></button>
-            <input type="number" min="1" step="1" value={quantity} onChange={(event) => setQuantity(Math.max(1, Number(event.target.value) || 1))} />
-            <button aria-label="Increase quantity" onClick={() => setQuantity(quantity + 1)}><Plus size={15} /></button>
-          </div>
+          <QuantityStepper value={quantity} onChange={setQuantity} />
         </label>
         <div className="product-detail-actions">
           <a className="button button-dark" href={enquiryHref} onClick={(event) => { event.preventDefault(); openWhatsApp(productEnquiryMessage(product, quantity)) }} target="_blank" rel="noreferrer">Enquire now <ArrowRight size={16} /></a>
@@ -199,7 +197,7 @@ export function QuotePage() {
     event.preventDefault()
     const siteBase = `${window.location.origin}${window.location.pathname}`
     const selected = items.map(({ product, quantity }, index) => product
-      ? `${index + 1}. ${product.name} (ID: ${product.id}) — Quantity: ${quantity}\n   ${siteBase}#/products/${encodeURIComponent(product.id)}`
+      ? `${index + 1}. ${product.name} (ID: ${customerFacingProductId(product)}) — Quantity: ${quantity}\n   ${siteBase}#/products/${encodeURIComponent(customerFacingProductId(product))}`
       : '').filter(Boolean).join('\n')
     openWhatsApp([
       'Hello RARA Moments!',
@@ -216,7 +214,7 @@ export function QuotePage() {
   return <main className="page-main quote-page"><Seo title="Your Enquiry List" description="Review your selected gifts and send one combined WhatsApp enquiry to RARA Moments." />
     <section className="page-hero page-hero-simple"><div className="wrap"><span className="eyebrow">YOUR PRODUCT SELECTION</span><h1>Your enquiry, <em>your way.</em></h1><p>Bring a few favourites together and ask RARA Moments about price, availability and delivery.</p><div className="crumb"><Link to="/">Home</Link><span>/</span><span>Enquiry list</span></div></div></section>
     <section className="wrap quote-layout"><div className="quote-items-panel"><div className="quote-panel-heading"><div><span className="eyebrow">YOUR ENQUIRY LIST</span><h2>{items.length} {items.length === 1 ? 'product' : 'products'} · {totalQuantity} {totalQuantity === 1 ? 'item' : 'items'}</h2></div>{items.length > 0 && <button className="clear-button" onClick={clear}><Trash2 size={14} /> Clear list</button>}</div>
-      {items.length ? <div className="quote-items">{items.map(({ product, quantity }) => product && <article className="quote-line" key={product.id}><Link to={`/products/${product.id}`} className="quote-line-image"><ProductVisual product={product} /></Link><div className="quote-line-copy"><span className="eyebrow">{product.category} · {product.id}</span><Link to={`/products/${product.id}`}>{product.name}</Link><small>Price on request</small></div><div className="quote-line-controls"><div className="quantity-stepper"><button aria-label={`Reduce ${product.name}`} onClick={() => setQuantity(product.id, quantity - 1)}><Minus size={14} /></button><input aria-label={`${product.name} quantity`} type="number" min="1" step="1" value={quantity} onChange={(event) => setQuantity(product.id, Number(event.target.value) || 1)} /><button aria-label={`Increase ${product.name}`} onClick={() => setQuantity(product.id, quantity + 1)}><Plus size={14} /></button></div><button className="remove-line" onClick={() => remove(product.id)}><Trash2 size={14} /> Remove</button></div></article>)}</div> : <div className="quote-empty"><span className="empty-gift"><Sparkles /></span><h3>Your enquiry list starts here.</h3><p>Add products you like and ask about them together in one WhatsApp message.</p><Link to="/shop" className="button button-dark">Explore products <ArrowRight size={15} /></Link></div>}
+      {items.length ? <div className="quote-items">{items.map(({ product, quantity }) => product && <article className="quote-line" key={product.id}><Link to={`/products/${customerFacingProductId(product)}`} className="quote-line-image"><ProductVisual product={product} /></Link><div className="quote-line-copy"><span className="eyebrow">{product.category} · {customerFacingProductId(product)}</span><Link to={`/products/${customerFacingProductId(product)}`}>{product.name}</Link><small>Price on request</small></div><div className="quote-line-controls"><QuantityStepper label={`${product.name} quantity`} value={quantity} onChange={(nextQuantity) => setQuantity(product.id, nextQuantity)} /><button className="remove-line" onClick={() => remove(product.id)}><Trash2 size={14} /> Remove</button></div></article>)}</div> : <div className="quote-empty"><span className="empty-gift"><Sparkles /></span><h3>Your enquiry list starts here.</h3><p>Add products you like and ask about them together in one WhatsApp message.</p><Link to="/shop" className="button button-dark">Explore products <ArrowRight size={15} /></Link></div>}
       <Link className="continue-shopping" to="/shop"><ArrowRight className="back-arrow" size={14} /> Continue browsing</Link>
       </div>
       {items.length > 0 && <aside className="quote-form-panel"><span className="eyebrow">ONE MESSAGE, ALL YOUR FAVOURITES</span><h2>Ask us about <em>your selection.</em></h2><p>We’ll open a WhatsApp draft with every selected product and quantity. Review it and press Send in WhatsApp.</p><form className="enquiry-form" onSubmit={sendEnquiry}><label>Your name (optional)<input value={name} onChange={(event) => setName(event.target.value)} placeholder="How should we address you?" /></label><label>Phone number (optional)<input type="tel" inputMode="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Your preferred number" /></label><label>Anything else?<textarea rows={4} value={extra} onChange={(event) => setExtra(event.target.value)} placeholder="Occasion, location or a detail you have in mind…" /></label><button className="button button-dark form-submit">Enquire on WhatsApp <ArrowRight size={15} /></button><small className="form-disclaimer">This opens a WhatsApp draft. Press Send there to send your enquiry. This website does not receive the message.</small></form></aside>}

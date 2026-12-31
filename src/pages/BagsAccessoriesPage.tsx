@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowDown, ArrowRight, Search, Sparkles } from 'lucide-react'
-import { products } from '../data/catalog'
-import { ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
+import { customerFacingProductId, products } from '../data/catalog'
+import { CataloguePagination, ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
 
 const bagProducts = products.filter((product) => product.collectionIds?.includes('bags-accessories'))
 const categoryOrder = ['Potli', 'Pouches', 'Jute Bags', 'Jewellery Organiser']
@@ -21,7 +21,7 @@ export function BagsAccessoriesPage() {
     return bagProducts.filter((product) => {
       const matchesCategory = selectedCategory === 'All bags & accessories' || product.subcategory === selectedCategory
       const specs = (product.verifiedSpecifications ?? []).map((specification) => `${specification.label} ${specification.value}`).join(' ')
-      const searchable = `${product.name} ${product.id} ${product.supplierProductId ?? ''} ${product.subcategory} ${product.description} ${specs}`.toLowerCase()
+      const searchable = `${product.name} ${customerFacingProductId(product)} ${product.id} ${product.supplierProductId ?? ''} ${product.subcategory} ${product.description} ${specs}`.toLowerCase()
       return matchesCategory && (!term || searchable.includes(term))
     })
   }, [search, selectedCategory])
@@ -83,7 +83,7 @@ export function BagsAccessoriesPage() {
     </section>
 
     <section className="wrap bags-catalogue-section" id="bags-catalogue">
-      <SectionHeading kicker="THE BAGS & ACCESSORIES CATALOGUE" title="Find the piece for your moment." text={`${bagProducts.length} supplier-listed catalogue ideas, available to enquire about. Details and pricing are confirmed for your selection.`} />
+      <SectionHeading kicker="THE BAGS & ACCESSORIES CATALOGUE" title="Find the piece for your moment." text={`${bagProducts.length} catalogue ideas, available to enquire about. Details and pricing are confirmed for your selection.`} />
       <div className="bags-catalogue-controls">
         <label className="bags-search"><Search size={18} /><input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1) }} placeholder="Search bags, pouches, styles or product IDs" aria-label="Search bags and accessories" /></label>
         <label className="bags-select-wrap"><span className="sr-only">Filter by category</span><select value={selectedCategory} onChange={(event) => { setSelectedCategory(event.target.value); setPage(1) }}><option>All bags & accessories</option>{categoryNames.map((category) => <option key={category}>{category}</option>)}</select></label>
@@ -96,11 +96,7 @@ export function BagsAccessoriesPage() {
       {visibleProducts.length > 0 ? (
         <>
           <div className="product-grid bags-product-grid">{pageProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div>
-          {pageCount > 1 && <nav className="catalog-pagination" aria-label="Bags catalogue pages">
-            <button type="button" disabled={page === 1} onClick={() => { setPage((current) => Math.max(1, current - 1)); document.getElementById('bags-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Previous</button>
-            <span>Page {page} of {pageCount} · {visibleProducts.length} products</span>
-            <button type="button" disabled={page === pageCount} onClick={() => { setPage((current) => Math.min(pageCount, current + 1)); document.getElementById('bags-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Next</button>
-          </nav>}
+          {pageCount > 1 && <CataloguePagination page={page} pageCount={pageCount} productCount={visibleProducts.length} ariaLabel="Bags catalogue pages" targetId="bags-catalogue" onPageChange={setPage} />}
         </>
       ) : <div className="empty-panel"><Search size={24} /><h3>No pieces match that search.</h3><p>Try another name or choose a different category.</p><button type="button" className="button button-dark" onClick={() => { setSearch(''); setSelectedCategory('All bags & accessories'); setPage(1) }}>Show all bags & accessories <ArrowRight size={15} /></button></div>}
     </section>

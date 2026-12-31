@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowDown, ArrowRight, ArrowUpRight, Search, Sparkles } from 'lucide-react'
-import { products, type Product } from '../data/catalog'
-import { ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
+import { customerFacingProductId, products, type Product } from '../data/catalog'
+import { CataloguePagination, ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
 
 type CollectionFilter = {
   id: string
@@ -57,7 +57,7 @@ const kidsPage: CollectionPageConfig = {
   searchPlaceholder: 'Search toys, stationery, gifts or product IDs',
   catalogueKicker: 'KIDS CATALOGUE',
   catalogueHeading: 'Find their next favourite.',
-  catalogueDescription: 'Browse supplier-listed ideas, then ask us to confirm the exact design, quantity and quotation.',
+  catalogueDescription: 'Browse thoughtful ideas, then ask us to confirm the exact design, quantity and quotation.',
   enquiryHeading: 'Planning a little celebration?',
   enquiryText: 'Add the products and quantities you like to your enquiry list. We’ll help you put together one clear WhatsApp quotation request.',
 }
@@ -87,7 +87,7 @@ const returnGiftsPage: CollectionPageConfig = {
   searchPlaceholder: 'Search by gift, occasion or product ID',
   catalogueKicker: 'RETURN GIFTS CATALOGUE',
   catalogueHeading: 'Choose a thoughtful thank you.',
-  catalogueDescription: 'Browse occasion gifts and supplier-listed designs. Product details and quotation are confirmed with you.',
+  catalogueDescription: 'Browse occasion gifts and designs. Product details and quotation are confirmed with you.',
   enquiryHeading: 'Planning gifts for your guests?',
   enquiryText: 'Choose the pieces you like and add them to one enquiry list. Tell us your occasion and quantity when you request a quote.',
 }
@@ -96,7 +96,7 @@ const hamperBasketsPage: CollectionPageConfig = {
   id: 'hamper-baskets',
   label: 'Hamper Baskets',
   seoTitle: 'Hamper Baskets and Korai Gift Containers',
-  seoDescription: 'Browse supplier-listed hamper baskets, decorative gift containers and Korai eco-friendly baskets from RARA Moments. Request a quotation on WhatsApp.',
+  seoDescription: 'Browse hamper baskets, decorative gift containers and Korai eco-friendly baskets from RARA Moments. Request a quotation on WhatsApp.',
   kicker: 'THOUGHTFUL CONTAINERS, BEAUTIFULLY GIFTED',
   heading: 'A lovely home',
   headingAccent: 'for every gift.',
@@ -110,7 +110,7 @@ const hamperBasketsPage: CollectionPageConfig = {
   searchPlaceholder: 'Search baskets, gift boxes, Korai or product IDs',
   catalogueKicker: 'HAMPER BASKETS CATALOGUE',
   catalogueHeading: 'Find the right way to present it.',
-  catalogueDescription: 'Browse supplier-listed baskets and eco-friendly Korai containers. Product details and quotation are confirmed with you.',
+  catalogueDescription: 'Browse baskets and eco-friendly Korai containers. Product details and quotation are confirmed with you.',
   enquiryHeading: 'Putting together a thoughtful hamper?',
   enquiryText: 'Choose the baskets or containers you like and add them to one enquiry list. Share your occasion and quantity when you request a quote.',
 }
@@ -127,6 +127,7 @@ function matchesFilter(product: Product, filter: CollectionFilter) {
 function SupplierCollectionPage({ config }: { config: CollectionPageConfig }) {
   const [search, setSearch] = useState('')
   const [activeFilter, setActiveFilter] = useState('all')
+  const [page, setPage] = useState(1)
   const collectionProducts = useMemo(() => products.filter((product) => product.collectionIds?.includes(config.id)), [config.id])
   const heroProduct = collectionProducts.find((product) => product.id === config.heroProductId) ?? collectionProducts[0]
   const featured = config.featuredProductIds
@@ -138,13 +139,19 @@ function SupplierCollectionPage({ config }: { config: CollectionPageConfig }) {
     const term = search.trim().toLowerCase()
     return collectionProducts.filter((product) => {
       const categoryMatch = !currentFilter || matchesFilter(product, currentFilter)
-      const searchable = `${product.name} ${product.id} ${product.supplierProductId ?? ''} ${product.subcategory} ${product.description} ${product.occasions.join(' ')} ${(product.searchTags ?? []).join(' ')}`.toLowerCase()
+      const searchable = `${product.name} ${customerFacingProductId(product)} ${product.id} ${product.supplierProductId ?? ''} ${product.subcategory} ${product.description} ${product.occasions.join(' ')} ${(product.searchTags ?? []).join(' ')}`.toLowerCase()
       return categoryMatch && (!term || searchable.includes(term))
     })
   }, [collectionProducts, currentFilter, search])
+  const pageSize = 24
+  const pageCount = Math.max(1, Math.ceil(visibleProducts.length / pageSize))
+  const pageProducts = visibleProducts.slice((page - 1) * pageSize, page * pageSize)
+
+  useEffect(() => { setPage(1) }, [activeFilter, search, config.id])
 
   const browseFilter = (id: string) => {
     setActiveFilter(id)
+    setPage(1)
     document.getElementById('supplier-collection-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -194,15 +201,15 @@ function SupplierCollectionPage({ config }: { config: CollectionPageConfig }) {
     <section className="wrap supplier-catalogue-section" id="supplier-collection-catalogue">
       <SectionHeading kicker={config.catalogueKicker} title={config.catalogueHeading} text={`${config.catalogueDescription} ${collectionProducts.length} products to explore.`} />
       <div className="supplier-catalogue-controls">
-        <label className="bags-search supplier-search"><Search size={18} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={config.searchPlaceholder} aria-label={`Search ${config.label} products`} /></label>
-        <label className="supplier-filter-select"><span className="sr-only">Filter by collection</span><select value={activeFilter} onChange={(event) => setActiveFilter(event.target.value)}><option value="all">All {config.label.toLowerCase()}</option>{config.filters.map((filter) => <option key={filter.id} value={filter.id}>{filter.label}</option>)}</select></label>
+        <label className="bags-search supplier-search"><Search size={18} /><input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1) }} placeholder={config.searchPlaceholder} aria-label={`Search ${config.label} products`} /></label>
+        <label className="supplier-filter-select"><span className="sr-only">Filter by collection</span><select value={activeFilter} onChange={(event) => { setActiveFilter(event.target.value); setPage(1) }}><option value="all">All {config.label.toLowerCase()}</option>{config.filters.map((filter) => <option key={filter.id} value={filter.id}>{filter.label}</option>)}</select></label>
         <span className="supplier-result-count">{visibleProducts.length} {visibleProducts.length === 1 ? 'piece' : 'pieces'}</span>
       </div>
       <div className="bags-filter-chips supplier-filter-chips" aria-label={`Filter ${config.label} products`}>
-        <button type="button" className={activeFilter === 'all' ? 'is-selected' : ''} onClick={() => setActiveFilter('all')}>All styles</button>
-        {config.filters.map((filter) => <button type="button" key={filter.id} className={activeFilter === filter.id ? 'is-selected' : ''} onClick={() => setActiveFilter(filter.id)}>{filter.label}</button>)}
+        <button type="button" className={activeFilter === 'all' ? 'is-selected' : ''} onClick={() => { setActiveFilter('all'); setPage(1) }}>All styles</button>
+        {config.filters.map((filter) => <button type="button" key={filter.id} className={activeFilter === filter.id ? 'is-selected' : ''} onClick={() => { setActiveFilter(filter.id); setPage(1) }}>{filter.label}</button>)}
       </div>
-      {visibleProducts.length > 0 ? <div className="product-grid supplier-product-grid">{visibleProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div> : <div className="empty-panel"><Search size={24} /><h3>No pieces match that search.</h3><p>Try a different product name or choose another collection.</p><button type="button" className="button button-dark" onClick={() => { setSearch(''); setActiveFilter('all') }}>Show all products <ArrowRight size={15} /></button></div>}
+      {visibleProducts.length > 0 ? <><div className="product-grid supplier-product-grid">{pageProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div>{pageCount > 1 && <CataloguePagination page={page} pageCount={pageCount} productCount={visibleProducts.length} ariaLabel={`${config.label} catalogue pages`} targetId="supplier-collection-catalogue" onPageChange={setPage} />}</> : <div className="empty-panel"><Search size={24} /><h3>No pieces match that search.</h3><p>Try a different product name or choose another collection.</p><button type="button" className="button button-dark" onClick={() => { setSearch(''); setActiveFilter('all'); setPage(1) }}>Show all products <ArrowRight size={15} /></button></div>}
     </section>
 
     <section className="wrap bags-enquiry-banner supplier-enquiry-banner">

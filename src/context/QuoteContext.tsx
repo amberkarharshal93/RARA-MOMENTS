@@ -23,7 +23,7 @@ function readStoredLines(): QuoteLine[] {
     return parsed.filter((line): line is QuoteLine => Boolean(
       line && typeof line.productId === 'string' && products.some((product) => product.id === line.productId && product.active && product.quotationEligible)
       && Number.isFinite(line.quantity) && line.quantity > 0,
-    )).map((line) => ({ productId: line.productId, quantity: Math.floor(line.quantity) }))
+    )).map((line) => ({ productId: line.productId, quantity: Math.max(1, Math.floor(line.quantity)) }))
   } catch {
     return []
   }
@@ -48,9 +48,9 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
       return [...current, { productId, quantity: Math.max(1, quantity) }]
       })
     },
-    setQuantity: (productId, quantity) => setLines((current) => quantity < 1
-      ? current.filter((line) => line.productId !== productId)
-      : current.map((line) => line.productId === productId ? { ...line, quantity: Math.floor(quantity) } : line)),
+    setQuantity: (productId, quantity) => setLines((current) => current.map((line) => line.productId === productId
+      ? { ...line, quantity: Number.isFinite(quantity) ? Math.max(1, Math.floor(quantity)) : 1 }
+      : line)),
     remove: (productId) => setLines((current) => current.filter((line) => line.productId !== productId)),
     clear: () => setLines([]),
   }), [lines])

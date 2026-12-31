@@ -59,12 +59,12 @@ export const occasions = [
 export const quantityOptions = ['Just one', '2–10', '11–49', '50–99', '100+']
 
 export const corporateCollections = [
-  { id: 'diary', title: 'Diary', description: 'Supplier-listed diaries, notebooks and planners for everyday corporate gifting.' },
-  { id: 'pen', title: 'Pen', description: 'Supplier-listed pens and writing gifts from Gifts & Beyond.' },
-  { id: 'flask-mug', title: 'Flask & Mug', description: 'Supplier-listed flasks, bottles, mugs and travel drinkware.' },
-  { id: 'key-card-holder', title: 'Key & Card Holder', description: 'Supplier-listed keychains and card holders for corporate gifting.' },
+  { id: 'diary', title: 'Diary', description: 'Diaries, notebooks and planners for everyday corporate gifting.' },
+  { id: 'pen', title: 'Pen', description: 'Pens and writing gifts for corporate occasions.' },
+  { id: 'flask-mug', title: 'Flask & Mug', description: 'Flasks, bottles, mugs and travel drinkware.' },
+  { id: 'key-card-holder', title: 'Key & Card Holder', description: 'Keychains and card holders for corporate gifting.' },
   { id: 'new-joining-kit', title: 'New Joining Kit', description: 'Share a welcome-kit brief and ask RARA Moments to discuss suitable items, branding and packaging.' },
-  { id: 'executive-hampers', title: 'Executive Hampers', description: 'Supplier-listed executive gift sets and hampers, quoted on request.' },
+  { id: 'executive-hampers', title: 'Executive Hampers', description: 'Executive gift sets and hampers, quoted on request.' },
 ]
 
 // Relative paths keep product images working from the GitHub Pages subpath.
@@ -294,6 +294,67 @@ const hamperBasketProducts: Product[] = hamperBasketsSupplierCatalogue.map((prod
 // Each record maps to a supplier catalogue entry and a checked local image path.
 export const products: Product[] = [...corporateProducts, ...aakashBagProducts, ...bagsPdfProducts, ...babyKidsReturnGiftProducts, ...expandedReturnGiftProducts, ...hamperBasketProducts]
   .filter((product) => product.active && product.quotationEligible)
+
+const slugify = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const publicProductIds = new Map<string, string>()
+const publicIdCounts = new Map<string, number>()
+for (const product of products) {
+  const baseId = `rara-${slugify(`${product.category}-${product.name}`).slice(0, 80)}`
+  const occurrence = (publicIdCounts.get(baseId) ?? 0) + 1
+  publicIdCounts.set(baseId, occurrence)
+  publicProductIds.set(product.id, occurrence === 1 ? baseId : `${baseId}-${occurrence}`)
+}
+
+// Internal product IDs remain stable for routes, saved enquiry lists and source records.
+// Customer-facing IDs use RARA-owned, readable aliases instead of supplier prefixes.
+export function customerFacingProductId(product: Pick<Product, 'id'>) {
+  return publicProductIds.get(product.id) ?? `rara-${slugify(product.id)}`
+}
+
+const customerQuoteDescription = 'Request current product details and a personalised quotation from RARA Moments.'
+const genericSupplierDescriptionPatterns = [
+  /^Listed in the Gifts & Beyond supplier catalogue\. Request current details and a quote from RARA Moments\.$/i,
+  /^Supplier catalogue pages for .+?\. Ask us to confirm the design and current availability\.$/i,
+  /^.+?\.\s*Supplier-listed .+?;\s*request a quote to confirm the available design and details\.$/i,
+]
+
+export function customerFacingDescription(description: string) {
+  if (genericSupplierDescriptionPatterns.some((pattern) => pattern.test(description.trim()))) return customerQuoteDescription
+
+  return description
+    .replace(/shown in two supplier catalogue sizes/gi, 'shown in two sizes')
+    .replace(/Supplier use notes include/gi, 'Suggested uses include')
+    .replace(/Supplier page notes use for/gi, 'Suggested uses include')
+    .replace(/Supplier page notes that fabric designs may vary and lists it for/gi, 'Fabric designs may vary, and the product is listed for')
+    .replace(/The supplier page notes that/gi, 'The product details note that')
+    .replace(/Supplier page notes that/gi, 'The product details note that')
+    .replace(/Supplier page shows/gi, 'The product details show')
+    .replace(/the supplier page lists/gi, 'the product details list')
+    .replace(/The supplier describes its rangoli kit as including/gi, 'The rangoli kit includes')
+    .replace(/The supplier describes this hamper as including/gi, 'This hamper includes')
+    .replace(/the supplier catalogue describes/gi, 'the product details describe')
+    .replace(/the supplier catalogue lists/gi, 'the product details include')
+    .replace(/supplier catalogue describes/gi, 'product details describe')
+    .replace(/supplier catalogue lists/gi, 'product details include')
+    .replace(/the supplier page lists/gi, 'the product details include')
+    .replace(/the supplier lists/gi, 'the product details include')
+    .replace(/the supplier describes/gi, 'the product details describe')
+    .replace(/Supplier page lists/gi, 'Listed uses include')
+    .replace(/Supplier lists it for/gi, 'Suggested uses include')
+    .replace(/Supplier lists/gi, 'Product details include')
+    .replace(/described by the supplier/gi, 'described in the product details')
+    .replace(/listed in Miniwrap[’']s (?:product |stationery |Toys & Games |school bags )?catalogue/gi, '')
+    .replace(/shown in Ratna Handicrafts[’'] (?:supplier )?gallery/gi, 'shown in the collection')
+    .replace(/Ratna Handicrafts[’']s supplier gallery/gi, 'the collection')
+    .replace(/Ratna Handicrafts describes its rangoli kit as including/gi, 'The rangoli kit includes')
+    .replace(/Ratna Handicrafts[’'] gallery/gi, 'the collection')
+    .replace(/the supplier/gi, 'the product details')
+    .replace(/supplier-listed/gi, '')
+    .replace(/supplier catalogue/gi, 'product details')
+    .replace(/\s+\./g, '.')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+}
 
 export const categoryImage = (category: string) => {
   const collection = collectionDefinitions.find((item) => item.label === category)
