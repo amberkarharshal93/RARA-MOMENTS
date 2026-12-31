@@ -66,7 +66,10 @@ export function Header() {
     <header className="site-header">
       <div className="header-inner">
         <button className="icon-button mobile-menu-button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-        <Link to="/" className="brand-lockup" aria-label="RARA Moments home"><img src={imageUrl('rara-moments-logo.jpeg')} alt="RARA Moments complete logo, Wrapped with Grace" /></Link>
+        <Link to="/" className="brand-lockup" aria-label="RARA Moments home">
+          <img src={imageUrl('rara-moments-logo.jpeg')} alt="Official RARA Moments logo artwork with Wrapped with Grace tagline" />
+          <span className="header-brand-copy"><b>RARAMOMENTS</b><small>Wrapped with Grace</small></span>
+        </Link>
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
           <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
           <NavLink to="/corporate" onClick={closeMenu}>Corporate Gifts</NavLink>

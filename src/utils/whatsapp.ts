@@ -20,6 +20,7 @@ export function productEnquiryMessage(product: { name: string; id: string }, qua
 }
 
 export function openWhatsApp(message: string) {
+  try { sessionStorage.setItem('rara:enquiry-started', '1') } catch { /* Continue opening WhatsApp if session storage is unavailable. */ }
   window.open(whatsappHref(message), '_blank', 'noopener,noreferrer')
 }
 

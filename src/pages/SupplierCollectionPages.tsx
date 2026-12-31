@@ -84,7 +84,7 @@ const returnGiftsPage: CollectionPageConfig = {
     { id: 'pouches', label: 'Potlis & pouches', subcategories: ['Potlis and Pouches'], preferredProductId: 'cg-festive-coin-pouch-set' },
     { id: 'traditional', label: 'Traditional keepsakes', subcategories: ['Traditional Indian Gifts', 'Traditional Gift Sets', 'Decorative Gift Items'], preferredProductId: 'cg-minakari-chowki' },
   ],
-  searchPlaceholder: 'Search by gift, occasion, supplier reference or product ID',
+  searchPlaceholder: 'Search by gift, occasion or product ID',
   catalogueKicker: 'RETURN GIFTS CATALOGUE',
   catalogueHeading: 'Choose a thoughtful thank you.',
   catalogueDescription: 'Browse occasion gifts and supplier-listed designs. Product details and quotation are confirmed with you.',

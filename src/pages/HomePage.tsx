@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, MessageCircle, X } from 'lucide-react'
 import { categories, categoryImage, products } from '../data/catalog'
 import { ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
 import { whatsappHref, whatsappLink } from '../utils/whatsapp'
@@ -14,22 +14,109 @@ const googleReviews = [
 ]
 
 function WhatsAppFollowUpOptIn() {
+  const requestKey = 'rara:whatsapp-follow-up-draft'
+  const enquiryKey = 'rara:enquiry-started'
+  const [isOpen, setIsOpen] = useState(false)
+  const [countryCode, setCountryCode] = useState('+91')
+  const [phone, setPhone] = useState('')
   const [consented, setConsented] = useState(false)
-  const [opened, setOpened] = useState(false)
-  const requestMessage = 'Hello RARA Moments! I consent to receive one WhatsApp follow-up with gifting ideas from RARA Moments. I understand I can opt out by replying STOP.'
+  const [draftOpened, setDraftOpened] = useState(() => {
+    try { return Boolean(sessionStorage.getItem(requestKey)) } catch { return false }
+  })
 
-  return <section className="follow-up-opt-in wrap" aria-labelledby="follow-up-heading">
-    <div className="follow-up-copy">
-      <span className="eyebrow">A LITTLE HELP, IF YOU’D LIKE IT</span>
-      <h2 id="follow-up-heading">A thoughtful nudge<br /><em>for your next celebration.</em></h2>
-      <p>Ask RARA Moments to follow up once with gifting ideas. Browsing the website alone never sends a WhatsApp message.</p>
-    </div>
-    <div className="follow-up-action">
-      <label className="follow-up-consent"><input type="checkbox" checked={consented} onChange={(event) => setConsented(event.target.checked)} /><span>I agree to receive one WhatsApp follow-up from RARA Moments. I can opt out by replying STOP.</span></label>
-      <button className="button button-dark" type="button" disabled={!consented} onClick={() => { window.open(whatsappHref(requestMessage), '_blank', 'noopener,noreferrer'); setOpened(true) }}><MessageCircle size={16} /> Prepare my opt-in in WhatsApp</button>
-      <small>{opened ? 'WhatsApp is open. Tap Send there to complete your request.' : 'You’ll review and send the request yourself in WhatsApp.'}</small>
-    </div>
-  </section>
+  useEffect(() => {
+    const hasSessionFlag = (key: string) => {
+      try { return Boolean(sessionStorage.getItem(key)) } catch { return false }
+    }
+    let timer: number | undefined
+    const markWhatsAppEnquiry = (event: MouseEvent) => {
+      const target = event.target
+      if (!(target instanceof Element) || !target.closest('a[href*="wa.me"]')) return
+      if (timer !== undefined) window.clearTimeout(timer)
+      try { sessionStorage.setItem(enquiryKey, '1') } catch { /* WhatsApp still opens if storage is unavailable. */ }
+      setIsOpen(false)
+    }
+    document.addEventListener('click', markWhatsAppEnquiry, true)
+    if (!hasSessionFlag(requestKey) && !hasSessionFlag(enquiryKey) && !hasSessionFlag('rara:whatsapp-opt-in-dismissed')) {
+      try { sessionStorage.setItem('rara:eligible-browsing-session', new Date().toISOString()) } catch { /* This is only an in-browser session marker. */ }
+      timer = window.setTimeout(() => setIsOpen(true), 12000)
+      return () => { if (timer !== undefined) window.clearTimeout(timer); document.removeEventListener('click', markWhatsAppEnquiry, true) }
+    }
+    return () => document.removeEventListener('click', markWhatsAppEnquiry, true)
+  }, [])
+
+  useEffect(() => {
+    if (!isOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') dismiss() }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', closeOnEscape) }
+  }, [isOpen])
+
+  const dismiss = () => {
+    try { sessionStorage.setItem('rara:whatsapp-opt-in-dismissed', '1') } catch { /* The popup can still be dismissed without storage. */ }
+    setIsOpen(false)
+  }
+
+  const submitOptIn = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (draftOpened) return
+    const phoneDigits = phone.replace(/\D/g, '')
+    if (!consented || phoneDigits.length < 7 || phoneDigits.length > 15) return
+    const consentedAt = new Date().toISOString()
+    const customerNumber = `${countryCode}${phoneDigits}`
+    const approvedFollowUp = 'Every occasion deserves a thoughtful touch. ✨\n\nThank you for exploring RARA Moments.\n\nIf you haven\'t found exactly what you\'re looking for, we\'d be delighted to help you discover something beautiful for your special occasion.\n\nLet\'s make your celebrations a little more memorable. 💝\n\nWrapped with Grace, always. ✨'
+    const requestMessage = [
+      'Hello RARA Moments,',
+      '',
+      'Please record my request for one WhatsApp gifting follow-up.',
+      `My WhatsApp number: ${customerNumber}`,
+      'I explicitly consent to receive one WhatsApp follow-up from RARA Moments and understand that I can opt out by replying STOP.',
+      `Consent timestamp (UTC): ${consentedAt}`,
+      '',
+      'Requested follow-up message:',
+      approvedFollowUp,
+    ].join('\n')
+    try {
+      sessionStorage.setItem(requestKey, consentedAt)
+      sessionStorage.setItem(enquiryKey, '1')
+    } catch { /* The customer can still send the consent request in WhatsApp. */ }
+    window.open(whatsappHref(requestMessage), '_blank', 'noopener,noreferrer')
+    setDraftOpened(true)
+    setIsOpen(false)
+  }
+
+  return <>
+    <section className="follow-up-opt-in wrap" aria-labelledby="follow-up-heading">
+      <div className="follow-up-copy">
+        <span className="eyebrow">A LITTLE HELP, IF YOU’D LIKE IT</span>
+        <h2 id="follow-up-heading">Stay Connected with<br /><em>RARA Moments ✨</em></h2>
+        <p>Discover thoughtful gifting ideas, special collections and inspiration for every celebration.</p>
+      </div>
+      <div className="follow-up-action">
+        <p className="follow-up-summary">Choose whether you would like one WhatsApp follow-up from RARA Moments.</p>
+        <button className="button button-dark" type="button" onClick={() => setIsOpen(true)}><MessageCircle size={16} /> {draftOpened ? 'Request another follow-up' : 'Choose WhatsApp updates'}</button>
+        <small>{draftOpened ? 'Your request is in a WhatsApp draft. Tap Send there; RARA Moments will reply manually.' : 'Browsing the site never sends a WhatsApp message.'}</small>
+      </div>
+    </section>
+    {isOpen && <div className="marketing-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) dismiss() }}>
+      <section className="marketing-dialog" role="dialog" aria-modal="true" aria-labelledby="marketing-dialog-heading" aria-describedby="marketing-dialog-copy">
+        <button className="marketing-dialog-close" type="button" aria-label="Dismiss WhatsApp updates" onClick={dismiss}><X size={19} /></button>
+        <span className="eyebrow">RARA MOMENTS · WRAPPED WITH GRACE</span>
+        <h2 id="marketing-dialog-heading">Stay Connected with RARA Moments ✨</h2>
+        <p id="marketing-dialog-copy">Discover thoughtful gifting ideas, special collections and inspiration for every celebration.</p>
+        <form className="marketing-opt-in-form" onSubmit={submitOptIn}>
+          <label className="marketing-phone-label">WhatsApp number
+        <span className="marketing-phone-input"><select aria-label="Country calling code" value={countryCode} onChange={(event) => setCountryCode(event.target.value)}><option value="+91">India (+91)</option><option value="+1">US / Canada (+1)</option><option value="+44">United Kingdom (+44)</option><option value="+61">Australia (+61)</option><option value="+65">Singapore (+65)</option><option value="+971">United Arab Emirates (+971)</option><option value="+49">Germany (+49)</option><option value="+33">France (+33)</option></select><input required type="tel" inputMode="tel" autoComplete="tel-national" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Your number" aria-label="WhatsApp phone number" pattern="[0-9()+ -]{7,18}" title="Enter 7 to 18 digits, spaces, parentheses or plus signs." minLength={7} maxLength={18} /></span>
+          </label>
+          <label className="follow-up-consent marketing-consent"><input type="checkbox" checked={consented} onChange={(event) => setConsented(event.target.checked)} /><span>I agree to receive one WhatsApp follow-up from RARA Moments. I understand I can reply STOP to unsubscribe.</span></label>
+          <p className="marketing-automation-note">Your consent request opens as a WhatsApp draft. Tap Send to submit it. Automated follow-ups are not connected on this website.</p>
+          <div className="marketing-dialog-actions"><button className="button button-dark" type="submit" disabled={!consented || draftOpened}><MessageCircle size={16} /> {draftOpened ? 'Request already prepared' : 'Subscribe via WhatsApp'}</button><button className="button button-soft" type="button" onClick={dismiss}>Dismiss</button></div>
+        </form>
+      </section>
+    </div>}
+  </>
 }
 
 const collectionDetails: Record<string, { supplier: string; path: string; summary: string }> = {
@@ -75,7 +162,7 @@ export function HomePage() {
         <div className="category-grid">{categories.map((item, index) => { const photo = categoryImage(item); const details = collectionDetails[item]; return <Link key={item} className={`category-card category-card-${index + 1}`} to={details.path}>{photo && <img src={photo} alt={`${item}: supplier catalogue example`} loading="lazy" decoding="async" />}<span className="category-overlay"></span><span className="category-index">0{index + 1}</span><span className="category-copy"><small>{details.supplier}</small><b>{item}</b></span><span className="category-arrow"><ArrowUpRight size={17} /></span></Link> })}</div>
       </section>
 
-      <section className="featured-section wrap section-space"><SectionHeading kicker="A FEW CATALOGUE STARTING POINTS" title="Thoughtful finds, chosen with care." text="Open a product to view its supplier reference, available images and enquiry details." link="See all products" to="/shop" /><div className="product-grid featured-grid">{featuredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div></section>
+      <section className="featured-section wrap section-space"><SectionHeading kicker="A FEW CATALOGUE STARTING POINTS" title="Thoughtful finds, chosen with care." text="Open a product to view available images and enquiry details." link="See all products" to="/shop" /><div className="product-grid featured-grid">{featuredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div></section>
 
       <section className="customer-love-section wrap section-space" aria-labelledby="customer-love-heading">
         <div className="customer-love-heading">

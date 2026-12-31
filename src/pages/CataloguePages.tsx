@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type TouchEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ArrowRight, Check, Minus, Plus, Search, Sparkles, Trash2, X } from 'lucide-react'
 import { categories, collectionDefinitions, imageUrl, occasions, products } from '../data/catalog'
@@ -69,26 +69,65 @@ export function OccasionPage() {
 export function ProductPage() {
   const { id = '' } = useParams()
   const product = products.find((item) => item.id === id)
+  const productImages = product ? [product.image, ...(product.additionalImages ?? [])].filter((image): image is string => Boolean(image)) : []
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
-  const [zoomedImage, setZoomedImage] = useState('')
+  const [zoomedImageIndex, setZoomedImageIndex] = useState<number | null>(null)
+  const [zoomLevel, setZoomLevel] = useState(1)
+  const pinchStartRef = useRef<{ distance: number; zoom: number } | null>(null)
+  const closeLightboxRef = useRef<HTMLButtonElement | null>(null)
+  const restoreFocusRef = useRef<HTMLElement | null>(null)
   const { add } = useQuote()
   useEffect(() => {
-    if (!zoomedImage) return
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setZoomedImage('') }
+    if (zoomedImageIndex === null) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setZoomedImageIndex(null)
+      else if (event.key === 'ArrowLeft' && productImages.length > 1) setZoomedImageIndex((index) => index === null ? null : (index - 1 + productImages.length) % productImages.length)
+      else if (event.key === 'ArrowRight' && productImages.length > 1) setZoomedImageIndex((index) => index === null ? null : (index + 1) % productImages.length)
+      else if ((event.key === '+' || event.key === '=') && zoomLevel < 3) setZoomLevel((level) => Math.min(3, level + 0.5))
+      else if (event.key === '-' && zoomLevel > 1) setZoomLevel((level) => Math.max(1, level - 0.5))
+    }
     document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [zoomedImageIndex, productImages.length, zoomLevel])
+  const isLightboxOpen = zoomedImageIndex !== null
+  useEffect(() => {
+    if (!isLightboxOpen) return
+    const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => { document.removeEventListener('keydown', closeOnEscape); document.body.style.overflow = '' }
-  }, [zoomedImage])
+    closeLightboxRef.current?.focus()
+    return () => {
+      document.body.style.overflow = previousOverflow
+      restoreFocusRef.current?.focus()
+    }
+  }, [isLightboxOpen])
+  useEffect(() => { setZoomLevel(1); pinchStartRef.current = null }, [zoomedImageIndex])
   if (!product) return <main className="wrap not-found"><Seo title="Gift not found" description="Browse thoughtful gifts from RARA Moments." /><span className="eyebrow">A LITTLE DETOUR</span><h1>This gift is still being wrapped.</h1><Link to="/shop" className="button button-dark">Back to the collection <ArrowRight size={15} /></Link></main>
   const related = products.filter((item) => item.id !== product.id && (item.category === product.category || item.occasions.some((occasion) => product.occasions.includes(occasion)))).slice(0, 4)
   const enquiryHref = whatsappHref(productEnquiryMessage(product, quantity))
+  const openImage = (index: number) => {
+    restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    setZoomedImageIndex(index)
+  }
+  const closeImage = () => setZoomedImageIndex(null)
+  const moveImage = (direction: number) => setZoomedImageIndex((index) => index === null || productImages.length < 2 ? index : (index + direction + productImages.length) % productImages.length)
+  const handlePinchStart = (event: TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length === 2) {
+      const distance = Math.hypot(event.touches[0].clientX - event.touches[1].clientX, event.touches[0].clientY - event.touches[1].clientY)
+      pinchStartRef.current = { distance, zoom: zoomLevel }
+    }
+  }
+  const handlePinchMove = (event: TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length !== 2 || !pinchStartRef.current) return
+    const distance = Math.hypot(event.touches[0].clientX - event.touches[1].clientX, event.touches[0].clientY - event.touches[1].clientY)
+    setZoomLevel(Math.max(1, Math.min(3, pinchStartRef.current.zoom * distance / pinchStartRef.current.distance)))
+  }
   return <main className="page-main product-detail-page"><Seo title={product.name} description={`${product.description} Ask RARA Moments for price and current availability.`} />
     <div className="wrap crumb product-crumb"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><span>{product.name}</span></div>
     <section className="wrap product-detail">
       <div className="product-detail-image">
         {product.image && product.imageQualityStatus !== 'low-resolution-review' ? (
-          <button className="product-image-zoom-trigger" type="button" aria-label={'View full-size image of ' + product.name} onClick={() => setZoomedImage(product.image)}>
+          <button className="product-image-zoom-trigger" type="button" aria-label={'View full-size image of ' + product.name} onClick={() => openImage(0)}>
             <ProductVisual product={product} priority />
           </button>
         ) : (
@@ -97,7 +136,7 @@ export function ProductPage() {
         {product.image && <span className="image-label">{product.imageQualityStatus === 'low-resolution-review' ? 'Catalogue preview' : 'Catalogue photograph · select to enlarge'}</span>}
         {product.additionalImages && product.additionalImages.length > 0 && (
           <div className="product-image-gallery" aria-label={product.name + ' additional product images'}>
-            {product.additionalImages.map((image, index) => <img key={image} src={image} alt={product.name + ', additional view ' + (index + 2)} loading="lazy" decoding="async" />)}
+            {product.additionalImages.map((image, index) => { const imageIndex = (product.image ? 1 : 0) + index; return <button key={`${image}-${index}`} type="button" className="product-gallery-thumb" aria-label={`Enlarge ${product.name}, image ${imageIndex + 1}`} onClick={() => openImage(imageIndex)}><img src={image} alt="" loading="lazy" decoding="async" /></button> })}
           </div>
         )}
       </div>
@@ -115,8 +154,6 @@ export function ProductPage() {
         <div className="detail-rule"></div>
         <div className="detail-meta"><span>Product ID</span><b>{product.id}</b></div>
         <div className="detail-meta"><span>Price</span><b>Price on request</b></div>
-        {product.sourceReference && <div className="detail-meta"><span>Catalogue reference</span><b>{product.sourceReference}</b></div>}
-        {product.supplierUrl && <div className="detail-meta"><span>Supplier listing</span><a href={product.supplierUrl} target="_blank" rel="noreferrer">View source product <ArrowRight size={13} /></a></div>}
         <p className="detail-context">We’ll confirm product details, quantity and pricing with you.</p>
         <label className="quantity-label">Quantity
           <div className="quantity-stepper">
@@ -132,10 +169,19 @@ export function ProductPage() {
         <div className="occasion-tags">{product.occasions.map((tag) => <Link key={tag} to={'/occasions?occasion=' + encodeURIComponent(tag)}>{tag}</Link>)}</div>
       </div>
     </section>
-    {zoomedImage && (
-      <div className="product-image-lightbox" role="dialog" aria-modal="true" aria-label={'Full-size product image of ' + product.name} onClick={() => setZoomedImage('')}>
-        <button type="button" className="lightbox-close" aria-label="Close enlarged product image" onClick={() => setZoomedImage('')}><X size={22} /></button>
-        <img src={zoomedImage} alt={product.name + ', full-size catalogue photograph'} onClick={(event) => event.stopPropagation()} />
+    {zoomedImageIndex !== null && productImages[zoomedImageIndex] && (
+      <div className="product-image-lightbox" role="dialog" aria-modal="true" aria-label={'Full-size product images of ' + product.name} onClick={closeImage}>
+        <button ref={closeLightboxRef} type="button" className="lightbox-close" aria-label="Close enlarged product images" onClick={(event) => { event.stopPropagation(); closeImage() }}><X size={22} /></button>
+        {productImages.length > 1 && <button type="button" className="lightbox-nav lightbox-previous" aria-label="Previous product image" onClick={(event) => { event.stopPropagation(); moveImage(-1) }}><ArrowRight size={20} /></button>}
+        <div className="lightbox-image-viewport" onClick={(event) => event.stopPropagation()} onTouchStart={handlePinchStart} onTouchMove={handlePinchMove} onTouchEnd={(event) => { if (event.touches.length < 2) pinchStartRef.current = null }} onWheel={(event) => setZoomLevel((level) => Math.max(1, Math.min(3, level - Math.sign(event.deltaY) * 0.25)))}>
+          <img src={productImages[zoomedImageIndex]} alt={`${product.name}, image ${zoomedImageIndex + 1} of ${productImages.length}`} style={{ transform: `scale(${zoomLevel})` }} onDoubleClick={() => setZoomLevel((level) => level > 1 ? 1 : 2)} draggable={false} />
+        </div>
+        {productImages.length > 1 && <button type="button" className="lightbox-nav lightbox-next" aria-label="Next product image" onClick={(event) => { event.stopPropagation(); moveImage(1) }}><ArrowRight size={20} /></button>}
+        <div className="lightbox-controls" onClick={(event) => event.stopPropagation()}>
+          <button type="button" aria-label="Zoom out" disabled={zoomLevel <= 1} onClick={() => setZoomLevel((level) => Math.max(1, level - 0.5))}>−</button>
+          <span>{Math.round(zoomLevel * 100)}%{productImages.length > 1 ? ` · ${zoomedImageIndex + 1} of ${productImages.length}` : ''}</span>
+          <button type="button" aria-label="Zoom in" disabled={zoomLevel >= 3} onClick={() => setZoomLevel((level) => Math.min(3, level + 0.5))}>+</button>
+        </div>
       </div>
     )}
     <section className="wrap related-products"><SectionHeading kicker="YOU MAY ALSO LIKE" title="Keep exploring." link="See all gifts" /><div className="product-grid">{related.map((item) => <ProductCard key={item.id} product={item} compact />)}</div></section>
