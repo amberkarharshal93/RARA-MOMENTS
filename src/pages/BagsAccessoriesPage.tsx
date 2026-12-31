@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowDown, ArrowRight, Search, Sparkles } from 'lucide-react'
-import { customerFacingProductId, products } from '../data/catalog'
+import { customerFacingProductId, customerFacingProductName, products } from '../data/catalog'
 import { CataloguePagination, ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
 
 const bagProducts = products.filter((product) => product.collectionIds?.includes('bags-accessories'))
@@ -51,7 +51,7 @@ export function BagsAccessoriesPage() {
           <div className="bags-hero-signoff">Wrapped with Grace <span>·</span> Handcrafted with Love</div>
         </div>
         <div className="bags-hero-art" aria-label="Featured RARA Moments bags and accessories">
-          <div className="bags-hero-main-photo"><img src={heroProduct.image} alt={`${heroProduct.name} from the RARA Moments catalogue`} fetchPriority="high" /></div>
+          <div className="bags-hero-main-photo"><img src={heroProduct.image} alt={`${customerFacingProductName(heroProduct)} from the RARA Moments catalogue`} fetchPriority="high" /></div>
           <div className="bags-hero-small-photo"><img src={secondHeroProduct.image} alt={`${secondHeroProduct.name} from the RARA Moments catalogue`} /></div>
           <span className="bags-hero-note">A thoughtful detail<br />for every moment</span>
           <span className="bags-hero-orbit bags-hero-orbit-one"></span><span className="bags-hero-orbit bags-hero-orbit-two"></span>

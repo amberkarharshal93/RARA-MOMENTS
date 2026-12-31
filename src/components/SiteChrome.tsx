@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
 import { ArrowRight, Menu, MessageCircle, Minus, Plus, Search, ShoppingBag, Sparkles, X } from 'lucide-react'
-import { categories, customerFacingDescription, customerFacingProductId, imageUrl, type Product } from '../data/catalog'
+import { categories, customerFacingDescription, customerFacingProductId, customerFacingProductName, imageUrl, type Product } from '../data/catalog'
 import { useQuote } from '../context/QuoteContext'
 import { productEnquiryMessage, whatsappHref, whatsappLink } from '../utils/whatsapp'
 
@@ -162,8 +162,9 @@ export function Header() {
 }
 
 export function ProductVisual({ product, priority = false }: { product: Product; priority?: boolean }) {
-  if (product.image) return <img src={product.image} alt={product.name} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" />
-  return <div className="product-image-pending" role="img" aria-label={`${product.name}; image preview not available`}>
+  const name = customerFacingProductName(product)
+  if (product.image) return <img src={product.image} alt={name} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" />
+  return <div className="product-image-pending" role="img" aria-label={`${name}; image preview not available`}>
     <Sparkles size={24} aria-hidden="true" />
     <span>Product image</span>
     <small>Preview not available</small>
@@ -178,15 +179,16 @@ export function ProductCard({ product, compact = false }: { product: Product; co
     setAdded(true)
     window.setTimeout(() => setAdded(false), 1300)
   }
+  const name = customerFacingProductName(product)
   const directEnquiry = whatsappHref(productEnquiryMessage(product))
   return <article className={`product-card ${compact ? 'product-card-compact' : ''}`}>
-    <Link className="product-image-wrap" to={`/products/${customerFacingProductId(product)}`} aria-label={`View details for ${product.name}`}>
+    <Link className="product-image-wrap" to={`/products/${customerFacingProductId(product)}`} aria-label={`View details for ${name}`}>
       <ProductVisual product={product} />
       {product.image && <span className="image-label">{product.imageQualityStatus === 'low-resolution-review' ? 'Catalogue preview' : 'Catalogue photograph'}</span>}
     </Link>
     <div className="product-card-copy">
       <span className="eyebrow product-category">{product.category}{product.subcategory ? ` · ${product.subcategory}` : ''}</span>
-      <Link to={`/products/${customerFacingProductId(product)}`} className="product-name">{product.name}</Link>
+      <Link to={`/products/${customerFacingProductId(product)}`} className="product-name">{name}</Link>
       {!compact && product.description && <p>{customerFacingDescription(product.description)}</p>}
       <div className="product-card-price">Price on Request</div>
       {product.occasions.length > 0 && <div className="product-card-tags" aria-label="Suitable occasions">{product.occasions.slice(0, 3).map((occasion) => <span key={occasion}>{occasion}</span>)}</div>}

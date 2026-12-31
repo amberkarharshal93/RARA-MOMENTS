@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowDown, ArrowRight, ArrowUpRight, Search, Sparkles } from 'lucide-react'
-import { customerFacingProductId, products, type Product } from '../data/catalog'
+import { customerFacingProductId, customerFacingProductName, products, type Product } from '../data/catalog'
 import { CataloguePagination, ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
 
 type CollectionFilter = {
@@ -170,7 +170,7 @@ function SupplierCollectionPage({ config }: { config: CollectionPageConfig }) {
         </div>
         <div className="crumb"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><span>{config.label}</span></div>
       </div>
-      <div className="page-hero-art"><img src={heroProduct.image} alt={`${heroProduct.name} from the ${config.label} catalogue`} fetchPriority="high" decoding="async" /></div>
+      <div className="page-hero-art"><img src={heroProduct.image} alt={`${customerFacingProductName(heroProduct)} from the ${config.label} catalogue`} fetchPriority="high" decoding="async" /></div>
     </section>
 
     <section className="wrap supplier-category-section">

@@ -1,4 +1,4 @@
-import { customerFacingProductId } from '../data/catalog'
+import { customerFacingProductId, customerFacingProductName } from '../data/catalog'
 
 export const whatsappBusinessNumber = '919870687792'
 
@@ -9,11 +9,12 @@ export function whatsappHref(message: string) {
 export function productEnquiryMessage(product: { name: string; id: string }, quantity: number | string = 'Please advise') {
   const siteBase = `${window.location.origin}${window.location.pathname}`
   const productId = customerFacingProductId(product)
+  const productName = customerFacingProductName(product)
   return [
     'Hello RARA Moments!',
     '',
     'I am interested in:',
-    `Product: ${product.name}`,
+    `Product: ${productName}`,
     `Product ID: ${productId}`,
     `Product page: ${siteBase}#/products/${encodeURIComponent(productId)}`,
     `Quantity: ${quantity}`,

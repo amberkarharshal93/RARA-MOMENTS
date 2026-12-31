@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type TouchEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ArrowRight, Check, Search, Sparkles, Trash2, X } from 'lucide-react'
-import { categories, collectionDefinitions, customerFacingDescription, customerFacingProductId, imageUrl, occasions, products } from '../data/catalog'
+import { categories, collectionDefinitions, customerFacingDescription, customerFacingProductId, customerFacingProductName, imageUrl, occasions, products } from '../data/catalog'
 import { useQuote } from '../context/QuoteContext'
 import { CataloguePagination, ProductCard, ProductVisual, QuantityStepper, SectionHeading, Seo } from '../components/SiteChrome'
 import { openWhatsApp, productEnquiryMessage, whatsappHref } from '../utils/whatsapp'
@@ -123,13 +123,14 @@ export function ProductPage() {
     setZoomLevel(Math.max(1, Math.min(3, pinchStartRef.current.zoom * distance / pinchStartRef.current.distance)))
   }
   const publicId = customerFacingProductId(product)
+  const publicName = customerFacingProductName(product)
   const publicDescription = customerFacingDescription(product.description)
-  return <main className="page-main product-detail-page"><Seo title={product.name} description={`${publicDescription} Ask RARA Moments for price and current availability.`} />
-    <div className="wrap crumb product-crumb"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><span>{product.name}</span></div>
+  return <main className="page-main product-detail-page"><Seo title={publicName} description={`${publicDescription} Ask RARA Moments for price and current availability.`} />
+    <div className="wrap crumb product-crumb"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><span>{publicName}</span></div>
     <section className="wrap product-detail">
       <div className="product-detail-image">
         {product.image && product.imageQualityStatus !== 'low-resolution-review' ? (
-          <button className="product-image-zoom-trigger" type="button" aria-label={'View full-size image of ' + product.name} onClick={() => openImage(0)}>
+          <button className="product-image-zoom-trigger" type="button" aria-label={'View full-size image of ' + publicName} onClick={() => openImage(0)}>
             <ProductVisual product={product} priority />
           </button>
         ) : (
@@ -137,14 +138,14 @@ export function ProductPage() {
         )}
         {product.image && <span className="image-label">{product.imageQualityStatus === 'low-resolution-review' ? 'Catalogue preview' : 'Catalogue photograph · select to enlarge'}</span>}
         {product.additionalImages && product.additionalImages.length > 0 && (
-          <div className="product-image-gallery" aria-label={product.name + ' additional product images'}>
-            {product.additionalImages.map((image, index) => { const imageIndex = (product.image ? 1 : 0) + index; return <button key={`${image}-${index}`} type="button" className="product-gallery-thumb" aria-label={`Enlarge ${product.name}, image ${imageIndex + 1}`} onClick={() => openImage(imageIndex)}><img src={image} alt="" loading="lazy" decoding="async" /></button> })}
+          <div className="product-image-gallery" aria-label={publicName + ' additional product images'}>
+            {product.additionalImages.map((image, index) => { const imageIndex = (product.image ? 1 : 0) + index; return <button key={`${image}-${index}`} type="button" className="product-gallery-thumb" aria-label={`Enlarge ${publicName}, image ${imageIndex + 1}`} onClick={() => openImage(imageIndex)}><img src={image} alt="" loading="lazy" decoding="async" /></button> })}
           </div>
         )}
       </div>
       <div className="product-detail-copy">
         <span className="eyebrow">{product.category.toUpperCase()}{product.subcategory ? ' · ' + product.subcategory.toUpperCase() : ''}</span>
-        <h1>{product.name}</h1>
+        <h1>{publicName}</h1>
         {publicDescription && <p className="product-detail-description">{publicDescription}</p>}
         {product.verifiedSpecifications && product.verifiedSpecifications.length > 0 && (
           <section className="verified-product-specs" aria-label="Verified product details">
@@ -168,11 +169,11 @@ export function ProductPage() {
       </div>
     </section>
     {zoomedImageIndex !== null && productImages[zoomedImageIndex] && (
-      <div className="product-image-lightbox" role="dialog" aria-modal="true" aria-label={'Full-size product images of ' + product.name} onClick={closeImage}>
+      <div className="product-image-lightbox" role="dialog" aria-modal="true" aria-label={'Full-size product images of ' + publicName} onClick={closeImage}>
         <button ref={closeLightboxRef} type="button" className="lightbox-close" aria-label="Close enlarged product images" onClick={(event) => { event.stopPropagation(); closeImage() }}><X size={22} /></button>
         {productImages.length > 1 && <button type="button" className="lightbox-nav lightbox-previous" aria-label="Previous product image" onClick={(event) => { event.stopPropagation(); moveImage(-1) }}><ArrowRight size={20} /></button>}
         <div className="lightbox-image-viewport" onClick={(event) => event.stopPropagation()} onTouchStart={handlePinchStart} onTouchMove={handlePinchMove} onTouchEnd={(event) => { if (event.touches.length < 2) pinchStartRef.current = null }} onWheel={(event) => setZoomLevel((level) => Math.max(1, Math.min(3, level - Math.sign(event.deltaY) * 0.25)))}>
-          <img src={productImages[zoomedImageIndex]} alt={`${product.name}, image ${zoomedImageIndex + 1} of ${productImages.length}`} style={{ transform: `scale(${zoomLevel})` }} onDoubleClick={() => setZoomLevel((level) => level > 1 ? 1 : 2)} draggable={false} />
+          <img src={productImages[zoomedImageIndex]} alt={`${publicName}, image ${zoomedImageIndex + 1} of ${productImages.length}`} style={{ transform: `scale(${zoomLevel})` }} onDoubleClick={() => setZoomLevel((level) => level > 1 ? 1 : 2)} draggable={false} />
         </div>
         {productImages.length > 1 && <button type="button" className="lightbox-nav lightbox-next" aria-label="Next product image" onClick={(event) => { event.stopPropagation(); moveImage(1) }}><ArrowRight size={20} /></button>}
         <div className="lightbox-controls" onClick={(event) => event.stopPropagation()}>
@@ -197,7 +198,7 @@ export function QuotePage() {
     event.preventDefault()
     const siteBase = `${window.location.origin}${window.location.pathname}`
     const selected = items.map(({ product, quantity }, index) => product
-      ? `${index + 1}. ${product.name} (ID: ${customerFacingProductId(product)}) — Quantity: ${quantity}\n   ${siteBase}#/products/${encodeURIComponent(customerFacingProductId(product))}`
+      ? `${index + 1}. ${customerFacingProductName(product)} (ID: ${customerFacingProductId(product)}) — Quantity: ${quantity}\n   ${siteBase}#/products/${encodeURIComponent(customerFacingProductId(product))}`
       : '').filter(Boolean).join('\n')
     openWhatsApp([
       'Hello RARA Moments!',
@@ -214,7 +215,7 @@ export function QuotePage() {
   return <main className="page-main quote-page"><Seo title="Your Enquiry List" description="Review your selected gifts and send one combined WhatsApp enquiry to RARA Moments." />
     <section className="page-hero page-hero-simple"><div className="wrap"><span className="eyebrow">YOUR PRODUCT SELECTION</span><h1>Your enquiry, <em>your way.</em></h1><p>Bring a few favourites together and ask RARA Moments about price, availability and delivery.</p><div className="crumb"><Link to="/">Home</Link><span>/</span><span>Enquiry list</span></div></div></section>
     <section className="wrap quote-layout"><div className="quote-items-panel"><div className="quote-panel-heading"><div><span className="eyebrow">YOUR ENQUIRY LIST</span><h2>{items.length} {items.length === 1 ? 'product' : 'products'} · {totalQuantity} {totalQuantity === 1 ? 'item' : 'items'}</h2></div>{items.length > 0 && <button className="clear-button" onClick={clear}><Trash2 size={14} /> Clear list</button>}</div>
-      {items.length ? <div className="quote-items">{items.map(({ product, quantity }) => product && <article className="quote-line" key={product.id}><Link to={`/products/${customerFacingProductId(product)}`} className="quote-line-image"><ProductVisual product={product} /></Link><div className="quote-line-copy"><span className="eyebrow">{product.category} · {customerFacingProductId(product)}</span><Link to={`/products/${customerFacingProductId(product)}`}>{product.name}</Link><small>Price on request</small></div><div className="quote-line-controls"><QuantityStepper label={`${product.name} quantity`} value={quantity} onChange={(nextQuantity) => setQuantity(product.id, nextQuantity)} /><button className="remove-line" onClick={() => remove(product.id)}><Trash2 size={14} /> Remove</button></div></article>)}</div> : <div className="quote-empty"><span className="empty-gift"><Sparkles /></span><h3>Your enquiry list starts here.</h3><p>Add products you like and ask about them together in one WhatsApp message.</p><Link to="/shop" className="button button-dark">Explore products <ArrowRight size={15} /></Link></div>}
+      {items.length ? <div className="quote-items">{items.map(({ product, quantity }) => product && <article className="quote-line" key={product.id}><Link to={`/products/${customerFacingProductId(product)}`} className="quote-line-image"><ProductVisual product={product} /></Link><div className="quote-line-copy"><span className="eyebrow">{product.category} · {customerFacingProductId(product)}</span><Link to={`/products/${customerFacingProductId(product)}`}>{customerFacingProductName(product)}</Link><small>Price on request</small></div><div className="quote-line-controls"><QuantityStepper label={`${customerFacingProductName(product)} quantity`} value={quantity} onChange={(nextQuantity) => setQuantity(product.id, nextQuantity)} /><button className="remove-line" onClick={() => remove(product.id)}><Trash2 size={14} /> Remove</button></div></article>)}</div> : <div className="quote-empty"><span className="empty-gift"><Sparkles /></span><h3>Your enquiry list starts here.</h3><p>Add products you like and ask about them together in one WhatsApp message.</p><Link to="/shop" className="button button-dark">Explore products <ArrowRight size={15} /></Link></div>}
       <Link className="continue-shopping" to="/shop"><ArrowRight className="back-arrow" size={14} /> Continue browsing</Link>
       </div>
       {items.length > 0 && <aside className="quote-form-panel"><span className="eyebrow">ONE MESSAGE, ALL YOUR FAVOURITES</span><h2>Ask us about <em>your selection.</em></h2><p>We’ll open a WhatsApp draft with every selected product and quantity. Review it and press Send in WhatsApp.</p><form className="enquiry-form" onSubmit={sendEnquiry}><label>Your name (optional)<input value={name} onChange={(event) => setName(event.target.value)} placeholder="How should we address you?" /></label><label>Phone number (optional)<input type="tel" inputMode="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Your preferred number" /></label><label>Anything else?<textarea rows={4} value={extra} onChange={(event) => setExtra(event.target.value)} placeholder="Occasion, location or a detail you have in mind…" /></label><button className="button button-dark form-submit">Enquire on WhatsApp <ArrowRight size={15} /></button><small className="form-disclaimer">This opens a WhatsApp draft. Press Send there to send your enquiry. This website does not receive the message.</small></form></aside>}

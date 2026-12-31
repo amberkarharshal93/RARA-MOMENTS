@@ -296,10 +296,11 @@ export const products: Product[] = [...corporateProducts, ...aakashBagProducts, 
   .filter((product) => product.active && product.quotationEligible)
 
 const slugify = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const stripSupplierItemNumber = (name: string) => name.replace(/^\s*\d[\d\s,/.+–-]*\s*\|\s*/, '').trim()
 const publicProductIds = new Map<string, string>()
 const publicIdCounts = new Map<string, number>()
 for (const product of products) {
-  const baseId = `rara-${slugify(`${product.category}-${product.name}`).slice(0, 80)}`
+  const baseId = `rara-${slugify(`${product.category}-${stripSupplierItemNumber(product.name)}`).slice(0, 80)}`
   const occurrence = (publicIdCounts.get(baseId) ?? 0) + 1
   publicIdCounts.set(baseId, occurrence)
   publicProductIds.set(product.id, occurrence === 1 ? baseId : `${baseId}-${occurrence}`)
@@ -309,6 +310,10 @@ for (const product of products) {
 // Customer-facing IDs use RARA-owned, readable aliases instead of supplier prefixes.
 export function customerFacingProductId(product: Pick<Product, 'id'>) {
   return publicProductIds.get(product.id) ?? `rara-${slugify(product.id)}`
+}
+
+export function customerFacingProductName(product: Pick<Product, 'name'>) {
+  return stripSupplierItemNumber(product.name)
 }
 
 const customerQuoteDescription = 'Request current product details and a personalised quotation from RARA Moments.'

@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, ArrowUpRight, MessageCircle, X } from 'lucide-react'
-import { categories, categoryImage, products } from '../data/catalog'
+import { categories, categoryImage, customerFacingProductName, products } from '../data/catalog'
 import { ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
 import { whatsappHref, whatsappLink } from '../utils/whatsapp'
 
@@ -148,8 +148,8 @@ export function HomePage() {
           <div className="hero-signoff"><span className="signoff-line"></span><span>Handpicked for your occasion</span></div>
         </div>
         <div className="hero-visual">
-          <div className="hero-photo-main"><img src={heroProduct?.image ?? categoryImage('Corporate Gifts') ?? ''} alt={heroProduct?.name ?? 'Corporate gift from RARA Moments'} fetchPriority="high" decoding="async" /></div>
-          {detailProduct && <div className="hero-photo-small"><img src={detailProduct.image} alt={detailProduct.name} decoding="async" /></div>}
+          <div className="hero-photo-main"><img src={heroProduct?.image ?? categoryImage('Corporate Gifts') ?? ''} alt={heroProduct ? customerFacingProductName(heroProduct) : 'Corporate gift from RARA Moments'} fetchPriority="high" decoding="async" /></div>
+          {detailProduct && <div className="hero-photo-small"><img src={detailProduct.image} alt={customerFacingProductName(detailProduct)} decoding="async" /></div>}
           <div className="hero-note"><span className="note-spark">✳</span><span>Little details.<br /><i>Lasting memories.</i></span></div>
           <span className="hero-orbit orbit-one"></span><span className="hero-orbit orbit-two"></span>
         </div>
