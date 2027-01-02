@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, MessageCircle, X } from 'lucide-react'
 import { categories, categoryImage, customerFacingProductName, products } from '../data/catalog'
 import { ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
 import { whatsappHref, whatsappLink } from '../utils/whatsapp'
+import { createWhatsAppConsentRequestMessage } from '../utils/whatsapp-messages'
 
 const googleReviewsUrl = 'https://www.google.com/maps/place/RARA+MOMENTS+-+Customised+Return+Gifting+Solutions/@13.106613,77.581149,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae19500bd88a79:0x5b5e0fb3604e19f9!8m2!3d13.106613!4d77.581149!16s%2Fg%2F11yrksmr1b?entry=ttu'
 
@@ -66,18 +67,7 @@ function WhatsAppFollowUpOptIn() {
     if (!consented || phoneDigits.length < 7 || phoneDigits.length > 15) return
     const consentedAt = new Date().toISOString()
     const customerNumber = `${countryCode}${phoneDigits}`
-    const approvedFollowUp = 'Every occasion deserves a thoughtful touch. ✨\n\nThank you for exploring RARA Moments.\n\nIf you haven\'t found exactly what you\'re looking for, we\'d be delighted to help you discover something beautiful for your special occasion.\n\nLet\'s make your celebrations a little more memorable. 💝\n\nWrapped with Grace, always. ✨'
-    const requestMessage = [
-      'Hello RARA Moments,',
-      '',
-      'Please record my request for one WhatsApp gifting follow-up.',
-      `My WhatsApp number: ${customerNumber}`,
-      'I explicitly consent to receive one WhatsApp follow-up from RARA Moments and understand that I can opt out by replying STOP.',
-      `Consent timestamp (UTC): ${consentedAt}`,
-      '',
-      'Requested follow-up message:',
-      approvedFollowUp,
-    ].join('\n')
+    const requestMessage = createWhatsAppConsentRequestMessage(customerNumber, consentedAt)
     try {
       sessionStorage.setItem(requestKey, consentedAt)
       sessionStorage.setItem(enquiryKey, '1')

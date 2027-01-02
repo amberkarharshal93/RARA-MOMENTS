@@ -14,14 +14,24 @@ The homepage offers a voluntary one-message opt-in. The customer checks the cons
 6. Protect webhook verification and API credentials on the server, validate signatures, rate-limit and log failures without exposing phone numbers in public browser logs.
 7. Connect quote/enquiry submission to the same backend suppression check. A customer who has submitted an enquiry must not receive the browse-abandonment follow-up.
 
-## Approved message
+## Customer-to-business consent request
 
+The opt-in form opens a customer-to-RARA WhatsApp draft containing only the request for one follow-up, the customer's number, the explicit consent and STOP instruction, and the consent timestamp. The customer must review and send that draft.
+
+## RARA-to-customer reply template
+
+The reusable business reply is exported as `whatsappBusinessFollowUpReplyTemplate` from `src/utils/whatsapp-messages.ts`. It is separate from the customer's consent request, is not rendered on the public website, and is not sent automatically.
+
+> Hello! ✨
+>
+> Thank you for reaching out to RARA Moments and requesting a gifting follow-up.
+>
+> We'd be delighted to help you discover something special for your occasion.
+>
+> Whether you're looking for thoughtful return gifts, elegant hampers, personalised gifts or memorable corporate gifting, we're here to make your celebrations more meaningful.
+>
+> Is there a particular occasion or gifting collection you'd like us to help you explore?
+>
 > Every occasion deserves a thoughtful touch. ✨
 >
-> Thank you for exploring RARA Moments.
->
-> If you haven't found exactly what you're looking for, we'd be delighted to help you discover something beautiful for your special occasion.
->
-> Let's make your celebrations a little more memorable. 💝
->
-> Wrapped with Grace, always. ✨
+> Wrapped with Grace, always. 💝
