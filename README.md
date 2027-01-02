@@ -1,6 +1,6 @@
-# RARA Moments V2 — Visual Prototype
+# RARA Moments
 
-This repository contains the React + Vite source for the RARA Moments visual prototype.
+React, Vite and TypeScript source for the RARA Moments gifting catalogue.
 
 ## Local development
 
@@ -9,22 +9,15 @@ npm install
 npm run dev
 ```
 
-## Production build
+## Checks
 
 ```bash
+npm run typecheck
 npm run build
 ```
 
 ## GitHub Pages
 
-A GitHub Actions workflow is included at `.github/workflows/deploy.yml`.
+The workflow at `.github/workflows/static.yml` builds the site and deploys the `dist` folder to GitHub Pages when changes are pushed to `main`. The app uses `HashRouter` for GitHub Pages project URLs.
 
-After creating the repository and uploading these files to the `main` branch:
-1. Open repository Settings → Pages.
-2. Under Build and deployment, choose **GitHub Actions** as the source.
-3. Push/commit a change, or run the workflow from the Actions tab.
-4. GitHub will publish the built `dist` folder and show the Pages URL.
-
-The app uses HashRouter, which is compatible with GitHub Pages project URLs.
-
-This is a frontend prototype. It does not include production backend, database, authentication, payments, or live quotation submission.
+The website is a static catalogue. Quote requests are prepared for WhatsApp; it does not include a database, customer login or online payments.
