@@ -1,10 +1,11 @@
-import { useState, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react'
+import { useEffect, useState, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, Check, Gift, Heart, MessageCircle, PackageCheck, Search, Sparkles } from 'lucide-react'
 import { categoryImage, customerFacingProductId, customerFacingProductName, imageUrl, products } from '../data/catalog'
 import { CataloguePagination, ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
 import { useQuote } from '../context/QuoteContext'
 import { openWhatsApp, whatsappLink } from '../utils/whatsapp'
+import { useCatalogueQuery } from '../hooks/useCatalogueQuery'
 
 type StoryKind = 'wedding' | 'corporate' | 'custom-hampers' | 'about' | 'contact' | 'privacy' | 'terms' | 'shipping' | 'faq'
 type CorporateProduct = typeof products[number]
@@ -106,9 +107,9 @@ function CorporateEnquiryForm() {
 }
 
 function CorporateContent() {
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('all')
-  const [page, setPage] = useState(1)
+  const { params, page, setPage, updateParams } = useCatalogueQuery()
+  const search = params.get('q') ?? ''
+  const category = params.get('category') ?? 'all'
   const corporateProducts = products.filter((product) => product.category === 'Corporate Gifts')
   const productsForCategory = (selected: CorporateCategory) => corporateProducts
     .filter(selected.matches)
@@ -128,6 +129,7 @@ function CorporateContent() {
   const pageSize = 24
   const pageCount = Math.max(1, Math.ceil(shownProducts.length / pageSize))
   const pageProducts = shownProducts.slice((page - 1) * pageSize, page * pageSize)
+  useEffect(() => { if (page > pageCount) setPage(pageCount, true) }, [page, pageCount, setPage])
   const featuredProducts = [
     categoryExamples.get('flask-mug'),
     categoryExamples.get('diary'),
@@ -136,8 +138,7 @@ function CorporateContent() {
   ].filter((product): product is CorporateProduct => Boolean(product))
   const chooseCategory = (nextCategory: string) => (event: ReactMouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
-    setCategory(nextCategory)
-    setPage(1)
+    updateParams({ category: nextCategory === 'all' ? null : nextCategory, page: null })
     document.getElementById('corporate-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
   return <>
@@ -149,7 +150,7 @@ function CorporateContent() {
     <section className="corporate-featured wrap"><div className="corporate-catalogue-heading"><div><span className="eyebrow">A FEW PLACES TO BEGIN</span><h2>Featured corporate <em>gift ideas.</em></h2><p>Explore a small selection of thoughtful ideas. Add any item to your enquiry list to ask about it.</p></div><a href="#corporate-catalogue" onClick={chooseCategory('all')} className="text-action">Browse the full catalogue <ArrowRight size={15} /></a></div><div className="product-grid">{featuredProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div></section>
     <section className="corporate-catalogue wrap" id="corporate-catalogue">
       <div className="corporate-catalogue-heading"><div><span className="eyebrow">CORPORATE GIFTING COLLECTION</span><h2>Find a gift to <em>make your own.</em></h2><p>Search corporate products and add the pieces you like to your enquiry. Pricing, availability and current product details are confirmed for each request.</p></div><Link to="/shop?category=Corporate%20Gifts" className="text-action">View corporate collection <ArrowRight size={15} /></Link></div>
-      <div className="shop-filters corporate-filters"><label className="collection-search"><Search size={17} /><input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1) }} placeholder="Search corporate gifts…" aria-label="Search corporate gifts" /></label><select aria-label="Filter corporate gifts by category" value={category} onChange={(event) => { setCategory(event.target.value); setPage(1) }}><option value="all">All corporate categories</option>{corporateBrowseCategories.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select><span className="result-count">{shownProducts.length} {shownProducts.length === 1 ? 'product' : 'products'}</span></div>
+      <div className="shop-filters corporate-filters"><label className="collection-search"><Search size={17} /><input value={search} onChange={(event) => updateParams({ q: event.target.value, page: null })} placeholder="Search corporate gifts…" aria-label="Search corporate gifts" /></label><select aria-label="Filter corporate gifts by category" value={category} onChange={(event) => updateParams({ category: event.target.value === 'all' ? null : event.target.value, page: null })}><option value="all">All corporate categories</option>{corporateBrowseCategories.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select><span className="result-count">{shownProducts.length} {shownProducts.length === 1 ? 'product' : 'products'}</span></div>
       {shownProducts.length ? (
         <>
           <div className="product-grid">{pageProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div>

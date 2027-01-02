@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router'
+import { useEffect, useState, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { ArrowRight, Menu, MessageCircle, Minus, Plus, Search, ShoppingBag, Sparkles, X } from 'lucide-react'
 import { categories, customerFacingDescription, customerFacingProductId, customerFacingProductName, imageUrl, type Product } from '../data/catalog'
 import { useQuote } from '../context/QuoteContext'
@@ -50,7 +50,11 @@ export function CataloguePagination({ page, pageCount, productCount, ariaLabel, 
   targetId?: string
   onPageChange: (nextPage: number) => void
 }) {
+  const visiblePageCount = Math.min(5, pageCount)
+  const firstPage = Math.min(Math.max(1, page - Math.floor(visiblePageCount / 2)), pageCount - visiblePageCount + 1)
+  const pages = Array.from({ length: visiblePageCount }, (_, index) => firstPage + index)
   const changePage = (nextPage: number) => {
+    if (nextPage === page) return
     onPageChange(nextPage)
     const target = targetId ? document.getElementById(targetId) : null
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -58,9 +62,14 @@ export function CataloguePagination({ page, pageCount, productCount, ariaLabel, 
   }
 
   return <nav className="catalog-pagination" aria-label={ariaLabel}>
-    <button type="button" disabled={page === 1} onClick={() => changePage(Math.max(1, page - 1))}>Previous</button>
-    <span>Page {page} of {pageCount} · {productCount} products</span>
-    <button type="button" disabled={page === pageCount} onClick={() => changePage(Math.min(pageCount, page + 1))}>Next</button>
+    <div className="catalog-pagination-controls">
+      <button type="button" className="catalog-pagination-step" disabled={page === 1} onClick={() => changePage(Math.max(1, page - 1))}>Previous</button>
+      <div className="catalog-pagination-pages" aria-label="Choose a page">
+        {pages.map((number) => <button key={number} type="button" className="catalog-pagination-page" aria-label={`Page ${number}`} aria-current={page === number ? 'page' : undefined} disabled={page === number} onClick={() => changePage(number)}>{number}</button>)}
+      </div>
+      <button type="button" className="catalog-pagination-step" disabled={page === pageCount} onClick={() => changePage(Math.min(pageCount, page + 1))}>Next</button>
+    </div>
+    <span className="catalog-pagination-summary">Page {page} of {pageCount} · {productCount} products</span>
   </nav>
 }
 
@@ -172,6 +181,8 @@ export function ProductVisual({ product, priority = false }: { product: Product;
 }
 
 export function ProductCard({ product, compact = false }: { product: Product; compact?: boolean }) {
+  const location = useLocation()
+  const navigate = useNavigate()
   const { add } = useQuote()
   const [added, setAdded] = useState(false)
   const addToEnquiry = () => {
@@ -180,20 +191,26 @@ export function ProductCard({ product, compact = false }: { product: Product; co
     window.setTimeout(() => setAdded(false), 1300)
   }
   const name = customerFacingProductName(product)
+  const productPath = `/products/${customerFacingProductId(product)}`
+  const openProduct = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return
+    event.preventDefault()
+    navigate(productPath, { state: { raraReturn: { locationKey: location.key, scrollY: window.scrollY } } })
+  }
   const directEnquiry = whatsappHref(productEnquiryMessage(product))
   return <article className={`product-card ${compact ? 'product-card-compact' : ''}`}>
-    <Link className="product-image-wrap" to={`/products/${customerFacingProductId(product)}`} aria-label={`View details for ${name}`}>
+    <Link className="product-image-wrap" to={productPath} onClick={openProduct} aria-label={`View details for ${name}`}>
       <ProductVisual product={product} />
       {product.image && <span className="image-label">{product.imageQualityStatus === 'low-resolution-review' ? 'Catalogue preview' : 'Catalogue photograph'}</span>}
     </Link>
     <div className="product-card-copy">
       <span className="eyebrow product-category">{product.category}{product.subcategory ? ` · ${product.subcategory}` : ''}</span>
-      <Link to={`/products/${customerFacingProductId(product)}`} className="product-name">{name}</Link>
+      <Link to={productPath} onClick={openProduct} className="product-name">{name}</Link>
       {!compact && product.description && <p>{customerFacingDescription(product.description)}</p>}
       <div className="product-card-price">Price on Request</div>
       {product.occasions.length > 0 && <div className="product-card-tags" aria-label="Suitable occasions">{product.occasions.slice(0, 3).map((occasion) => <span key={occasion}>{occasion}</span>)}</div>}
       <div className="product-card-bottom"><small className="product-card-id">Product ID: {customerFacingProductId(product)}</small><div className="product-card-actions">
-        <Link className="product-details-link" to={`/products/${customerFacingProductId(product)}`}>View details <ArrowRight size={13} /></Link>
+        <Link className="product-details-link" to={productPath} onClick={openProduct}>View details <ArrowRight size={13} /></Link>
         <a className="product-enquire-link" href={directEnquiry} target="_blank" rel="noreferrer">Enquire now <ArrowRight size={13} /></a>
         <button className={`small-quote ${added ? 'added' : ''}`} onClick={addToEnquiry}>{added ? 'Added to enquiry list' : 'Add to enquiry list'}</button>
       </div></div>

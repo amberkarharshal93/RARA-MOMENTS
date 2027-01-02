@@ -5,16 +5,16 @@ import { categories, collectionDefinitions, customerFacingDescription, customerF
 import { useQuote } from '../context/QuoteContext'
 import { CataloguePagination, ProductCard, ProductVisual, QuantityStepper, SectionHeading, Seo } from '../components/SiteChrome'
 import { openWhatsApp, productEnquiryMessage, whatsappHref } from '../utils/whatsapp'
+import { useCatalogueQuery } from '../hooks/useCatalogueQuery'
 
 export function ShopPage() {
-  const [params, setParams] = useSearchParams()
+  const { params, page, setPage, updateParams } = useCatalogueQuery()
   const category = params.get('category') ?? 'All gifts'
   const query = params.get('q') ?? ''
   const collection = params.get('collection') ?? ''
-  const [search, setSearch] = useState(query)
+  const search = query
   const selectedCollection = collectionDefinitions.find((item) => item.label === category)
   const collectionInfo = collectionDefinitions.find((item) => item.id === collection)
-  useEffect(() => setSearch(query), [query])
 
   const shown = useMemo(() => products.filter((product) => {
     const categoryMatch = category === 'All gifts' || Boolean(selectedCollection && product.collectionIds?.includes(selectedCollection.id))
@@ -23,21 +23,16 @@ export function ShopPage() {
     const collectionMatch = !collection || (product.collectionTags ?? []).includes(collection) || (product.collectionIds ?? []).includes(collection)
     return product.active && categoryMatch && searchMatch && collectionMatch
   }), [category, selectedCollection, search, collection])
-  const [page, setPage] = useState(1)
   const pageSize = 24
   const pageCount = Math.max(1, Math.ceil(shown.length / pageSize))
   const visibleProducts = shown.slice((page - 1) * pageSize, page * pageSize)
-  useEffect(() => { setPage(1) }, [shown])
+  useEffect(() => { if (page > pageCount) setPage(pageCount, true) }, [page, pageCount, setPage])
 
   const updateCategory = (next: string) => {
-    const nextParams = new URLSearchParams(params)
-    if (next === 'All gifts') nextParams.delete('category')
-    else nextParams.set('category', next)
-    setParams(nextParams)
+    updateParams({ category: next === 'All gifts' ? null : next, page: null })
   }
   const clearFilters = () => {
-    setSearch('')
-    setParams(new URLSearchParams())
+    updateParams({ category: null, q: null, collection: null, page: null })
   }
   const pageTitle = collectionInfo?.label ?? category
 
@@ -45,7 +40,7 @@ export function ShopPage() {
     <Seo title={category === 'All gifts' && !collection ? 'Shop the Gift Collection' : pageTitle} description={`Explore thoughtful ${pageTitle.toLowerCase()} and gifting inspiration from RARA Moments. Ask us about price and availability.`} />
     <section className="page-hero page-hero-shop"><div className="wrap"><span className="eyebrow">A COLLECTION OF LITTLE MOMENTS</span><h1>Gifts to make<br /><em>memories of.</em></h1><p>Thoughtfully chosen details for celebrations, keepsakes and meaningful gestures.</p><div className="crumb"><Link to="/">Home</Link><span>/</span><span>Shop</span></div></div><div className="page-hero-art"><img src={imageUrl('products/woven-colourful-round-boxes.jpg')} alt="Colourful woven round gift boxes" fetchPriority="high" decoding="async" /></div></section>
     <section className="wrap shop-page-content"><SectionHeading kicker={collectionInfo ? 'EXPLORE THIS COLLECTION' : 'EXPLORE THE COLLECTION'} title={collection === '' ? (category === 'All gifts' ? 'Find your thoughtful little something.' : category) : pageTitle} text="Browse catalogue photographs and enquire about any piece. Product details, price and availability are confirmed with you." />
-      <div className="shop-filters"><label className="collection-search"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products or IDs…" aria-label="Search products" /></label><select aria-label="Filter by collection" value={category} onChange={(event) => updateCategory(event.target.value)}><option>All gifts</option>{categories.map((item) => <option key={item}>{item}</option>)}</select><span className="result-count">{shown.length} {shown.length === 1 ? 'product' : 'products'}</span>{(category !== 'All gifts' || collection || search) && <button type="button" className="clear-filters" onClick={clearFilters}>Clear</button>}</div>
+      <div className="shop-filters"><label className="collection-search"><Search size={17} /><input value={search} onChange={(event) => updateParams({ q: event.target.value, page: null })} placeholder="Search products or IDs…" aria-label="Search products" /></label><select aria-label="Filter by collection" value={category} onChange={(event) => updateCategory(event.target.value)}><option>All gifts</option>{categories.map((item) => <option key={item}>{item}</option>)}</select><span className="result-count">{shown.length} {shown.length === 1 ? 'product' : 'products'}</span>{(category !== 'All gifts' || collection || search) && <button type="button" className="clear-filters" onClick={clearFilters}>Clear</button>}</div>
       {shown.length ? <>
         <div className="product-grid">{visibleProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div>
         {pageCount > 1 && <CataloguePagination page={page} pageCount={pageCount} productCount={shown.length} ariaLabel="Catalogue pages" onPageChange={setPage} />}

@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router'
+import { useLayoutEffect, useRef } from 'react'
+import { Link, Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { ArrowRight, Home } from 'lucide-react'
 import { Header, Footer, QuoteDock, WhatsAppButton } from './components/SiteChrome'
 import { HomePage } from './pages/HomePage'
@@ -10,7 +10,25 @@ import { BabyKidsPage, HamperBasketsPage, ReturnGiftsPage } from './pages/Suppli
 
 function ScrollToTop() {
   const location = useLocation()
-  useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [location.pathname, location.search])
+  const navigationType = useNavigationType()
+  const previousLocation = useRef(location)
+  const scrollPositions = useRef(new Map<string, number>())
+
+  useLayoutEffect(() => {
+    const previous = previousLocation.current
+    scrollPositions.current.set(previous.key, window.scrollY)
+
+    if (navigationType === 'POP') {
+      const returnState = previous.state as { raraReturn?: { locationKey?: string; scrollY?: number } } | null
+      const savedPosition = scrollPositions.current.get(location.key)
+      const returnPosition = returnState?.raraReturn?.locationKey === location.key ? returnState.raraReturn.scrollY : undefined
+      window.scrollTo({ top: savedPosition ?? returnPosition ?? 0, left: 0, behavior: 'instant' })
+    } else if (location.pathname !== previous.pathname) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+
+    previousLocation.current = location
+  }, [location.key, navigationType])
   return null
 }
 

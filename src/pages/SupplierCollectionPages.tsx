@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router'
 import { ArrowDown, ArrowRight, ArrowUpRight, Search, Sparkles } from 'lucide-react'
 import { customerFacingProductId, customerFacingProductName, products, type Product } from '../data/catalog'
 import { CataloguePagination, ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
+import { useCatalogueQuery } from '../hooks/useCatalogueQuery'
 
 type CollectionFilter = {
   id: string
@@ -125,9 +126,9 @@ function matchesFilter(product: Product, filter: CollectionFilter) {
 }
 
 function SupplierCollectionPage({ config }: { config: CollectionPageConfig }) {
-  const [search, setSearch] = useState('')
-  const [activeFilter, setActiveFilter] = useState('all')
-  const [page, setPage] = useState(1)
+  const { params, page, setPage, updateParams } = useCatalogueQuery()
+  const search = params.get('q') ?? ''
+  const activeFilter = params.get('filter') ?? 'all'
   const collectionProducts = useMemo(() => products.filter((product) => product.collectionIds?.includes(config.id)), [config.id])
   const heroProduct = collectionProducts.find((product) => product.id === config.heroProductId) ?? collectionProducts[0]
   const featured = config.featuredProductIds
@@ -147,11 +148,10 @@ function SupplierCollectionPage({ config }: { config: CollectionPageConfig }) {
   const pageCount = Math.max(1, Math.ceil(visibleProducts.length / pageSize))
   const pageProducts = visibleProducts.slice((page - 1) * pageSize, page * pageSize)
 
-  useEffect(() => { setPage(1) }, [activeFilter, search, config.id])
+  useEffect(() => { if (page > pageCount) setPage(pageCount, true) }, [page, pageCount, setPage])
 
   const browseFilter = (id: string) => {
-    setActiveFilter(id)
-    setPage(1)
+    updateParams({ filter: id === 'all' ? null : id, page: null })
     document.getElementById('supplier-collection-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -201,15 +201,15 @@ function SupplierCollectionPage({ config }: { config: CollectionPageConfig }) {
     <section className="wrap supplier-catalogue-section" id="supplier-collection-catalogue">
       <SectionHeading kicker={config.catalogueKicker} title={config.catalogueHeading} text={`${config.catalogueDescription} ${collectionProducts.length} products to explore.`} />
       <div className="supplier-catalogue-controls">
-        <label className="bags-search supplier-search"><Search size={18} /><input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1) }} placeholder={config.searchPlaceholder} aria-label={`Search ${config.label} products`} /></label>
-        <label className="supplier-filter-select"><span className="sr-only">Filter by collection</span><select value={activeFilter} onChange={(event) => { setActiveFilter(event.target.value); setPage(1) }}><option value="all">All {config.label.toLowerCase()}</option>{config.filters.map((filter) => <option key={filter.id} value={filter.id}>{filter.label}</option>)}</select></label>
+        <label className="bags-search supplier-search"><Search size={18} /><input value={search} onChange={(event) => updateParams({ q: event.target.value, page: null })} placeholder={config.searchPlaceholder} aria-label={`Search ${config.label} products`} /></label>
+        <label className="supplier-filter-select"><span className="sr-only">Filter by collection</span><select value={activeFilter} onChange={(event) => browseFilter(event.target.value)}><option value="all">All {config.label.toLowerCase()}</option>{config.filters.map((filter) => <option key={filter.id} value={filter.id}>{filter.label}</option>)}</select></label>
         <span className="supplier-result-count">{visibleProducts.length} {visibleProducts.length === 1 ? 'piece' : 'pieces'}</span>
       </div>
       <div className="bags-filter-chips supplier-filter-chips" aria-label={`Filter ${config.label} products`}>
-        <button type="button" className={activeFilter === 'all' ? 'is-selected' : ''} onClick={() => { setActiveFilter('all'); setPage(1) }}>All styles</button>
-        {config.filters.map((filter) => <button type="button" key={filter.id} className={activeFilter === filter.id ? 'is-selected' : ''} onClick={() => { setActiveFilter(filter.id); setPage(1) }}>{filter.label}</button>)}
+        <button type="button" className={activeFilter === 'all' ? 'is-selected' : ''} onClick={() => browseFilter('all')}>All styles</button>
+        {config.filters.map((filter) => <button type="button" key={filter.id} className={activeFilter === filter.id ? 'is-selected' : ''} onClick={() => browseFilter(filter.id)}>{filter.label}</button>)}
       </div>
-      {visibleProducts.length > 0 ? <><div className="product-grid supplier-product-grid">{pageProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div>{pageCount > 1 && <CataloguePagination page={page} pageCount={pageCount} productCount={visibleProducts.length} ariaLabel={`${config.label} catalogue pages`} targetId="supplier-collection-catalogue" onPageChange={setPage} />}</> : <div className="empty-panel"><Search size={24} /><h3>No pieces match that search.</h3><p>Try a different product name or choose another collection.</p><button type="button" className="button button-dark" onClick={() => { setSearch(''); setActiveFilter('all'); setPage(1) }}>Show all products <ArrowRight size={15} /></button></div>}
+      {visibleProducts.length > 0 ? <><div className="product-grid supplier-product-grid">{pageProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div>{pageCount > 1 && <CataloguePagination page={page} pageCount={pageCount} productCount={visibleProducts.length} ariaLabel={`${config.label} catalogue pages`} targetId="supplier-collection-catalogue" onPageChange={setPage} />}</> : <div className="empty-panel"><Search size={24} /><h3>No pieces match that search.</h3><p>Try a different product name or choose another collection.</p><button type="button" className="button button-dark" onClick={() => updateParams({ q: null, filter: null, page: null })}>Show all products <ArrowRight size={15} /></button></div>}
     </section>
 
     <section className="wrap bags-enquiry-banner supplier-enquiry-banner">

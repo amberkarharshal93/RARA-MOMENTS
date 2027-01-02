@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router'
 import { ArrowDown, ArrowRight, Search, Sparkles } from 'lucide-react'
 import { customerFacingProductId, customerFacingProductName, products } from '../data/catalog'
 import { CataloguePagination, ProductCard, SectionHeading, Seo } from '../components/SiteChrome'
+import { useCatalogueQuery } from '../hooks/useCatalogueQuery'
 
 const bagProducts = products.filter((product) => product.collectionIds?.includes('bags-accessories'))
 const categoryOrder = ['Potli', 'Pouches', 'Jute Bags', 'Jewellery Organiser']
@@ -12,9 +13,9 @@ const featuredProducts = ['2099', '2077', '754', '174']
   .filter((product) => product !== undefined)
 
 export function BagsAccessoriesPage() {
-  const [search, setSearch] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('All bags & accessories')
-  const [page, setPage] = useState(1)
+  const { params, page, setPage, updateParams } = useCatalogueQuery()
+  const search = params.get('q') ?? ''
+  const selectedCategory = params.get('subcategory') ?? 'All bags & accessories'
 
   const visibleProducts = useMemo(() => {
     const term = search.trim().toLowerCase()
@@ -28,10 +29,10 @@ export function BagsAccessoriesPage() {
   const pageSize = 24
   const pageCount = Math.max(1, Math.ceil(visibleProducts.length / pageSize))
   const pageProducts = visibleProducts.slice((page - 1) * pageSize, page * pageSize)
+  useEffect(() => { if (page > pageCount) setPage(pageCount, true) }, [page, pageCount, setPage])
 
   const setCategoryAndBrowse = (category: string) => {
-    setSelectedCategory(category)
-    setPage(1)
+    updateParams({ subcategory: category === 'All bags & accessories' ? null : category, page: null })
     document.getElementById('bags-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
   const browseAll = () => document.getElementById('bags-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -85,8 +86,8 @@ export function BagsAccessoriesPage() {
     <section className="wrap bags-catalogue-section" id="bags-catalogue">
       <SectionHeading kicker="THE BAGS & ACCESSORIES CATALOGUE" title="Find the piece for your moment." text={`${bagProducts.length} catalogue ideas, available to enquire about. Details and pricing are confirmed for your selection.`} />
       <div className="bags-catalogue-controls">
-        <label className="bags-search"><Search size={18} /><input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1) }} placeholder="Search bags, pouches, styles or product IDs" aria-label="Search bags and accessories" /></label>
-        <label className="bags-select-wrap"><span className="sr-only">Filter by category</span><select value={selectedCategory} onChange={(event) => { setSelectedCategory(event.target.value); setPage(1) }}><option>All bags & accessories</option>{categoryNames.map((category) => <option key={category}>{category}</option>)}</select></label>
+        <label className="bags-search"><Search size={18} /><input value={search} onChange={(event) => updateParams({ q: event.target.value, page: null })} placeholder="Search bags, pouches, styles or product IDs" aria-label="Search bags and accessories" /></label>
+        <label className="bags-select-wrap"><span className="sr-only">Filter by category</span><select value={selectedCategory} onChange={(event) => setCategoryAndBrowse(event.target.value)}><option>All bags & accessories</option>{categoryNames.map((category) => <option key={category}>{category}</option>)}</select></label>
         <span className="bags-result-count">{visibleProducts.length} {visibleProducts.length === 1 ? 'piece' : 'pieces'}</span>
       </div>
       <div className="bags-filter-chips" aria-label="Filter bags by category">
@@ -98,7 +99,7 @@ export function BagsAccessoriesPage() {
           <div className="product-grid bags-product-grid">{pageProducts.map((product) => <ProductCard product={product} key={product.id} />)}</div>
           {pageCount > 1 && <CataloguePagination page={page} pageCount={pageCount} productCount={visibleProducts.length} ariaLabel="Bags catalogue pages" targetId="bags-catalogue" onPageChange={setPage} />}
         </>
-      ) : <div className="empty-panel"><Search size={24} /><h3>No pieces match that search.</h3><p>Try another name or choose a different category.</p><button type="button" className="button button-dark" onClick={() => { setSearch(''); setSelectedCategory('All bags & accessories'); setPage(1) }}>Show all bags & accessories <ArrowRight size={15} /></button></div>}
+      ) : <div className="empty-panel"><Search size={24} /><h3>No pieces match that search.</h3><p>Try another name or choose a different category.</p><button type="button" className="button button-dark" onClick={() => updateParams({ q: null, subcategory: null, page: null })}>Show all bags & accessories <ArrowRight size={15} /></button></div>}
     </section>
 
     <section className="wrap bags-enquiry-banner">
